@@ -4,6 +4,8 @@
   `https://api.alquran.cloud/v1/ayah/S:V/quran-simple`.
 - Nature et fonction des mots : [Quranic Arabic Corpus](https://corpus.quran.com)
   (`wordbyword.jsp?chapter=S&verse=V`).
+- Récitation : Mahmoud Khalil Al-Husary, par [EveryAyah](https://everyayah.com)
+  (`https://everyayah.com/data/Husary_64kbps/SSSAAA.mp3`). Vérifiée pour les 39 versets des leçons 1-2.
 - Traductions françaises : rédigées pour l'app, marquées « sens approché ».
 
 ## Versets déjà vérifiés et utilisés (leçons 1-2)

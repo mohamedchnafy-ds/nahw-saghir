@@ -33,10 +33,13 @@ qui veut un vrai prof animé, avec beaucoup d'exemples et d'exercices **tirés d
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Coquille HTML ; charge les scripts **dans cet ordre** : core → leçons → app |
+| `index.html` | Coquille HTML ; charge les scripts **dans cet ordre** : core → audio → exercices → leçons → app |
 | `css/app.css` | Jetons de couleur (Nuit par défaut, Jour), polices, tous les styles |
+| `fonts/` | Toutes les polices, dans l'app (hors ligne) ; licences dans `OFL.txt` |
 | `fonts/nahw-voyelles.woff2` | Amiri dont les voyelles sont en or (`tools/build_font.py`), pour les titres `harakat()` |
-| `js/core.js` | Outils partagés : `T`, `L`, `AN`, `ar`, `arWrap`, `refTag`, `rf`, `ico`, `harakat`, `CATS`, `SETS`, `SURA`, moteurs communs (carte en arbre, explorateur de versets, quiz), `COURSE`, `registerLesson` |
+| `js/core.js` | Outils partagés : `T`, `L`, `AN`, `ar`, `arWrap`, `refTag`, `rf`, `ico`, `harakat`, `CATS`, `SETS`, `SURA`, moteurs communs (carte en arbre, explorateur de versets), `COURSE`, `registerLesson` |
+| `js/audio.js` | Écouter un verset : `[data-play="S:V"]`, `playBtn(ref)`. `refTag('S:V')` est déjà un bouton d'écoute |
+| `js/exercices.js` | Séries de 10 reprises où on les a laissées, et révision des questions ratées (1, 3, 7, 21 jours) |
 | `lessons/NN-slug.js` | **Une leçon par fichier**, dans un bloc privé, terminée par `registerLesson(Lx)` |
 | `js/app.js` | Onglets Leçon / Parcours / Réviser, leçon plein écran et ses 6 étapes, réglages, langue, délégation des clics |
 
@@ -51,7 +54,7 @@ dans les leçons. Chaque leçon s'enveloppe dans `(function(){ … })();` pour n
 2. **Le prof** — 5 à 8 écrans animés, une idée par écran, exemples coraniques.
 3. **Laboratoire** — manipulation propre à la leçon (`renderLab` + `onClick`).
 4. **Coran** — versets analysés mot par mot (mots collés en doré, découpés au toucher).
-5. **Exercices** — 25 à 35 questions mélangées, toutes ancrées dans un verset.
+5. **Exercices** — 25 à 35 questions, toutes ancrées dans un verset, posées par séries de 10.
 6. **Fiche** — tableau récapitulatif + « la méthode en une phrase » + leçon suivante.
 
 ## Design
@@ -69,6 +72,7 @@ Même famille que l'app Coran de l'utilisateur (fond noir, or discret, Plus Jaka
 - **Zéro arabe** : `٠` est un point. Jamais de « · » ni de « . » collé à un chiffre arabe (٢ se lirait ٢٠) :
   écrire `١- …`, `سورة: ٢`, et `rf('S:V')` pour une référence dans une pastille.
 - Français : les espaces insécables (« : », « ? », guillemets) sont posées par `T` et `L`, ne pas les écrire.
+- Taille de l'arabe réglable : toute police arabe du contenu s'écrit `font-size:calc(… * var(--as))`.
 - Mobile d'abord (390 px, et rien ne déborde à 320 px), zones tactiles de 44 px, `prefers-reduced-motion` respecté.
 
 ## Publier
@@ -81,5 +85,5 @@ Même famille que l'app Coran de l'utilisateur (fond noir, or discret, Plus Jaka
 L'artifact est multi-fichiers. Dans une nouvelle conversation, il faut d'abord le **lire**
 (`Artifact` action `read` avec l'URL), puis publier avec `url` = l'URL ci-dessus,
 `file_path` = `app/index.html` et `files` = tous les fichiers (`css/app.css`, `js/core.js`,
-`js/app.js`, `fonts/nahw-voyelles.woff2`, chaque `lessons/*.js`), chemins relatifs à `app/` (utiliser `root: "app"`).
+`js/*.js`, `fonts/*.woff2`, chaque `lessons/*.js`), chemins relatifs à `app/` (utiliser `root: "app"`).
 Alternative : `python3 tools/bundle.py` produit `dist/nahw-saghir.html` en un seul fichier.

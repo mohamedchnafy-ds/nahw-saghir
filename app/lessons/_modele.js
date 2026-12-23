@@ -74,7 +74,6 @@ LX.Q = [
     opts:[['ـتْ','tâ’ sâkina','تَاءُ التَّأْنِيثِ'], ['لَمْ','la négation','لَمْ']], a:0,
     why:{fr:'…', ar:'…'}}
 ];
-LX.ui.quiz = newQuiz(LX.Q.length);
 
 /* ---------- 6. Fiche ---------- */
 LX.renderFiche = () => `

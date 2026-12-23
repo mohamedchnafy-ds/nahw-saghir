@@ -1,8 +1,8 @@
 /* js/core.js — Nahw Saghîr
    Outils partagés par toutes les leçons : langue (FR/عربي), mémoire locale, catégories
    grammaticales, références coraniques, et les moteurs communs (carte en arbre,
-   explorateur de versets, exercices). Chargé en premier. Ses déclarations de haut
-   niveau sont visibles des fichiers suivants (scripts classiques, même portée globale). */
+   explorateur de versets). Les exercices sont dans exercices.js, le son dans audio.js.
+   Chargé en premier. Ses déclarations de haut niveau sont visibles des fichiers suivants (scripts classiques, même portée globale). */
 const $ = s => document.querySelector(s);
 const ar = (t, cls='') => `<span class="ar ${cls}" lang="ar" dir="rtl">${t}</span>`;
 
@@ -24,6 +24,8 @@ const ICONS = {
   suite:'<path d="M9.500 5.500L16 12l-6.500 6.500"/>',
   bas:'<path d="M6 9.500l6 6 6-6"/>',
   fait:'<path d="M5.500 12.500l4.300 4.300L18.500 8"/>',
+  son:'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>',
+  stop:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>',
   jouer:'<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>'
 };
 const ico = (n, cls='') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -53,6 +55,7 @@ try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ s
 if (!saved.done) { try { const old = JSON.parse(localStorage.getItem('nahw-l1-v2')||'{}'); if (old && old.done && old.done.l1) saved.done = {l1:true}; if (old && old.lang) saved.lang = old.lang; } catch(e){} }
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){} };
 saved.done = saved.done || {}; saved.pos = saved.pos || {}; saved.best = saved.best || {}; saved.steps = saved.steps || {};
+saved.ans = saved.ans || {}; saved.rev = saved.rev || {}; saved.quiz = saved.quiz || {};   // exercices, voir js/exercices.js
 let LANG = saved.lang === 'ar' ? 'ar' : 'fr';
 // Espaces insécables du français (« : », « ? », guillemets…), posées à l'affichage : rien à écrire dans les leçons.
 const typo = s => typeof s === 'string' ? s.replace(/ (?=[:;!?»])/g, '\u00a0').replace(/« /g, '«\u00a0') : s;
@@ -64,6 +67,13 @@ const AN = n => LANG==='ar' ? String(n).replace(/ · /g, '، ').replace(/\d/g, d
 const rf = r => `<small class="rf">${AN(r)}</small>`;
 const PROF = () => `<span class="prof-badge" role="img" aria-label="${T('Le prof','الْأُسْتَاذُ')}">${ico('plume')}</span>`;
 const arWrap = s => s.replace(/([؀-ۿ][؀-ۿً-ْٰـ]*(?:\s[؀-ۿ][؀-ۿً-ْٰـ]*)*)/g, m => LANG==='ar'? m : ar(m));
+
+/* Message bref, au-dessus de la barre du bas. */
+function toast(msg){
+  document.querySelector('.toast')?.remove();
+  const t = document.createElement('p'); t.className = 'toast'; t.setAttribute('role','status'); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(), 4500);
+}
 
 /* ---------- Catégories (toutes leçons) ---------- */
 const CATS = {
@@ -98,10 +108,12 @@ const SET_PROMPT = {
 };
 
 const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',5:'الْمَائِدَة',11:'هُود',12:'يُوسُف',19:'مَرْيَم',20:'طه',48:'الْفَتْح',53:'النَّجْم',73:'الْمُزَّمِّل',81:'التَّكْوِير',82:'الِانْفِطَار',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',103:'الْعَصْر',105:'الْفِيل',108:'الْكَوْثَر',110:'النَّصْر',112:'الْإِخْلَاص',113:'الْفَلَق'};
-const refTag = r => { const [s,v] = r.split(':'); return `<span class="ref">${T(`Coran ${s}:${v}`, `${SURA[s]}: ${AN(v)}`)}</span>`; };
+/* Référence d'un verset : la toucher le fait écouter (js/audio.js). */
+const refTag = r => { const [s,v] = r.split(':');
+  return `<button class="ref" type="button" data-play="${r}" aria-label="${T(`Écouter le verset ${s}:${v}`,`اسْتَمِعْ: ${SURA[s]} ${AN(v)}`)}">${ico('son','i-off')}${ico('stop','i-on')}${T(`Coran ${s}:${v}`, `${SURA[s]}: ${AN(v)}`)}</button>`; };
 
 /* =====================================================================
-   MOTEURS PARTAGÉS : schéma, versets, exercices
+   MOTEURS PARTAGÉS : schéma, versets
    ===================================================================== */
 /* --- Carte dépliable (arbre) --- */
 const N = (label, fl, col, info, ex, kids) => ({label, fl, col, info, ex, kids});
@@ -213,69 +225,10 @@ function renderExplorer(Ls){
       <p class="ex-tr">${T(`« ${v.tr} » <small>(sens approché)</small>`,'')} ${refTag(v.ref)}</p>
       <div id="why">${whyHtml(Ls,vi)}</div>
     </div>
-    <div class="toolbar"><span class="small muted" id="exCount">${exCount(Ls)}</span><button class="ghost" type="button" data-act="revall">${T('Tout colorer','لَوِّنِ الْكُلَّ')}</button></div>
+    <div class="toolbar two">${playBtn(v.ref)}<button class="btn" type="button" data-act="revall">${T('Tout colorer','لَوِّنِ الْكُلَّ')}</button></div>
+    <p class="small muted center" id="exCount">${exCount(Ls)}</p>
     ${Ls.exLegend ? Ls.exLegend() : ''}
-    <p class="sources">${T('Sources : texte coranique de','الْمَصَادِرُ: نَصُّ الْقُرْآنِ مِنْ')} <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a> (${T('édition simple via','عَبْرَ')} <a href="https://alquran.cloud" target="_blank" rel="noopener">alquran.cloud</a>) · ${T('nature des mots vérifiée sur le','وَأَقْسَامُ الْكَلِمَاتِ مِنْ')} <a href="https://corpus.quran.com" target="_blank" rel="noopener">Quranic Arabic Corpus</a>.</p>`;
-}
-
-/* --- Exercices --- */
-const shuffle = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; };
-const newQuiz = n => ({ order: shuffle([...Array(n).keys()]), i:0, score:0, answered:false, picked:null, finished:false });
-const isRight = (q, v) => Array.isArray(q.a) ? q.a.map(String).includes(String(v)) : String(q.a)===String(v);
-function optCls(qz, q, o){
-  if (!qz.answered) return '';
-  if (isRight(q,o) && (!Array.isArray(q.a) || String(o)===String(qz.picked) || !isRight(q,qz.picked))) return 'right';
-  if (String(o)===String(qz.picked)) return 'wrong';
-  return '';
-}
-function renderQuiz(Ls){
-  const qz = Ls.ui.quiz, QQ = Ls.Q;
-  if (qz.finished) return renderScore(Ls);
-  const q = QQ[qz.order[qz.i]], n = QQ.length;
-  let body = '';
-  if (q.k==='choice'){
-    const set = q.set || 'fam';
-    body = `<p class="q-t">${L(SET_PROMPT[set])}</p>
-      <div class="q-verse" lang="ar">${q.pre}<mark>${q.hl}</mark>${q.post||''}</div>
-      <div class="opts ${set==='nm'?'two':''}">${SETS[set].map(o=>{ const f=CATS[o];
-        return `<button type="button" class="opt ${f.col} ${optCls(qz,q,o)}" data-ans="${o}" ${qz.answered?'disabled':''}>${T(`<span class="fr">${f.sfr||f.fr}</span>`,'')}<span class="ar" lang="ar">${f.sar||f.ar}</span></button>`; }).join('')}</div>`;
-  } else if (q.k==='sign'){
-    body = `<p class="q-t">${L(q.q)}</p>
-      <div class="opts">${q.opts.map((o,i)=>`<button type="button" class="opt ${optCls(qz,q,i)}" data-ans="${i}" ${qz.answered?'disabled':''}><span class="fr">${T(o[1],o[2])}</span><span class="ar" lang="ar">${o[0]}</span></button>`).join('')}</div>`;
-  } else {
-    body = `<p class="q-t">${L(q.q)}</p>
-      <div class="tap-words">${q.words.map((w,i)=>`<button type="button" class="${optCls(qz,q,i)}" data-ans="${i}" lang="ar" ${qz.answered?'disabled':''}>${w}</button>`).join('')}</div>`;
-  }
-  return `
-    <div class="q-top"><span>${T(`Question ${qz.i+1} sur ${n}`,`السُّؤَالُ ${AN(qz.i+1)} مِنْ ${AN(n)}`)}</span><span>${T(qz.score>1?`${qz.score} bonnes réponses`:`${qz.score} bonne réponse`,`النَّتِيجَةُ ${AN(qz.score)}`)}</span></div>
-    <div class="bar"><i style="width:${(qz.i/n)*100}%"></i></div>
-    <div class="q-card">${body}<p class="q-ref">${refTag(q.ref)}</p></div>`;
-}
-/* Correction d'une question, affichée dans la barre du bas, sous le pouce. */
-function quizFeedback(Ls){
-  const qz = Ls.ui.quiz; if (qz.finished || !qz.answered) return '';
-  const q = Ls.Q[qz.order[qz.i]], good = isRight(q, qz.picked);
-  return `<div class="fb ${good?'ok':'ko'}" role="status"><b>${ico(good?'fait':'croix')}${good?T('Bien vu !','أَحْسَنْتَ!'):T('Pas tout à fait.','لَيْسَ تَمَامًا.')}</b><p>${L(q.why)}</p>
-    <button class="strong" type="button" data-act="qnext">${qz.i<Ls.Q.length-1?T('Question suivante','السُّؤَالُ التَّالِي'):T('Voir mon score','النَّتِيجَةُ')}</button></div>`;
-}
-function renderScore(Ls){
-  const qz = Ls.ui.quiz, n = Ls.Q.length, s = qz.score, pct = s/n, C = 2*Math.PI*62, best = saved.best[Ls.id];
-  const msg = pct===1 ? T('Parfait. Leçon maîtrisée.','مُمْتَازٌ! أَتْقَنْتَ الدَّرْسَ.')
-    : pct>=.75 ? T('Très bien. Relis la fiche pour les points manqués.','جَيِّدٌ جِدًّا. رَاجِعِ الْخُلَاصَةَ لِمَا فَاتَكَ.')
-    : pct>=.5 ? T('Bon début. Repasse par le laboratoire, puis réessaie.','بِدَايَةٌ طَيِّبَةٌ. ارْجِعْ إِلَى الْمُخْتَبَرِ ثُمَّ أَعِدِ الْمُحَاوَلَةَ.')
-    : T('Reprends l’explication du prof et les versets, puis recommence.','ارْجِعْ إِلَى الشَّرْحِ وَالْآيَاتِ ثُمَّ أَعِدْ.');
-  return `
-    <h1>${T('Ton résultat','نَتِيجَتُكَ')}</h1>
-    <div class="card score">
-      <svg class="ring" viewBox="0 0 150 150" aria-label="${s}/${n}">
-        <circle class="bg" cx="75" cy="75" r="62"/>
-        <circle class="fg" id="ringFg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-target="${C*(1-pct)}"/>
-        <text x="75" y="75">${AN(s)}</text>
-      </svg>
-      <p class="score-msg">${msg}</p>
-      ${best!=null?`<p class="muted small">${T(`${s} sur ${n}. Meilleur score : ${best}.`,`${AN(s)} مِنْ ${AN(n)}. أَفْضَلُ نَتِيجَةٍ: ${AN(best)}.`)}</p>`:''}
-      <div class="row"><button class="btn" type="button" data-act="qrestart">${ico('reviser')}${T('Refaire une série mélangée','سِلْسِلَةٌ جَدِيدَةٌ')}</button></div>
-    </div>`;
+    <p class="sources">${T('Sources : texte coranique de','الْمَصَادِرُ: نَصُّ الْقُرْآنِ مِنْ')} <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a> (${T('édition simple via','عَبْرَ')} <a href="https://alquran.cloud" target="_blank" rel="noopener">alquran.cloud</a>) · ${T('nature des mots vérifiée sur le','وَأَقْسَامُ الْكَلِمَاتِ مِنْ')} <a href="https://corpus.quran.com" target="_blank" rel="noopener">Quranic Arabic Corpus</a> · ${T('récitation de Mahmoud Khalil Al-Husary, via','وَالتِّلَاوَةُ لِمَحْمُودٍ خَلِيلٍ الْحُصَرِيِّ مِنْ')} <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>.</p>`;
 }
 
 /* ---------- Gabarits communs aux leçons ---------- */
@@ -295,7 +248,7 @@ const COURSE = [
 const MODULES_FR = ['Le mot','La phrase verbale','La phrase nominale','Les noms à l’accusatif','Les noms au génitif','Les mots qui s’accordent','Le verbe inaccompli'];
 const COURSE_FLAT = COURSE.flatMap(([, ls]) => ls);
 const LESSONS = [];
-function registerLesson(Ls){ LESSONS.push(Ls); LESSONS.sort((a,b)=>a.idx-b.idx); }
+function registerLesson(Ls){ LESSONS.push(Ls); LESSONS.sort((a,b)=>a.idx-b.idx); indexQuestions(Ls); }
 /* Fin de fiche. « Terminer la leçon » est le bouton de la barre du bas (app.js). */
 function finishBlock(Ls){
   return saved.done[Ls.id] ? `<p class="done-badge">${ico('fait')}${T('Leçon terminée','أَتْمَمْتَ الدَّرْسَ')}</p>` : '';

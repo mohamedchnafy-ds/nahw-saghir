@@ -407,7 +407,6 @@ L2.Q = [
     opts:[['مُضَافٌ إِلَى نَكِرَةٍ','il est annexé à un indéfini','مُضَافٌ إِلَى نَكِرَةٍ'],['أَلْ','il porte أَلْ','فِيهِ أَلْ'],['ضَمِيرٌ','c’est un pronom','ضَمِيرٌ']], a:0,
     why:{fr:'Seule l’annexion à une مَعْرِفَةٌ rend défini. شَهْرٍ est indéfini.', ar:'لَا تُعَرِّفُ الْإِضَافَةُ إِلَّا إِذَا كَانَ الْمُضَافُ إِلَيْهِ مَعْرِفَةً.'}}
 ];
-L2.ui.quiz = newQuiz(L2.Q.length);
 L2.labName = {fr:'Détecteur', ar:'الْكَاشِفُ'};
 if (saved.det2) L2.ui.det.st = saved.det2;
 

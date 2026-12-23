@@ -12,7 +12,7 @@ const stepsOf = Ls => [
   {ico:'prof',  name:{fr:'Le prof',ar:'الشَّرْحُ'}, subs:Ls.prof.length, render:()=>Ls.prof[state.sub]()},
   {ico:'labo',  name:Ls.labName||{fr:'Laboratoire',ar:'الْمُخْتَبَرُ'}, subs:1, render:Ls.renderLab},
   {ico:'coran', name:{fr:'Coran',ar:'الْآيَاتُ'}, subs:1, render:()=>renderExplorer(Ls)},
-  {ico:'exos',  name:{fr:'Exercices',ar:'التَّمَارِينُ'}, subs:1, render:()=>renderQuiz(Ls)},
+  {ico:'exos',  name:{fr:'Exercices',ar:'التَّمَارِينُ'}, subs:1, render:()=>renderQuiz(serieOf(Ls))},
   {ico:'fiche', name:{fr:'Fiche',ar:'الْخُلَاصَةُ'}, subs:1, render:Ls.renderFiche}
 ];
 
@@ -39,7 +39,7 @@ function stepHint(Ls, i){
     T(`${Ls.prof.length} écrans animés`,`الشَّاشَاتُ: ${AN(Ls.prof.length)}`),
     T('Tu manipules les mots toi-même','جَرِّبْ بِنَفْسِكَ'),
     T(`${Ls.verses.length} versets, ${words} mots à découvrir`,`الْآيَاتُ: ${AN(Ls.verses.length)}، الْكَلِمَاتُ: ${AN(words)}`),
-    best==null ? T(`${Ls.Q.length} questions`,`الْأَسْئِلَةُ: ${AN(Ls.Q.length)}`) : T(`${Ls.Q.length} questions, ton meilleur score : ${best}`,`الْأَسْئِلَةُ: ${AN(Ls.Q.length)}، أَفْضَلُ نَتِيجَةٍ: ${AN(best)}`),
+    best==null ? T(`${Ls.Q.length} questions, par séries de ${SERIE}`,`الْأَسْئِلَةُ: ${AN(Ls.Q.length)}`) : T(`${best} sur ${Ls.Q.length} réussies`,`الصَّحِيحَةُ: ${AN(best)} مِنْ ${AN(Ls.Q.length)}`),
     T('Le tableau à retenir','جَدْوَلُ الدَّرْسِ')
   ][i];
 }
@@ -53,7 +53,8 @@ const TABS = [
   {id:'parcours', ico:'parcours', name:{fr:'Parcours',ar:'الدُّرُوسُ'},   title:{fr:'Parcours',ar:'خُطَّةُ الدُّرُوسِ'}, over:'خُطَّةُ الدُّرُوسِ',   render:tabParcours},
   {id:'reviser',  ico:'reviser',  name:{fr:'Réviser',ar:'الْمُرَاجَعَةُ'}, title:{fr:'Réviser',ar:'الْمُرَاجَعَةُ'},     over:'الْمُرَاجَعَةُ',      render:tabReviser}
 ];
-let view = 'lecon';          // un onglet, ou 'lesson' (leçon en plein écran)
+let view = 'lecon';          // un onglet, 'lesson' (leçon en plein écran) ou 'review' (révision des erreurs)
+let review = null;           // la révision en cours
 let lastTab = 'lecon';       // l'onglet où revenir en quittant la leçon
 const tabScroll = {};        // et à quelle hauteur
 
@@ -92,7 +93,8 @@ function tabParcours(){
 }
 
 function tabReviser(){
-  return `<p class="lead-p">${T('Retrouve une fiche, des versets ou des exercices sans reprendre la leçon depuis le début.','ارْجِعْ إِلَى الْخُلَاصَةِ أَوِ الْآيَاتِ أَوِ التَّمَارِينِ مُبَاشَرَةً.')}</p>
+  return `${reviewCard()}
+    <h2 class="sec">${T('Par leçon','حَسَبَ الدَّرْسِ')}</h2>
     ${LESSONS.map(Ls=>`<section class="rev"><div class="rev-h"><div>${T(`<span class="ar gold" lang="ar" dir="rtl">${Ls.titleAr}</span><h2>${Ls.title.fr}</h2>`,`<h2>${Ls.titleAr}</h2>`)}<small>${statusOf(Ls)}</small></div>${scoreRing(saved.best[Ls.id], Ls.Q.length)}</div>
       <div class="rev-b">${[[5,'fiche',{fr:'Fiche',ar:'الْخُلَاصَةُ'}],[4,'exos',{fr:'Exercices',ar:'التَّمَارِينُ'}],[3,'coran',{fr:'Versets',ar:'الْآيَاتُ'}]].map(([s,ic,nm])=>`<button type="button" data-review="${Ls.idx}:${s}">${ico(ic)}${L(nm)}</button>`).join('')}</div></section>`).join('')}`;
 }
@@ -103,6 +105,7 @@ function tabReviser(){
 function applyMode(){
   const m = saved.mode || 'nuit', day = m==='jour' || (m==='auto' && !matchMedia('(prefers-color-scheme: dark)').matches);
   if (day) document.documentElement.dataset.mode = 'jour'; else delete document.documentElement.dataset.mode;
+  document.documentElement.style.setProperty('--as', saved.arSize || 1);
   const tc = $('meta[name="theme-color"]'); if (tc) tc.content = day ? '#F4F4F2' : '#0A0A0A';
 }
 function label(el, text, icon){ el.innerHTML = icon; el.setAttribute('aria-label', text); }
@@ -115,22 +118,34 @@ function applyLang(){
   label($('#setBtn'), T('Réglages','الْإِعْدَادَاتُ'), ico('reglages'));
   label($('#prevBtn'), T('Retour','رُجُوعٌ'), ico('retour','flip'));
   $('#tabs').setAttribute('aria-label', T('Sections','الْأَقْسَامُ'));
-  if (!$('#tabs').children.length) $('#tabs').innerHTML = '<span class="tab-ink"></span>' + TABS.map(t=>`<button type="button" data-tab="${t.id}"><i>${ico(t.ico)}</i><span></span></button>`).join('');
+  if (!$('#tabs').children.length) $('#tabs').innerHTML = '<span class="tab-ink"></span>' + TABS.map(t=>`<button type="button" data-tab="${t.id}"><i>${ico(t.ico)}</i><span></span>${t.id==='reviser'?'<em id="due"></em>':''}</button>`).join('');
   TABS.forEach(t=>{ $(`#tabs [data-tab="${t.id}"] span`).textContent = L(t.name); });
 }
 /* fresh : nouvel écran, on joue l'entrée. Sinon (réponse, essai au labo…) l'écran ne rejoue rien. */
 function render(fresh){
   applyLang();
-  document.body.dataset.view = view==='lesson' ? 'lesson' : 'tab';
-  if (view==='lesson') renderLesson(fresh); else renderTab(fresh);
-  persist();
+  document.body.dataset.view = isTab() ? 'tab' : view;
+  if (fresh) stopAudio();
+  if (view==='lesson') renderLesson(fresh); else if (view==='review') renderReview(fresh); else renderTab(fresh);
+  markPlaying(); persist();
 }
+const isTab = () => TABS.some(t=>t.id===view);
 function renderTab(fresh){
   const i = TABS.findIndex(t=>t.id===view), t = TABS[i];
   $('#topTitle').innerHTML = `${T(`<span class="ar gold" lang="ar" dir="rtl">${t.over}</span>`,'')}<h1>${L(t.title)}</h1>`;
   $('#main').innerHTML = `<div class="stage ${fresh?'fresh':''}">${t.render()}</div>`;
   $('#tabs').style.setProperty('--i', i);
   TABS.forEach(x=>{ const b = $(`#tabs [data-tab="${x.id}"]`); if (x===t) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  const due = dueKeys().length; $('#due').textContent = due ? AN(due) : '';
+}
+/* La révision : les mêmes exercices, sans les étapes d'une leçon autour. */
+function renderReview(fresh){
+  $('#main').innerHTML = `<div class="stage ${fresh?'fresh':''}">${renderQuiz(review)}</div>`;
+  $('#stepper').innerHTML = `<span class="solo">${T('Révision','الْمُرَاجَعَةُ')}</span>`;
+  $('#subDots').innerHTML = '';
+  $('#nextBtn').classList.remove('soft'); $('#nextBtn').textContent = T('Terminer','إِنْهَاءٌ');
+  $('#feedback').innerHTML = quizFeedback(review); $('#cap').hidden = !review.finished;
+  afterRender();
 }
 function renderLesson(fresh){
   const S = stepsOf(cur), p = pos(cur);
@@ -142,15 +157,18 @@ function renderLesson(fresh){
   $('#stepper').innerHTML = S.map((s,i)=>`<button type="button" class="seg ${st[i]==='done'?'done':''} ${i===p.step?'cur':''}" data-step="${i}" aria-label="${L(s.name)}" ${i===p.step?'aria-current="step"':''}><i></i></button>`).join('') + `<span aria-hidden="true">${L(S[p.step].name)}</span>`;
 
   // barre du bas : retour, position dans l'étape, et la seule action forte de l'écran
-  const n = S[p.step].subs, last = p.step===5, qz = cur.ui.quiz, inQuiz = p.step===4 && !qz.finished;
+  const n = S[p.step].subs, last = p.step===5, qz = serieOf(cur), inQuiz = p.step===4 && !qz.finished;
   $('#subDots').innerHTML = n>1 ? Array.from({length:n},(_,i)=>`<i class="${i===state.sub?'on':''}"></i>`).join('') : '';
   $('#prevBtn').disabled = p.step===0 && state.sub===0;
   $('#nextBtn').classList.toggle('soft', inQuiz);
   $('#nextBtn').textContent = last ? (!isDone(cur) ? T('Terminer la leçon','أَتِمَّ الدَّرْسَ') : nextLesson(cur) ? T('Leçon suivante','الدَّرْسُ التَّالِي') : T('Revenir à mes leçons','الْعَوْدَةُ إِلَى الدُّرُوسِ'))
     : inQuiz ? T('Passer à la fiche','إِلَى الْخُلَاصَةِ')
     : state.sub < n-1 ? T('Suivant','التَّالِي') : `${T('Suite','التَّالِي')}${T(' : ',': ')}${L(S[p.step+1].name)}`;
-  const fb = p.step===4 ? quizFeedback(cur) : '';
+  const fb = p.step===4 ? quizFeedback(qz) : '';
   $('#feedback').innerHTML = fb; $('#cap').hidden = !!fb;
+  afterRender();
+}
+function afterRender(){
   wrapArabic(); fitTree(); fitDock();
   const ring = $('#ringFg'); if (ring) requestAnimationFrame(()=>requestAnimationFrame(()=>{ ring.style.strokeDashoffset = ring.dataset.target; }));
 }
@@ -178,23 +196,23 @@ const top0 = () => window.scrollTo(0,0);
 try { history.scrollRestoration = 'manual'; } catch(e){}   // c'est tabScroll qui ramène à la bonne hauteur
 function showTab(id, y=0){ view = lastTab = id; render(true); window.scrollTo(0,y); }
 /* Une seule entrée d'historique pour la leçon : le geste « retour » du téléphone la quitte. */
-function enter(){
-  if (view!=='lesson'){ tabScroll[view] = window.scrollY; lastTab = view; view = 'lesson';
+function enter(to){
+  if (isTab()){ tabScroll[view] = window.scrollY; lastTab = view;
     try { history[history.state && history.state.nahw ? 'replaceState' : 'pushState']({nahw:'lesson'},''); } catch(e){} }
-  render(true); top0();
+  view = to; render(true); top0();
 }
 function leave(){
-  if (view!=='lesson') return;
+  if (isTab()) return;
   try { if (history.state && history.state.nahw) history.replaceState({nahw:'tab'},''); } catch(e){}
   showTab(lastTab, tabScroll[lastTab]||0);
 }
-window.addEventListener('popstate', ()=>{ if (view==='lesson') showTab(lastTab, tabScroll[lastTab]||0); });
+window.addEventListener('popstate', ()=>{ if (!isTab()) showTab(lastTab, tabScroll[lastTab]||0); });
 
 function openLesson(i, step){
   cur = LESSONS.find(l=>l.idx===i) || cur; saved.cur = cur.idx; state.sub = 0;
   if (step!=null) pos(cur).step = step;
-  if (pos(cur).step===4 && cur.ui.quiz.finished) cur.ui.quiz = newQuiz(cur.Q.length);
-  enter();
+  if (pos(cur).step===4 && serieOf(cur).finished) startSerie(cur);
+  enter('lesson');
 }
 function go(step, sub=0){
   const p = pos(cur);
@@ -202,6 +220,7 @@ function go(step, sub=0){
   p.step = step; state.sub = sub; render(true); top0();
 }
 function next(){
+  if (view==='review'){ leave(); return; }
   const S = stepsOf(cur), p = pos(cur);
   if (state.sub < S[p.step].subs-1){ state.sub++; render(true); top0(); return; }
   if (p.step < 5){ go(p.step+1); return; }
@@ -210,6 +229,7 @@ function next(){
   else leave();
 }
 function prev(){
+  if (view==='review') return;
   const p = pos(cur);
   if (state.sub > 0){ state.sub--; render(true); top0(); }
   else if (p.step > 0) go(p.step-1, stepsOf(cur)[p.step-1].subs-1);
@@ -239,11 +259,13 @@ function openSettings(){
       <h3>${T('Apparence','الْمَظْهَرُ')}</h3>
       <div class="modes">${[['nuit',{fr:'Nuit',ar:'لَيْلِيٌّ'}],['jour',{fr:'Jour',ar:'نَهَارِيٌّ'}],['auto',{fr:'Auto',ar:'تِلْقَائِيٌّ'}]].map(([k,nm])=>`<button type="button" data-mode-set="${k}" aria-pressed="${m===k}"><span class="mode-p ${k}"><i lang="ar">نَحْوُ</i></span>${L(nm)}</button>`).join('')}</div>
       <p class="muted small">${T('Auto suit le mode sombre du téléphone.','الْمَظْهَرُ التِّلْقَائِيُّ يَتْبَعُ إِعْدَادَ الْهَاتِفِ.')}</p>
+      <h3>${T('Taille du texte arabe','حَجْمُ النَّصِّ الْعَرَبِيِّ')}</h3>
+      <div class="segc three">${[[1,'Normale','عَادِيٌّ'],[1.15,'Grande','كَبِيرٌ'],[1.3,'Très grande','كَبِيرٌ جِدًّا']].map(([k,f,a])=>`<button type="button" data-size-set="${k}" aria-label="${T(f,a)}" aria-pressed="${(saved.arSize||1)===k}"><i class="ar" lang="ar" style="font-size:${Math.round(22*k)}px">رَبِّ</i></button>`).join('')}</div>
       <h3>${T('Langue','اللُّغَةُ')}</h3>
       <div class="segc">${[['fr','Français'],['ar','الْعَرَبِيَّةُ']].map(([k,nm])=>`<button type="button" data-lang-set="${k}" lang="${k}" aria-pressed="${LANG===k}">${nm}</button>`).join('')}</div></div>`; };
   openDialog('sheet', html(), (e,d)=>{
-    const m = e.target.closest('[data-mode-set]'), l = e.target.closest('[data-lang-set]');
-    if (m){ saved.mode = m.dataset.modeSet; applyMode(); } else if (l) setLang(l.dataset.langSet); else return;
+    const m = e.target.closest('[data-mode-set]'), l = e.target.closest('[data-lang-set]'), z = e.target.closest('[data-size-set]');
+    if (m){ saved.mode = m.dataset.modeSet; applyMode(); } else if (z){ saved.arSize = +z.dataset.sizeSet; applyMode(); fitTree(); } else if (l) setLang(l.dataset.langSet); else return;
     persist(); d.innerHTML = html();
   });
 }
@@ -261,26 +283,35 @@ $('#stepper').addEventListener('click', e=>{ const b=e.target.closest('[data-ste
 $('#tabs').addEventListener('click', e=>{ const b=e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
 
 function onTab(e){
+  if (e.target.closest('[data-act="review"]')){ review = startReview(); enter('review'); return; }
   const o = e.target.closest('[data-open]'); if (o){ openLesson(+o.dataset.open); return; }
   const g = e.target.closest('[data-gostep]'); if (g){ openLesson(cur.idx, +g.dataset.gostep); return; }
   const r = e.target.closest('[data-review]'); if (r){ const [i,s] = r.dataset.review.split(':').map(Number); openLesson(i, s); }
 }
+/* Les clics d'une série, en leçon comme en révision. Renvoie true si le clic est traité. */
+function onQuiz(e, s){
+  const act = e.target.closest('[data-act]')?.dataset.act, ans = e.target.closest('[data-ans]');
+  if (act==='qnext'){
+    if (s.i < s.keys.length-1){ s.i++; s.answered = false; s.picked = null; } else s.finished = true;
+    render(true); top0(); return true;
+  }
+  if (ans && !s.answered && !s.finished){
+    answerQuestion(s, ans.dataset.ans); render();
+    $('.stage .right')?.scrollIntoView({block:'nearest', behavior:'smooth'}); return true;
+  }
+}
 function onLesson(e){
-  const Ls = cur, ex = Ls.ui.ex, qz = Ls.ui.quiz;
+  const Ls = cur, ex = Ls.ui.ex;
   const actEl = e.target.closest('[data-act]'), act = actEl?.dataset.act;
   if (act==='replay'){ render(); return; }
-  if (act==='vprev'){ ex.v = Math.max(0,ex.v-1); ex.seen[ex.v]=true; render(); return; }
-  if (act==='vnext'){ ex.v = Math.min(Ls.verses.length-1,ex.v+1); ex.seen[ex.v]=true; render(); return; }
+  if (act==='vprev'){ showVerse(ex.v-1); return; }
+  if (act==='vnext'){ showVerse(ex.v+1); return; }
   if (act==='revall'){ Ls.verses[ex.v].words.forEach((_,wi)=>ex.rev[ex.v+'-'+wi]=true); render(); return; }
-  if (act==='qnext'){
-    if (qz.i < Ls.Q.length-1){ qz.i++; qz.answered=false; qz.picked=null; }
-    else { qz.finished = true; if (saved.best[Ls.id]==null || qz.score>saved.best[Ls.id]) saved.best[Ls.id] = qz.score; }
-    render(true); top0(); return;
-  }
-  if (act==='qrestart'){ Ls.ui.quiz = newQuiz(Ls.Q.length); render(true); top0(); return; }
+  if (pos(Ls).step===4 && onQuiz(e, serieOf(Ls))) return;
+  if (act==='qrestart'){ startSerie(Ls); render(true); top0(); return; }
   if (act==='golesson'){ openLesson(+actEl.dataset.l); return; }
 
-  const vd = e.target.closest('[data-v]'); if (vd){ ex.v = +vd.dataset.v; ex.seen[ex.v]=true; render(); return; }
+  const vd = e.target.closest('[data-v]'); if (vd){ showVerse(+vd.dataset.v); return; }
   if (act==='treeall'){ Ls.ui.open = allPaths(Ls.tree,'r',{}); Ls.ui.fresh = null; redrawTree(Ls); return; }
   if (act==='treenone'){ Ls.ui.open = {r:true}; Ls.ui.sel = 'r'; redrawTree(Ls); return; }
   const tn = e.target.closest('[data-tn]');
@@ -299,17 +330,50 @@ function onLesson(e){
     const nb = document.querySelector(`[data-ex="${k}"]`); if (nb) nb.classList.add('flash');
     $('#why').innerHTML = whyHtml(Ls,vi); $('#exCount').innerHTML = exCount(Ls); return;
   }
-  const ans = e.target.closest('[data-ans]');
-  if (ans && !qz.answered && pos(Ls).step===4){
-    const q = Ls.Q[qz.order[qz.i]];
-    qz.picked = ans.dataset.ans; qz.answered = true;
-    if (isRight(q, qz.picked)) qz.score++;
-    render(); $('.stage .right')?.scrollIntoView({block:'nearest', behavior:'smooth'}); return;
-  }
   if (Ls.onClick) Ls.onClick(e);
 }
-$('#main').addEventListener('click', e=>{ if (view==='lesson'){ onLesson(e); wrapArabic(); } else onTab(e); });
-$('#feedback').addEventListener('click', onLesson);
+function showVerse(i){
+  const ex = cur.ui.ex, v = Math.max(0, Math.min(cur.verses.length-1, i));
+  if (v!==ex.v) stopAudio();
+  ex.v = v; ex.seen[v] = true; render();
+}
+function onMain(e){
+  if (view==='lesson'){ onLesson(e); wrapArabic(); } else if (view==='review') onQuiz(e, review); else onTab(e);
+}
+$('#main').addEventListener('click', onMain);
+$('#feedback').addEventListener('click', onMain);
+
+/* ---------- Glisser du doigt ----------
+   D'un écran au suivant ; dans l'étape Coran, d'un verset au suivant. Jamais dans les exercices, ni pour
+   terminer une leçon, ni sur l'arbre (il se fait glisser lui-même), ni depuis le bord (geste retour du téléphone). */
+let drag = null;
+const swipe = dir => {                       // dir : 1 = avancer, -1 = reculer. Renvoie l'action, ou rien.
+  const s = pos(cur).step, ex = cur.ui.ex;
+  if (view!=='lesson' || s===4) return;
+  if (s===3) return ex.v+dir >= 0 && ex.v+dir < cur.verses.length ? ()=>showVerse(ex.v+dir) : undefined;
+  if (dir>0) return s<5 ? next : undefined;
+  return s>0 || state.sub>0 ? prev : undefined;
+};
+$('#main').addEventListener('touchstart', e=>{
+  const t = e.touches[0]; drag = null;
+  if (view!=='lesson' || e.touches.length>1 || t.clientX<24 || t.clientX>innerWidth-24 || e.target.closest('.mm-wrap')) return;
+  drag = {x:t.clientX, y:t.clientY, dx:0, on:false, el:$('.stage')};
+}, {passive:true});
+$('#main').addEventListener('touchmove', e=>{
+  if (!drag) return;
+  const t = e.touches[0], dx = t.clientX-drag.x, dy = t.clientY-drag.y;
+  if (!drag.on){ if (Math.abs(dy)>10 && Math.abs(dy)>Math.abs(dx)){ drag = null; return; } if (Math.abs(dx)<14 || Math.abs(dx)<1.4*Math.abs(dy)) return; drag.on = true; }
+  e.preventDefault(); drag.dx = dx;
+  const can = swipe((dx<0) === (LANG!=='ar') ? 1 : -1);
+  drag.el.style.transform = `translateX(${dx*(can?.45:.12)}px)`; drag.el.style.opacity = can ? 1-Math.min(.5, Math.abs(dx)/500) : 1;
+}, {passive:false});
+const dragEnd = e=>{
+  if (!drag) return; const d = drag; drag = null; if (!d.on) return;
+  const act = e.type==='touchend' && Math.abs(d.dx)>64 && swipe((d.dx<0) === (LANG!=='ar') ? 1 : -1);
+  if (act) act(); else { d.el.style.transition = 'transform .3s var(--glide),opacity .3s'; d.el.style.transform = ''; d.el.style.opacity = ''; }
+};
+$('#main').addEventListener('touchend', dragEnd);
+$('#main').addEventListener('touchcancel', dragEnd);
 
 window.addEventListener('resize', ()=>{ fitTree(); fitDock(); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyMode);

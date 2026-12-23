@@ -326,7 +326,6 @@ L1.Q = [
     opts:[['مَا','le mot مَا','مَا'],['لَمْ','la négation lam','لَمْ'],['ـتْ','tâ’ sâkina','تَاءُ التَّأْنِيثِ'],['يَا','l’appel','النِّدَاءُ']], a:1,
     why:{fr:'لَمْ n’entre que sur le مُضَارِعٌ.', ar:'لَمْ لَا تَدْخُلُ إِلَّا عَلَى الْمُضَارِعِ.'}}
 ];
-L1.ui.quiz = newQuiz(L1.Q.length);
 L1.labName = {fr:'Laboratoire', ar:'الْمُخْتَبَرُ'};
 if (saved.lab1) L1.ui.lab.tested = saved.lab1;
 

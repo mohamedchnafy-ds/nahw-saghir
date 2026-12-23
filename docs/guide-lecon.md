@@ -37,13 +37,13 @@ Compter une conversation par leçon. Ordre de travail :
 | `idx` | nombre | position dans `COURSE` (0-based) |
 | `title`, `titleAr` | `{fr, ar}`, texte | affichés dans l'anneau de l'accueil, le parcours et la révision |
 | `labName` | `{fr, ar}` | nom de l'étape 3 (« Laboratoire », « Détecteur »…) |
-| `ui` | objet | état : `sel`, `open` (carte), `ex` (versets), `quiz`, + état du labo |
+| `ui` | objet | état : `sel`, `open` (carte), `ex` (versets), + état du labo |
 | `schema` | `{h1, prof}` | titre et texte du prof de la carte |
 | `tree` | `N(...)` | arbre de la carte |
 | `prof` | fonctions → HTML | écrans du prof |
 | `renderLab`, `onClick` | fonctions | laboratoire |
 | `verses`, `exTitle`, `exProf`, `exLegend?` | | explorateur de versets |
-| `Q` | tableau | questions ; `ui.quiz = newQuiz(Q.length)` |
+| `Q` | tableau | questions ; les séries et la révision s'en servent toutes seules. Changer le texte d'une question oublie les réponses déjà données |
 | `renderFiche` | fonction → HTML | fiche, avec `finishBlock(Lx)` et `nextBlock(idx+1)` ; sur téléphone chaque ligne de tableau devient une carte (1re case `td.fam`, puis l'idée, puis les cases titrées) |
 
 Catégories existantes dans `CATS` : `ism`, `fiil`, `madi`, `mudari`, `amr`, `harf`, `nak`, `mar`,

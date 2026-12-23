@@ -3,7 +3,9 @@
 Ouvre app/index.html dans Chromium (Playwright). Dans les deux langues, de nuit puis de jour :
 les trois onglets et les réglages, puis pour CHAQUE leçon enregistrée : déplie toute la carte,
 parcourt les écrans du prof, ouvre le laboratoire, touche tous les mots de tous les versets,
-répond à tout le quiz, termine la leçon depuis la fiche et revient à l'onglet de départ.
+répond à tous les exercices, série par série (avec une fermeture en plein milieu), termine la leçon
+depuis la fiche et revient à l'onglet de départ. Puis la révision des erreurs, dates comprises.
+La moitié des passages se fait avec le texte arabe au plus grand.
 Échoue s'il y a la moindre erreur JavaScript ou un débordement horizontal, sur n'importe
 quel écran, à 390 px et à 320 px.
 
@@ -34,13 +36,12 @@ async def click(pg, sel):
     await pg.eval_on_selector(sel, "el => el.dispatchEvent(new MouseEvent('click', {bubbles:true}))")
 
 
-async def session(browser, lang, mode, errors):
-    where = f"[{lang}, {mode}]"
+async def session(browser, lang, mode, size, errors):
+    where = f"[{lang}, {mode}, arabe × {size}]"
     ctx = await browser.new_context(viewport={"width": 390, "height": 844})
     pg = await ctx.new_page()
     pg.on("pageerror", lambda e: errors.append(f"{where} {e}"))
-    # Les polices Google peuvent être bloquées hors ligne : on ignore ces échecs réseau.
-    pg.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errors.append(f"{where} {m.text}"))
+    pg.on("console", lambda m: m.type == "error" and "favicon" not in str(m.location) and errors.append(f"{where} {m.text}"))
     await pg.goto(f"http://127.0.0.1:{PORT}/index.html")
 
     async def fits(name):
@@ -58,6 +59,7 @@ async def session(browser, lang, mode, errors):
     await click(pg, "#setBtn")
     await click(pg, f'[data-lang-set="{lang}"]')
     await click(pg, f'[data-mode-set="{mode}"]')
+    await click(pg, f'[data-size-set="{size}"]')
     await fits("réglages")
     await click(pg, "dialog [data-close]")
     if await pg.evaluate("document.documentElement.lang") != lang:
@@ -98,17 +100,26 @@ async def session(browser, lang, mode, errors):
             await fits(f"{name}, verset {v + 1}")
         # 5. quiz
         await step(4)
+        total = await pg.evaluate("cur.Q.length")
         nq = 0
-        while not await pg.query_selector(".ring"):
+        while await pg.evaluate("unseen(cur).length"):
+            if nq == 13:  # on ferme l'app au milieu d'une série : on doit retrouver la même question
+                before = await pg.evaluate("[serieOf(cur).i, serieOf(cur).keys.join()].join()")
+                await pg.reload()
+                await click(pg, '[data-gostep="4"]')
+                if await pg.evaluate("[serieOf(cur).i, serieOf(cur).keys.join()].join()") != before:
+                    errors.append(f"{where} {name} : la série n'a pas repris où elle en était")
             await click(pg, "[data-ans]")
-            if nq < 6:
-                await fits(f"{name}, question {nq + 1}")
+            await fits(f"{name}, question {nq + 1}")
             await click(pg, '[data-act="qnext"]')
             nq += 1
+            if await pg.query_selector(".ring"):
+                await fits(f"{name}, score")
+                await click(pg, '[data-act="qrestart"]')
             if nq > 200:
-                raise SystemExit("quiz sans fin")
-        await fits(f"{name}, score")
-        await click(pg, '[data-act="qrestart"]')
+                raise SystemExit("exercices sans fin")
+        if nq > total + 10:
+            errors.append(f"{where} {name} : {nq} réponses pour voir {total} questions")
         # 6. fiche, fin de leçon, retour à l'onglet de départ
         await step(5)
         await fits(f"{name}, fiche")
@@ -118,9 +129,34 @@ async def session(browser, lang, mode, errors):
         if not await pg.evaluate("isDone(cur)"):
             errors.append(f"{where} {name} n'est pas marquée terminée")
         await click(pg, "#mapBtn")
-        if await pg.evaluate("view") != "parcours":
-            errors.append(f"{where} {name} : quitter ne ramène pas au parcours")
+        if not await pg.evaluate("isTab()"):
+            errors.append(f"{where} {name} : la croix ne quitte pas la leçon")
+        await click(pg, '[data-tab="parcours"]')
         print(f"{where} {name} : carte {boxes} cases, {subs} écrans prof, {nv} versets / {words} mots, {nq} questions")
+    # révision : rien aujourd'hui, tout demain ; une bonne réponse repousse la question, une mauvaise la ramène à demain
+    missed = await pg.evaluate("revKeys().length")
+    if not missed or await pg.evaluate("dueKeys().length"):
+        errors.append(f"{where} les questions ratées devraient revenir demain ({missed})")
+    await click(pg, '[data-tab="reviser"]')
+    await fits("réviser, rien aujourd'hui")
+    await pg.evaluate("Object.values(saved.rev).forEach(r => { r.due = today(); }); render()")
+    await fits("réviser, à faire")
+    await click(pg, '[data-act="review"]')
+    n = await pg.evaluate("review.keys.length")
+    for i in range(n):
+        good = i % 2 == 0
+        key = await pg.evaluate("review.keys[review.i]")
+        await pg.evaluate('''good => { const {q} = QMAP[review.keys[review.i]];
+            [...document.querySelectorAll('[data-ans]')].find(b => isRight(q, b.dataset.ans) === good).click(); }''', good)
+        days = await pg.evaluate("k => daysUntil(saved.rev[k].due)", key)
+        if days != (3 if good else 1):
+            errors.append(f"{where} révision : question {'réussie' if good else 'ratée'} reportée de {days} jour(s)")
+        await fits(f"révision {i + 1}")
+        await click(pg, '[data-act="qnext"]')
+    await fits("révision terminée")
+    await click(pg, "#nextBtn")
+    if await pg.evaluate("view") != "reviser":
+        errors.append(f"{where} la révision ne ramène pas à l'onglet Réviser")
     # tout retrouver après fermeture
     await pg.reload()
     if not await pg.evaluate("LESSONS.every(isDone)"):
@@ -133,7 +169,8 @@ async def run():
     errors = []
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
-        await asyncio.gather(*(session(b, lang, mode, errors) for lang in ("fr", "ar") for mode in ("nuit", "jour")))
+        runs = [("fr", "nuit", 1), ("fr", "jour", 1.3), ("ar", "nuit", 1.3), ("ar", "jour", 1)]
+        await asyncio.gather(*(session(b, *r, errors) for r in runs))
         await b.close()
     httpd.shutdown()
     if errors:
