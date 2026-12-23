@@ -1,47 +1,57 @@
 /* js/app.js — Nahw Saghîr
    Coquille de l'application : trois onglets (Leçon, Parcours, Réviser), la leçon en plein écran avec
-   ses 6 étapes, les réglages, la bascule de langue, et la délégation des clics vers les moteurs communs
+   ses étapes, les réglages, la bascule de langue, et la délégation des clics vers les moteurs communs
    puis vers Ls.onClick de chaque leçon. Chargé en dernier, après toutes les leçons. */
 
 let cur = LESSONS.find(l=>l.idx===saved.cur) || LESSONS[0];
-const pos = l => saved.pos[l.id] || (saved.pos[l.id] = {step:0});
 const state = { sub: 0 };
 
+/* Les étapes d'une leçon. « Le cours » n'existe que pour les leçons qui ont un fichier NN-cours.js. */
 const stepsOf = Ls => [
-  {ico:'carte', name:{fr:'Carte',ar:'الْخَرِيطَةُ'}, subs:1, render:()=>renderSchema(Ls)},
-  {ico:'prof',  name:{fr:'Le prof',ar:'الشَّرْحُ'}, subs:Ls.prof.length, render:()=>Ls.prof[state.sub]()},
-  {ico:'labo',  name:Ls.labName||{fr:'Laboratoire',ar:'الْمُخْتَبَرُ'}, subs:1, render:Ls.renderLab},
-  {ico:'coran', name:{fr:'Coran',ar:'الْآيَاتُ'}, subs:1, render:()=>renderExplorer(Ls)},
-  {ico:'exos',  name:{fr:'Exercices',ar:'التَّمَارِينُ'}, subs:1, render:()=>renderQuiz(serieOf(Ls))},
-  {ico:'fiche', name:{fr:'Fiche',ar:'الْخُلَاصَةُ'}, subs:1, render:Ls.renderFiche}
-];
+  {id:'carte', name:{fr:'Carte',ar:'الْخَرِيطَةُ'}, subs:1, render:()=>renderSchema(Ls)},
+  {id:'prof',  name:{fr:'Le prof',ar:'الشَّرْحُ'}, subs:Ls.prof.length, render:()=>Ls.prof[state.sub]()},
+  COURS[Ls.id] && {id:'cours', name:{fr:'Le cours',ar:'الدَّرْسُ الْمُفَصَّلُ'}, subs:COURS[Ls.id].parts.length+1, render:()=>renderCours(Ls, state.sub)},
+  {id:'labo',  name:Ls.labName||{fr:'Laboratoire',ar:'الْمُخْتَبَرُ'}, subs:1, render:Ls.renderLab},
+  {id:'coran', name:{fr:'Coran',ar:'الْآيَاتُ'}, subs:1, render:()=>renderExplorer(Ls)},
+  {id:'exos',  name:{fr:'Exercices',ar:'التَّمَارِينُ'}, subs:1, render:()=>renderQuiz(serieOf(Ls))},
+  {id:'fiche', name:{fr:'Fiche',ar:'الْخُلَاصَةُ'}, subs:1, render:Ls.renderFiche}
+].filter(Boolean);
+
+/* Avant le cours complet, les étapes étaient enregistrées par numéro (0 à 5). */
+(() => { const OLD = ['carte','prof','labo','coran','exos','fiche'];
+  Object.values(saved.pos).forEach(p=>{ if (typeof p.step==='number') p.step = OLD[p.step] || 'carte'; });
+  Object.values(saved.steps).forEach(d=>OLD.forEach((id,i)=>{ if (d[i]!==undefined){ d[id] = d[i]; delete d[i]; } })); })();
+/* Où en est-on ? pos(Ls).step = identifiant de l'étape, .sub = écran dans l'étape */
+const pos = l => saved.pos[l.id] || (saved.pos[l.id] = {step:'carte', sub:0});
+const at = Ls => Math.max(0, stepsOf(Ls).findIndex(s=>s.id===pos(Ls).step));
 
 /* =====================================================================
    ÉTAT D'UNE LEÇON
    ===================================================================== */
 const isDone = Ls => !!saved.done[Ls.id];
 const doneSteps = Ls => saved.steps[Ls.id] || {};
-const isStarted = Ls => isDone(Ls) || Object.keys(doneSteps(Ls)).length > 0 || pos(Ls).step > 0;
+const isStarted = Ls => isDone(Ls) || Object.keys(doneSteps(Ls)).length > 0 || at(Ls) > 0 || pos(Ls).sub > 0;
 /* 'done' : étape faite ; 'now' : celle où reprendre ; '' : à venir */
-const stepStates = Ls => { const d = doneSteps(Ls), p = pos(Ls).step;
-  return [0,1,2,3,4,5].map(i => isDone(Ls) || d[i] ? 'done' : i===p ? 'now' : ''); };
+const stepStates = Ls => { const d = doneSteps(Ls), p = at(Ls);
+  return stepsOf(Ls).map((s,i) => d[s.id] || (isDone(Ls) && s.id!=='cours') ? 'done' : i===p && !isDone(Ls) ? 'now' : ''); };
 function statusOf(Ls){
   const best = saved.best[Ls.id], n = Ls.Q.length;
   if (isDone(Ls)) return best==null ? T('Terminée','مُكْتَمِلٌ') : T(`Terminée, ${best} sur ${n} aux exercices`,`مُكْتَمِلٌ، التَّمَارِينُ: ${AN(best)} مِنْ ${AN(n)}`);
-  if (isStarted(Ls)) return T(`En cours, étape ${pos(Ls).step+1} sur 6`,`الْحَالِيُّ، الْخُطْوَةُ ${AN(pos(Ls).step+1)} مِنْ ${AN(6)}`);
+  if (isStarted(Ls)) return T(`En cours, étape ${at(Ls)+1} sur ${stepsOf(Ls).length}`,`الْحَالِيُّ، الْخُطْوَةُ ${AN(at(Ls)+1)} مِنْ ${AN(stepsOf(Ls).length)}`);
   return T('Pas encore commencée','لَمْ يَبْدَأْ بَعْدُ');
 }
 /* Ce qu'on trouve dans chaque étape, compté dans la leçon elle-même. */
-function stepHint(Ls, i){
-  const words = Ls.verses.reduce((a,v)=>a+v.words.length,0), best = saved.best[Ls.id];
-  return [
-    T('Toute la leçon en un arbre','الدَّرْسُ كُلُّهُ فِي شَجَرَةٍ'),
-    T(`${Ls.prof.length} écrans animés`,`الشَّاشَاتُ: ${AN(Ls.prof.length)}`),
-    T('Tu manipules les mots toi-même','جَرِّبْ بِنَفْسِكَ'),
-    T(`${Ls.verses.length} versets, ${words} mots à découvrir`,`الْآيَاتُ: ${AN(Ls.verses.length)}، الْكَلِمَاتُ: ${AN(words)}`),
-    best==null ? T(`${Ls.Q.length} questions, par séries de ${SERIE}`,`الْأَسْئِلَةُ: ${AN(Ls.Q.length)}`) : T(`${best} sur ${Ls.Q.length} réussies`,`الصَّحِيحَةُ: ${AN(best)} مِنْ ${AN(Ls.Q.length)}`),
-    T('Le tableau à retenir','جَدْوَلُ الدَّرْسِ')
-  ][i];
+function stepHint(Ls, id){
+  const words = Ls.verses.reduce((a,v)=>a+v.words.length,0), best = saved.best[Ls.id], n = Ls.Q.length;
+  return {
+    carte: () => T('Toute la leçon en un arbre','الدَّرْسُ كُلُّهُ فِي شَجَرَةٍ'),
+    prof:  () => T(`${Ls.prof.length} écrans animés`,`الشَّاشَاتُ: ${AN(Ls.prof.length)}`),
+    cours: () => T(`${COURS[Ls.id].parts.length} parties, d’après deux grammairiens`,`الْأَجْزَاءُ: ${AN(COURS[Ls.id].parts.length)}`),
+    labo:  () => T('Tu manipules les mots toi-même','جَرِّبْ بِنَفْسِكَ'),
+    coran: () => T(`${Ls.verses.length} versets, ${words} mots à découvrir`,`الْآيَاتُ: ${AN(Ls.verses.length)}، الْكَلِمَاتُ: ${AN(words)}`),
+    exos:  () => best==null ? T(`${n} questions, par séries de ${SERIE}`,`الْأَسْئِلَةُ: ${AN(n)}`) : T(`${best} sur ${n} réussies`,`الصَّحِيحَةُ: ${AN(best)} مِنْ ${AN(n)}`),
+    fiche: () => T('Le tableau à retenir','جَدْوَلُ الدَّرْسِ')
+  }[id]();
 }
 const nextLesson = Ls => LESSONS.find(l=>l.idx===Ls.idx+1);
 
@@ -59,19 +69,19 @@ let lastTab = 'lecon';       // l'onglet où revenir en quittant la leçon
 const tabScroll = {};        // et à quelle hauteur
 
 function tabLecon(){
-  const Ls = cur, st = stepStates(Ls), S = stepsOf(Ls), p = pos(Ls).step, done = isDone(Ls), nx = nextLesson(Ls);
+  const Ls = cur, st = stepStates(Ls), S = stepsOf(Ls), p = at(Ls), done = isDone(Ls), nx = nextLesson(Ls);
   const cta = done && nx && !isDone(nx) ? `<button class="strong" type="button" data-open="${nx.idx}">${ico('jouer')}${T('Passer à la leçon suivante','الدَّرْسُ التَّالِي')}</button>`
-    : `<button class="strong" type="button" data-gostep="${done?0:p}">${ico('jouer')}${done ? T('Revoir la leçon','رَاجِعِ الدَّرْسَ') : isStarted(Ls) ? T(`Continuer : ${S[p].name.fr}`,`تَابِعْ: ${S[p].name.ar}`) : T('Commencer la leçon','ابْدَإِ الدَّرْسَ')}</button>`;
+    : `<button class="strong" type="button" data-gostep="${S[done?0:p].id}">${ico('jouer')}${done ? T('Revoir la leçon','رَاجِعِ الدَّرْسَ') : isStarted(Ls) ? T(`Continuer : ${S[p].name.fr}`,`تَابِعْ: ${S[p].name.ar}`) : T('Commencer la leçon','ابْدَإِ الدَّرْسَ')}</button>`;
   return `<section class="hero">
       ${ring6(st, harakat(Ls.titleAr))}
       ${T(`<h2>${Ls.title.fr}</h2>`,'')}
       <p class="hero-s">${T(`Leçon ${Ls.idx+1} sur ${COURSE_FLAT.length}`,`الدَّرْسُ ${AN(Ls.idx+1)} مِنْ ${AN(COURSE_FLAT.length)}`)}</p>
       ${cta}
     </section>
-    <h2 class="sec">${T('Les six étapes','الْخُطُوَاتُ السِّتُّ')}</h2>
-    <ol class="steps">${S.map((s,i)=>`<li><button type="button" class="step ${st[i]}" data-gostep="${i}" ${st[i]==='now'?'aria-current="step"':''}>
-      <span class="tile">${ico(s.ico)}</span>
-      <span class="step-t"><b>${L(s.name)}</b><small>${stepHint(Ls,i)}</small></span>
+    <h2 class="sec">${S.length===7 ? T('Les sept étapes','الْخُطُوَاتُ السَّبْعُ') : T('Les six étapes','الْخُطُوَاتُ السِّتُّ')}</h2>
+    <ol class="steps">${S.map((s,i)=>`<li><button type="button" class="step ${st[i]}" data-gostep="${s.id}" ${st[i]==='now'?'aria-current="step"':''}>
+      <span class="tile">${ico(s.id)}</span>
+      <span class="step-t"><b>${L(s.name)}</b><small>${stepHint(Ls,s.id)}</small></span>
       ${st[i]==='done' ? `<span class="check" role="img" aria-label="${T('Étape faite','خُطْوَةٌ مُكْتَمِلَةٌ')}">${ico('fait')}</span>` : ico('suite','flip')}
     </button></li>`).join('')}</ol>`;
 }
@@ -96,7 +106,7 @@ function tabReviser(){
   return `${reviewCard()}
     <h2 class="sec">${T('Par leçon','حَسَبَ الدَّرْسِ')}</h2>
     ${LESSONS.map(Ls=>`<section class="rev"><div class="rev-h"><div>${T(`<span class="ar gold" lang="ar" dir="rtl">${Ls.titleAr}</span><h2>${Ls.title.fr}</h2>`,`<h2>${Ls.titleAr}</h2>`)}<small>${statusOf(Ls)}</small></div>${scoreRing(saved.best[Ls.id], Ls.Q.length)}</div>
-      <div class="rev-b">${[[5,'fiche',{fr:'Fiche',ar:'الْخُلَاصَةُ'}],[4,'exos',{fr:'Exercices',ar:'التَّمَارِينُ'}],[3,'coran',{fr:'Versets',ar:'الْآيَاتُ'}]].map(([s,ic,nm])=>`<button type="button" data-review="${Ls.idx}:${s}">${ico(ic)}${L(nm)}</button>`).join('')}</div></section>`).join('')}`;
+      <div class="rev-b">${stepsOf(Ls).filter(x=>['cours','coran','exos','fiche'].includes(x.id)).reverse().map(x=>`<button type="button" data-review="${Ls.idx}:${x.id}">${ico(x.id)}${x.id==='coran' ? T('Versets','الْآيَاتُ') : L(x.name)}</button>`).join('')}</div></section>`).join('')}`;
 }
 
 /* =====================================================================
@@ -148,23 +158,24 @@ function renderReview(fresh){
   afterRender();
 }
 function renderLesson(fresh){
-  const S = stepsOf(cur), p = pos(cur);
-  if (p.step > 5) p.step = 0;
-  if (state.sub >= S[p.step].subs) state.sub = 0;
-  $('#main').innerHTML = `<div class="stage ${fresh?'fresh':''}">${S[p.step].render()}</div>`;
+  const S = stepsOf(cur), i0 = at(cur), step = S[i0], p = pos(cur);
+  if (state.sub >= step.subs) state.sub = 0;
+  p.step = step.id; p.sub = state.sub;
+  $('#main').innerHTML = `<div class="stage ${fresh?'fresh':''}">${step.render()}</div>`;
   labelTables();
   const st = stepStates(cur);
-  $('#stepper').innerHTML = S.map((s,i)=>`<button type="button" class="seg ${st[i]==='done'?'done':''} ${i===p.step?'cur':''}" data-step="${i}" aria-label="${L(s.name)}" ${i===p.step?'aria-current="step"':''}><i></i></button>`).join('') + `<span aria-hidden="true">${L(S[p.step].name)}</span>`;
+  $('#stepper').innerHTML = S.map((s,i)=>`<button type="button" class="seg ${st[i]==='done'?'done':''} ${i===i0?'cur':''}" data-step="${s.id}" aria-label="${L(s.name)}" ${i===i0?'aria-current="step"':''}><i></i></button>`).join('') + `<span aria-hidden="true">${L(step.name)}</span>`;
+  $('#stepper').style.setProperty('--n', S.length);
 
   // barre du bas : retour, position dans l'étape, et la seule action forte de l'écran
-  const n = S[p.step].subs, last = p.step===5, qz = serieOf(cur), inQuiz = p.step===4 && !qz.finished;
-  $('#subDots').innerHTML = n>1 ? Array.from({length:n},(_,i)=>`<i class="${i===state.sub?'on':''}"></i>`).join('') : '';
-  $('#prevBtn').disabled = p.step===0 && state.sub===0;
+  const n = step.subs, last = i0===S.length-1, qz = serieOf(cur), inQuiz = step.id==='exos' && !qz.finished;
+  $('#subDots').innerHTML = n>8 ? (state.sub ? `<span>${AN(state.sub)} / ${AN(n-1)}</span>` : '') : n>1 ? Array.from({length:n},(_,i)=>`<i class="${i===state.sub?'on':''}"></i>`).join('') : '';
+  $('#prevBtn').disabled = i0===0 && state.sub===0;
   $('#nextBtn').classList.toggle('soft', inQuiz);
   $('#nextBtn').textContent = last ? (!isDone(cur) ? T('Terminer la leçon','أَتِمَّ الدَّرْسَ') : nextLesson(cur) ? T('Leçon suivante','الدَّرْسُ التَّالِي') : T('Revenir à mes leçons','الْعَوْدَةُ إِلَى الدُّرُوسِ'))
     : inQuiz ? T('Passer à la fiche','إِلَى الْخُلَاصَةِ')
-    : state.sub < n-1 ? T('Suivant','التَّالِي') : `${T('Suite','التَّالِي')}${T(' : ',': ')}${L(S[p.step+1].name)}`;
-  const fb = p.step===4 ? quizFeedback(qz) : '';
+    : step.id==='cours' && !state.sub ? T('Commencer le cours','ابْدَإِ الدَّرْسَ') : state.sub < n-1 ? T('Suivant','التَّالِي') : `${T('Suite','التَّالِي')}${T(' : ',': ')}${L(S[i0+1].name)}`;
+  const fb = step.id==='exos' ? quizFeedback(qz) : '';
   $('#feedback').innerHTML = fb; $('#cap').hidden = !!fb;
   afterRender();
 }
@@ -208,31 +219,34 @@ function leave(){
 }
 window.addEventListener('popstate', ()=>{ if (!isTab()) showTab(lastTab, tabScroll[lastTab]||0); });
 
+/* Sans étape : on reprend où on en était. Avec : on y va, au même écran si c'est l'étape en cours. */
 function openLesson(i, step){
-  cur = LESSONS.find(l=>l.idx===i) || cur; saved.cur = cur.idx; state.sub = 0;
-  if (step!=null) pos(cur).step = step;
-  if (pos(cur).step===4 && serieOf(cur).finished) startSerie(cur);
+  cur = LESSONS.find(l=>l.idx===i) || cur; saved.cur = cur.idx;
+  const p = pos(cur); state.sub = step==null || step===p.step ? p.sub||0 : 0;
+  if (step!=null) p.step = step;
+  if (p.step==='exos' && serieOf(cur).finished) startSerie(cur);
   enter('lesson');
 }
-function go(step, sub=0){
-  const p = pos(cur);
-  if (step > p.step){ (saved.steps[cur.id] = saved.steps[cur.id] || {})[p.step] = true; }
-  p.step = step; state.sub = sub; render(true); top0();
+function go(id, sub=0){
+  const S = stepsOf(cur), p = pos(cur), from = at(cur), to = S.findIndex(s=>s.id===id);
+  if (to > from){ (saved.steps[cur.id] = saved.steps[cur.id] || {})[S[from].id] = true; }
+  p.step = id; state.sub = sub; render(true); top0();
 }
 function next(){
   if (view==='review'){ leave(); return; }
-  const S = stepsOf(cur), p = pos(cur);
-  if (state.sub < S[p.step].subs-1){ state.sub++; render(true); top0(); return; }
-  if (p.step < 5){ go(p.step+1); return; }
+  const S = stepsOf(cur), i = at(cur), s = S[i];
+  if (s.id==='cours' && state.sub) (saved.read[cur.id] = saved.read[cur.id] || {})[state.sub] = 1;
+  if (state.sub < s.subs-1){ state.sub++; render(true); top0(); return; }
+  if (i < S.length-1){ go(S[i+1].id); return; }
   if (!isDone(cur)) finish();
-  else if (nextLesson(cur)) openLesson(cur.idx+1, 0);
+  else if (nextLesson(cur)) openLesson(cur.idx+1, 'carte');
   else leave();
 }
 function prev(){
   if (view==='review') return;
-  const p = pos(cur);
+  const S = stepsOf(cur), i = at(cur);
   if (state.sub > 0){ state.sub--; render(true); top0(); }
-  else if (p.step > 0) go(p.step-1, stepsOf(cur)[p.step-1].subs-1);
+  else if (i > 0) go(S[i-1].id, S[i-1].subs-1);
 }
 
 /* ---------- Feuilles ---------- */
@@ -244,14 +258,14 @@ function openDialog(cls, html, onClick){
 }
 function finish(){
   const Ls = cur, nx = nextLesson(Ls), best = saved.best[Ls.id];
-  saved.done[Ls.id] = true; saved.steps[Ls.id] = {0:1,1:1,2:1,3:1,4:1,5:1}; persist(); render();
+  saved.done[Ls.id] = true; saved.steps[Ls.id] = Object.fromEntries(stepsOf(Ls).map(s=>[s.id,true])); persist(); render();
   openDialog('fin', `<div class="fin-in">
-      ${ring6(Array(6).fill('done'), harakat(Ls.titleAr))}
+      ${ring6(stepsOf(Ls).map(()=>'done'), harakat(Ls.titleAr))}
       <h2>${T('Leçon terminée','أَتْمَمْتَ الدَّرْسَ')}</h2>
       <p>${best==null ? T('Pense à faire les exercices pour vérifier que tout est clair.','لَا تَنْسَ التَّمَارِينَ لِتَخْتَبِرَ فَهْمَكَ.') : T(`Ton meilleur score aux exercices : ${best} sur ${Ls.Q.length}.`,`أَفْضَلُ نَتِيجَةٍ فِي التَّمَارِينِ: ${AN(best)} مِنْ ${AN(Ls.Q.length)}.`)}</p>
       <button class="strong" type="button" data-fin="next">${nx ? T('Leçon suivante','الدَّرْسُ التَّالِي') : T('Revenir à mes leçons','الْعَوْدَةُ إِلَى الدُّرُوسِ')}</button>
       <button class="link" type="button" data-close>${T('Relire la fiche','رَاجِعِ الْخُلَاصَةَ')}</button>
-    </div>`, (e,d)=>{ if (!e.target.closest('[data-fin]')) return; d.close(); if (nx) openLesson(nx.idx, 0); else leave(); });
+    </div>`, (e,d)=>{ if (!e.target.closest('[data-fin]')) return; d.close(); if (nx) openLesson(nx.idx, 'carte'); else leave(); });
 }
 function openSettings(){
   const html = () => { const m = saved.mode || 'nuit';
@@ -279,14 +293,14 @@ $('#prevBtn').addEventListener('click', prev);
 $('#mapBtn').addEventListener('click', leave);
 $('#setBtn').addEventListener('click', openSettings);
 $('#langBtn').addEventListener('click', ()=>setLang(LANG==='ar' ? 'fr' : 'ar'));
-$('#stepper').addEventListener('click', e=>{ const b=e.target.closest('[data-step]'); if (b) go(+b.dataset.step, 0); });
+$('#stepper').addEventListener('click', e=>{ const b=e.target.closest('[data-step]'); if (b) go(b.dataset.step); });
 $('#tabs').addEventListener('click', e=>{ const b=e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
 
 function onTab(e){
   if (e.target.closest('[data-act="review"]')){ review = startReview(); enter('review'); return; }
   const o = e.target.closest('[data-open]'); if (o){ openLesson(+o.dataset.open); return; }
-  const g = e.target.closest('[data-gostep]'); if (g){ openLesson(cur.idx, +g.dataset.gostep); return; }
-  const r = e.target.closest('[data-review]'); if (r){ const [i,s] = r.dataset.review.split(':').map(Number); openLesson(i, s); }
+  const g = e.target.closest('[data-gostep]'); if (g){ openLesson(cur.idx, g.dataset.gostep); return; }
+  const r = e.target.closest('[data-review]'); if (r){ const [i,s] = r.dataset.review.split(':'); openLesson(+i, s); }
 }
 /* Les clics d'une série, en leçon comme en révision. Renvoie true si le clic est traité. */
 function onQuiz(e, s){
@@ -307,7 +321,8 @@ function onLesson(e){
   if (act==='vprev'){ showVerse(ex.v-1); return; }
   if (act==='vnext'){ showVerse(ex.v+1); return; }
   if (act==='revall'){ Ls.verses[ex.v].words.forEach((_,wi)=>ex.rev[ex.v+'-'+wi]=true); render(); return; }
-  if (pos(Ls).step===4 && onQuiz(e, serieOf(Ls))) return;
+  if (pos(Ls).step==='exos' && onQuiz(e, serieOf(Ls))) return;
+  const ch = e.target.closest('[data-part]'); if (ch){ state.sub = +ch.dataset.part; render(true); top0(); return; }
   if (act==='qrestart'){ startSerie(Ls); render(true); top0(); return; }
   if (act==='golesson'){ openLesson(+actEl.dataset.l); return; }
 
@@ -349,10 +364,10 @@ $('#feedback').addEventListener('click', onMain);
 let drag = null;
 const swipe = dir => {                       // dir : 1 = avancer, -1 = reculer. Renvoie l'action, ou rien.
   const s = pos(cur).step, ex = cur.ui.ex;
-  if (view!=='lesson' || s===4) return;
-  if (s===3) return ex.v+dir >= 0 && ex.v+dir < cur.verses.length ? ()=>showVerse(ex.v+dir) : undefined;
-  if (dir>0) return s<5 ? next : undefined;
-  return s>0 || state.sub>0 ? prev : undefined;
+  if (view!=='lesson' || s==='exos') return;
+  if (s==='coran') return ex.v+dir >= 0 && ex.v+dir < cur.verses.length ? ()=>showVerse(ex.v+dir) : undefined;
+  if (dir>0) return s!=='fiche' ? next : undefined;
+  return at(cur)>0 || state.sub>0 ? prev : undefined;
 };
 $('#main').addEventListener('touchstart', e=>{
   const t = e.touches[0]; drag = null;

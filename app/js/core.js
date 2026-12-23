@@ -10,6 +10,7 @@ const ar = (t, cls='') => `<span class="ar ${cls}" lang="ar" dir="rtl">${t}</spa
 const ICONS = {
   carte:'<circle cx="19" cy="12" r="2.4"/><circle cx="5" cy="5.5" r="2.4"/><circle cx="5" cy="18.5" r="2.4"/><path d="M16.6 12H12M7.4 5.5H10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7.4"/>',
   prof:'<path d="M20.5 11.6c0 4.1-3.8 7.4-8.5 7.4-1 0-2-.2-2.9-.4L4 20.5l1.4-3.9a6.900 6.900 0 0 1-1.900-5c0-4.100 3.800-7.400 8.500-7.400s8.500 3.300 8.500 7.400z"/><path d="M8.600 10h6.800M8.600 13.200h4.200"/>',
+  cours:'<path d="M5 4.500h9.500a3 3 0 0 1 3 3v12.500H8a3 3 0 0 1-3-3z"/><path d="M5 17a2.500 2.500 0 0 1 2.500-2.500h10M8.800 8.300h5M8.800 11.300h3.200"/>',
   labo:'<path d="M9.500 3.500h5M10.500 3.500v5.600L5 18.200a1.600 1.600 0 0 0 1.400 2.300h11.200a1.600 1.600 0 0 0 1.400-2.300L13.500 9.100V3.500"/><path d="M7.700 14.500h8.600"/>',
   coran:'<path d="M3 5.700c2.600-1.300 6-1.200 9 .7 3-1.900 6.400-2 9-.7v13c-2.600-1.300-6-1.200-9 .7-3-1.900-6.400-2-9-.7z"/><path d="M12 6.400v13"/>',
   exos:'<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><path d="M8 12.300l2.800 2.800L16 9.500"/>',
@@ -36,11 +37,11 @@ const harakat = t => `<span class="hk" lang="ar" dir="rtl">${t}</span>`;
 /* Étoile à huit branches (deux carrés) : numéro de leçon. */
 const star = (txt, cls='') => `<span class="star ${cls}"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="28" height="28" rx="5"/><rect x="10" y="10" width="28" height="28" rx="5" transform="rotate(45 24 24)"/></svg><b>${txt}</b></span>`;
 
-/* Anneau de six segments : les six étapes d'une leçon. st = tableau de 6 états ('done', 'now', ''). */
+/* Anneau des étapes d'une leçon, un segment par étape. st = leurs états ('done', 'now', ''). */
 function ring6(st, inner){
-  const R = 122, C = 130, gap = 7;
+  const R = 122, C = 130, gap = 7, A = 360/st.length;
   const pt = a => { const r = (a-90)*Math.PI/180; return `${(C+R*Math.cos(r)).toFixed(2)} ${(C+R*Math.sin(r)).toFixed(2)}`; };
-  return `<div class="ring6"><svg viewBox="0 0 260 260" aria-hidden="true">${st.map((s,i)=>`<path class="${s}" style="--i:${i}" pathLength="1" d="M${pt(i*60+gap/2)}A${R} ${R} 0 0 1 ${pt((i+1)*60-gap/2)}"/>`).join('')}</svg><div class="ring6-c">${inner}</div></div>`;
+  return `<div class="ring6"><svg viewBox="0 0 260 260" aria-hidden="true">${st.map((s,i)=>`<path class="${s}" style="--i:${i}" pathLength="1" d="M${pt(i*A+gap/2)}A${R} ${R} 0 0 1 ${pt((i+1)*A-gap/2)}"/>`).join('')}</svg><div class="ring6-c">${inner}</div></div>`;
 }
 /* Petit anneau de score. */
 function scoreRing(s, n, size=64){
@@ -56,6 +57,7 @@ if (!saved.done) { try { const old = JSON.parse(localStorage.getItem('nahw-l1-v2
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){} };
 saved.done = saved.done || {}; saved.pos = saved.pos || {}; saved.best = saved.best || {}; saved.steps = saved.steps || {};
 saved.ans = saved.ans || {}; saved.rev = saved.rev || {}; saved.quiz = saved.quiz || {};   // exercices, voir js/exercices.js
+saved.read = saved.read || {};   // parties du cours déjà lues, voir js/cours.js
 let LANG = saved.lang === 'ar' ? 'ar' : 'fr';
 // Espaces insécables du français (« : », « ? », guillemets…), posées à l'affichage : rien à écrire dans les leçons.
 const typo = s => typeof s === 'string' ? s.replace(/ (?=[:;!?»])/g, '\u00a0').replace(/« /g, '«\u00a0') : s;
@@ -107,7 +109,7 @@ const SET_PROMPT = {
   type:{fr:'Quel type de مَعْرِفَةٌ est le mot souligné ?', ar:'مَا نَوْعُ الْمَعْرِفَةِ الْمُشَارِ إِلَيْهَا؟'}
 };
 
-const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',5:'الْمَائِدَة',11:'هُود',12:'يُوسُف',19:'مَرْيَم',20:'طه',48:'الْفَتْح',53:'النَّجْم',73:'الْمُزَّمِّل',81:'التَّكْوِير',82:'الِانْفِطَار',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',103:'الْعَصْر',105:'الْفِيل',108:'الْكَوْثَر',110:'النَّصْر',112:'الْإِخْلَاص',113:'الْفَلَق'};
+const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',3:'آلِ عِمْرَان',5:'الْمَائِدَة',6:'الْأَنْعَام',7:'الْأَعْرَاف',11:'هُود',12:'يُوسُف',17:'الْإِسْرَاء',19:'مَرْيَم',20:'طه',23:'الْمُؤْمِنُون',25:'الْفُرْقَان',33:'الْأَحْزَاب',39:'الزُّمَر',48:'الْفَتْح',49:'الْحُجُرَات',53:'النَّجْم',60:'الْمُمْتَحَنَة',66:'التَّحْرِيم',73:'الْمُزَّمِّل',81:'التَّكْوِير',82:'الِانْفِطَار',87:'الْأَعْلَى',88:'الْغَاشِيَة',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',99:'الزَّلْزَلَة',103:'الْعَصْر',105:'الْفِيل',106:'قُرَيْش',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق',114:'النَّاس'};
 /* Référence d'un verset : la toucher le fait écouter (js/audio.js). */
 const refTag = r => { const [s,v] = r.split(':');
   return `<button class="ref" type="button" data-play="${r}" aria-label="${T(`Écouter le verset ${s}:${v}`,`اسْتَمِعْ: ${SURA[s]} ${AN(v)}`)}">${ico('son','i-off')}${ico('stop','i-on')}${T(`Coran ${s}:${v}`, `${SURA[s]}: ${AN(v)}`)}</button>`; };

@@ -27,35 +27,48 @@ qui veut un vrai prof animé, avec beaucoup d'exemples et d'exercices **tirés d
    jamais en texte libre dans la réponse.
 5. **Langues** : interface en français avec tous les termes en arabe vocalisé ; un bouton
    bascule l'app entière en arabe (RTL). Tout texte affiché passe par `T(fr, ar)` ou `{fr, ar}`.
-6. **Tester avant de publier** : `python3 tools/smoke_test.py` doit afficher « OK ».
+6. **Tester avant de publier** : `python3 tools/smoke_test.py` et, si un cours a changé, `python3 tools/check_quran.py`
+   doivent afficher « OK ».
 
 ## Architecture (app/)
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Coquille HTML ; charge les scripts **dans cet ordre** : core → audio → exercices → leçons → app |
+| `index.html` | Coquille HTML ; charge les scripts **dans cet ordre** : core → audio → exercices → cours → leçons → app |
 | `css/app.css` | Jetons de couleur (Nuit par défaut, Jour), polices, tous les styles |
 | `fonts/` | Toutes les polices, dans l'app (hors ligne) ; licences dans `OFL.txt` |
 | `fonts/nahw-voyelles.woff2` | Amiri dont les voyelles sont en or (`tools/build_font.py`), pour les titres `harakat()` |
 | `js/core.js` | Outils partagés : `T`, `L`, `AN`, `ar`, `arWrap`, `refTag`, `rf`, `ico`, `harakat`, `CATS`, `SETS`, `SURA`, moteurs communs (carte en arbre, explorateur de versets), `COURSE`, `registerLesson` |
 | `js/audio.js` | Écouter un verset : `[data-play="S:V"]`, `playBtn(ref)`. `refTag('S:V')` est déjà un bouton d'écoute |
 | `js/exercices.js` | Séries de 10 reprises où on les a laissées, et révision des questions ratées (1, 3, 7, 21 jours) |
+| `js/cours.js` | Le cours complet d'une leçon : sommaire, parties, et ses briques `vs`, `cite`, `piege`, `retenir`, `qr`, `tab` |
+| `lessons/NN-cours.js` | Contenu du cours complet de la leçon NN (`COURS.lN`). Facultatif : sans lui, la leçon a six étapes |
 | `lessons/NN-slug.js` | **Une leçon par fichier**, dans un bloc privé, terminée par `registerLesson(Lx)` |
-| `js/app.js` | Onglets Leçon / Parcours / Réviser, leçon plein écran et ses 6 étapes, réglages, langue, délégation des clics |
+| `js/app.js` | Onglets Leçon / Parcours / Réviser, leçon plein écran et ses étapes (repérées par identifiant : `carte`, `prof`, `cours`, `labo`, `coran`, `exos`, `fiche`), réglages, langue, délégation des clics |
 
 Scripts classiques (pas de modules) : les `const` de haut niveau de `core.js` sont visibles
 dans les leçons. Chaque leçon s'enveloppe dans `(function(){ … })();` pour ne rien exposer.
 
-## Les 6 étapes d'une leçon (ordre voulu par l'utilisateur)
+## Les 7 étapes d'une leçon (ordre voulu par l'utilisateur)
 
 1. **Carte** — arbre horizontal, racine à **droite** (sens arabe), branches qui se déplient
    au toucher ; il se réduit tout seul pour tenir dans l'écran (zoom mini 0,62). L'explication
    de la case choisie s'affiche **sous** l'arbre, pas dans la case.
 2. **Le prof** — 5 à 8 écrans animés, une idée par écran, exemples coraniques.
-3. **Laboratoire** — manipulation propre à la leçon (`renderLab` + `onClick`).
-4. **Coran** — versets analysés mot par mot (mots collés en doré, découpés au toucher).
-5. **Exercices** — 25 à 35 questions, toutes ancrées dans un verset, posées par séries de 10.
-6. **Fiche** — tableau récapitulatif + « la méthode en une phrase » + leçon suivante.
+3. **Le cours** — le cours complet, en une dizaine de parties, écrit d'après de vraies sources (voir plus bas).
+4. **Laboratoire** — manipulation propre à la leçon (`renderLab` + `onClick`).
+5. **Coran** — versets analysés mot par mot (mots collés en doré, découpés au toucher).
+6. **Exercices** — 25 à 35 questions, toutes ancrées dans un verset, posées par séries de 10.
+7. **Fiche** — tableau récapitulatif + « la méthode en une phrase » + leçon suivante.
+
+## Le cours complet (étape 3)
+
+- **Deux sources, choisies par l'utilisateur** : l'explication orale d'al-'Uyûnî sur ce même livre (transcription), expliquée
+  **avec nos mots** et sa page donnée ; et Ibn Hishâm, *Sharh Qatr an-Nadâ* (domaine public), **cité mot pour mot** avec `cite()`,
+  vocalisé et traduit par nous. Liens, pages et méthode de lecture dans `docs/sources.md`.
+- Rien d'inventé : une anecdote, un avis ou un chiffre attribué à un auteur doit se trouver à la page indiquée.
+- Une partie = une idée, un titre qui la dit, au moins un verset, et deux questions « Vérifie-toi ». Les deux langues.
+- La leçon 1 est le modèle. Les autres attendent que l'utilisateur ait validé sa forme.
 
 ## Design
 

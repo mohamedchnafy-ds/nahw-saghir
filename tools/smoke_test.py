@@ -2,7 +2,7 @@
 
 Ouvre app/index.html dans Chromium (Playwright). Dans les deux langues, de nuit puis de jour :
 les trois onglets et les réglages, puis pour CHAQUE leçon enregistrée : déplie toute la carte,
-parcourt les écrans du prof, ouvre le laboratoire, touche tous les mots de tous les versets,
+parcourt les écrans du prof et le cours complet, ouvre le laboratoire, touche tous les mots de tous les versets,
 répond à tous les exercices, série par série (avec une fermeture en plein milieu), termine la leçon
 depuis la fiche et revient à l'onglet de départ. Puis la révision des erreurs, dates comprises.
 La moitié des passages se fait avec le texte arabe au plus grand.
@@ -52,8 +52,8 @@ async def session(browser, lang, mode, size, errors):
             if over > 1:
                 errors.append(f"{where} débordement horizontal, {name}, {w} px : {over}px")
 
-    async def step(i):
-        await click(pg, f'[data-step="{i}"]')
+    async def step(name):
+        await click(pg, f'[data-step="{name}"]')
 
     # réglages : langue et apparence
     await click(pg, "#setBtn")
@@ -74,22 +74,40 @@ async def session(browser, lang, mode, size, errors):
         await click(pg, f'[data-open="{idx}"]')
         name = f"leçon {idx + 1}"
         # 1. carte
-        await step(0)
+        await step("carte")
         await click(pg, '[data-act="treeall"]')
         boxes = await pg.eval_on_selector_all(".mm-box", "els => els.length")
         await fits(f"{name}, carte")
         # 2. prof
-        await step(1)
-        subs = await pg.evaluate("stepsOf(cur)[1].subs")
+        await step("prof")
+        subs = await pg.evaluate("cur.prof.length")
         for n in range(subs):
             await fits(f"{name}, prof {n + 1}")
             if n < subs - 1:
                 await click(pg, "#nextBtn")
-        # 3. labo (rendu seulement)
-        await step(2)
+        # 3. le cours complet, s'il existe : sommaire, puis chaque partie avec ses réponses ouvertes
+        parts = await pg.evaluate("COURS[cur.id] ? COURS[cur.id].parts.length : 0")
+        if parts:
+            await step("cours")
+            for n in range(parts + 1):
+                await pg.evaluate("document.querySelectorAll('details').forEach(d => { d.open = true; })")
+                await fits(f"{name}, cours, partie {n}")
+                if n == 4:  # on ferme l'app au milieu : on doit retrouver la même partie
+                    await pg.reload()
+                    await click(pg, '[data-gostep="cours"]')
+                    if await pg.evaluate("[pos(cur).step, state.sub].join()") != "cours,4":
+                        errors.append(f"{where} {name} : le cours n'a pas repris à la même partie")
+                if n < parts:
+                    await click(pg, "#nextBtn")
+            await click(pg, "#nextBtn")
+            read = await pg.evaluate("Object.keys(saved.read[cur.id]).length")
+            if read != parts:
+                errors.append(f"{where} {name} : {read} parties lues sur {parts}")
+        # 4. labo (rendu seulement)
+        await step("labo")
         await fits(f"{name}, labo")
-        # 4. versets
-        await step(3)
+        # 5. versets
+        await step("coran")
         nv = await pg.evaluate("cur.verses.length")
         words = 0
         for v in range(nv):
@@ -98,15 +116,15 @@ async def session(browser, lang, mode, size, errors):
                 await click(pg, f'[data-ex="{k}"]')
                 words += 1
             await fits(f"{name}, verset {v + 1}")
-        # 5. quiz
-        await step(4)
+        # 6. exercices
+        await step("exos")
         total = await pg.evaluate("cur.Q.length")
         nq = 0
         while await pg.evaluate("unseen(cur).length"):
             if nq == 13:  # on ferme l'app au milieu d'une série : on doit retrouver la même question
                 before = await pg.evaluate("[serieOf(cur).i, serieOf(cur).keys.join()].join()")
                 await pg.reload()
-                await click(pg, '[data-gostep="4"]')
+                await click(pg, '[data-gostep="exos"]')
                 if await pg.evaluate("[serieOf(cur).i, serieOf(cur).keys.join()].join()") != before:
                     errors.append(f"{where} {name} : la série n'a pas repris où elle en était")
             await click(pg, "[data-ans]")
@@ -120,8 +138,8 @@ async def session(browser, lang, mode, size, errors):
                 raise SystemExit("exercices sans fin")
         if nq > total + 10:
             errors.append(f"{where} {name} : {nq} réponses pour voir {total} questions")
-        # 6. fiche, fin de leçon, retour à l'onglet de départ
-        await step(5)
+        # 7. fiche, fin de leçon, retour à l'onglet de départ
+        await step("fiche")
         await fits(f"{name}, fiche")
         await click(pg, "#nextBtn")
         await fits(f"{name}, fin")
@@ -132,7 +150,7 @@ async def session(browser, lang, mode, size, errors):
         if not await pg.evaluate("isTab()"):
             errors.append(f"{where} {name} : la croix ne quitte pas la leçon")
         await click(pg, '[data-tab="parcours"]')
-        print(f"{where} {name} : carte {boxes} cases, {subs} écrans prof, {nv} versets / {words} mots, {nq} questions")
+        print(f"{where} {name} : carte {boxes} cases, {subs} écrans prof, {parts} parties de cours, {nv} versets / {words} mots, {nq} questions")
     # révision : rien aujourd'hui, tout demain ; une bonne réponse repousse la question, une mauvaise la ramène à demain
     missed = await pg.evaluate("revKeys().length")
     if not missed or await pg.evaluate("dueKeys().length"):

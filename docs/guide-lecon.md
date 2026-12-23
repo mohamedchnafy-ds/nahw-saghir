@@ -24,6 +24,7 @@ Compter une conversation par leçon. Ordre de travail :
 |---|---|
 | Carte | toute la leçon en arbre, 3 à 5 niveaux, chaque feuille avec un exemple coranique référencé |
 | Le prof | 5 à 8 écrans, une idée chacun, au moins une animation par écran, exemples du Coran |
+| Le cours | une dizaine de parties dans `lessons/NN-cours.js`, d'après les deux sources de `docs/sources.md` ; modèle : `01-cours.js` |
 | Laboratoire | une manipulation qui fait « sentir » la règle (transformer un mot, tester un signe, trier…) |
 | Coran | 10 à 15 versets, chaque mot expliqué ; mots collés en `multi` avec leurs parties |
 | Exercices | 25 à 35 questions, mélange `choice` / `tap` / `sign`, chaque correction explique le pourquoi |

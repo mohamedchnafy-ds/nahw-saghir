@@ -51,3 +51,4 @@ Notes :
 
 ## Idées notées pour plus tard
 - Un mode « إِعْرَابٌ guidé » mot par mot quand les cas (رفع، نصب، جر، جزم) auront été vus (leçons 4 à 6).
+- Cours complet (étape 3) : leçon 1 faite, à valider par Mohamed ; puis leçon 2, et chaque nouvelle leçon avec le sien.
