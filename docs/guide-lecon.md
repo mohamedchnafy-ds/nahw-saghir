@@ -14,7 +14,7 @@ Compter une conversation par leçon. Ordre de travail :
    `app/index.html` avant `js/app.js`. Si besoin, ajouter dans `js/core.js` :
    - de nouvelles catégories dans `CATS` (`{ar, fr, col}` ; `sar`/`sfr` = libellé court) ;
    - un nouveau jeu de réponses dans `SETS` et sa consigne dans `SET_PROMPT` ;
-   et dans `css/app.css` les couleurs correspondantes (clair + 2 blocs sombres + classe).
+   et dans `css/app.css` les couleurs correspondantes (bloc Nuit + bloc Jour + classe).
 5. **Tester** : `python3 tools/smoke_test.py` (doit finir par « OK : aucune erreur. »).
 6. **Publier** (voir `CLAUDE.md`), puis mettre à jour `ROADMAP.md`.
 
@@ -35,7 +35,7 @@ Compter une conversation par leçon. Ordre de travail :
 |---|---|---|
 | `id` | `'lN'` | clé de sauvegarde |
 | `idx` | nombre | position dans `COURSE` (0-based) |
-| `title`, `titleAr` | `{fr, ar}`, texte | affichés dans l'en-tête et le parcours |
+| `title`, `titleAr` | `{fr, ar}`, texte | affichés dans l'anneau de l'accueil, le parcours et la révision |
 | `labName` | `{fr, ar}` | nom de l'étape 3 (« Laboratoire », « Détecteur »…) |
 | `ui` | objet | état : `sel`, `open` (carte), `ex` (versets), `quiz`, + état du labo |
 | `schema` | `{h1, prof}` | titre et texte du prof de la carte |
@@ -44,7 +44,7 @@ Compter une conversation par leçon. Ordre de travail :
 | `renderLab`, `onClick` | fonctions | laboratoire |
 | `verses`, `exTitle`, `exProf`, `exLegend?` | | explorateur de versets |
 | `Q` | tableau | questions ; `ui.quiz = newQuiz(Q.length)` |
-| `renderFiche` | fonction → HTML | fiche, avec `finishBlock(Lx)` et `nextBlock(idx+1)` |
+| `renderFiche` | fonction → HTML | fiche, avec `finishBlock(Lx)` et `nextBlock(idx+1)` ; sur téléphone chaque ligne de tableau devient une carte (1re case `td.fam`, puis l'idée, puis les cases titrées) |
 
 Catégories existantes dans `CATS` : `ism`, `fiil`, `madi`, `mudari`, `amr`, `harf`, `nak`, `mar`,
 `damir`, `alam`, `ishara`, `mawsul`, `al`, `mudaf`, `xfiil`, `xharf`, `other`.

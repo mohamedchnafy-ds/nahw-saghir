@@ -1,95 +1,271 @@
 /* js/app.js — Nahw Saghîr
-   Coquille de l'application : navigation entre les 6 étapes, parcours, bascule de langue,
-   délégation des clics vers les moteurs communs puis vers Ls.onClick de chaque leçon.
-   Chargé en dernier, après toutes les leçons. */
-/* =====================================================================
-   PARCOURS + MOTEUR
-   ===================================================================== */
-
+   Coquille de l'application : trois onglets (Leçon, Parcours, Réviser), la leçon en plein écran avec
+   ses 6 étapes, les réglages, la bascule de langue, et la délégation des clics vers les moteurs communs
+   puis vers Ls.onClick de chaque leçon. Chargé en dernier, après toutes les leçons. */
 
 let cur = LESSONS.find(l=>l.idx===saved.cur) || LESSONS[0];
 const pos = l => saved.pos[l.id] || (saved.pos[l.id] = {step:0});
 const state = { sub: 0 };
 
 const stepsOf = Ls => [
-  {name:{fr:'Carte',ar:'الْخَرِيطَةُ'}, subs:1, render:()=>renderSchema(Ls)},
-  {name:{fr:'Le prof',ar:'الشَّرْحُ'}, subs:Ls.prof.length, render:()=>Ls.prof[state.sub]()},
-  {name:Ls.labName||{fr:'Laboratoire',ar:'الْمُخْتَبَرُ'}, subs:1, render:Ls.renderLab},
-  {name:{fr:'Coran',ar:'الْآيَاتُ'}, subs:1, render:()=>renderExplorer(Ls)},
-  {name:{fr:'Exercices',ar:'التَّمَارِينُ'}, subs:1, render:()=>renderQuiz(Ls)},
-  {name:{fr:'Fiche',ar:'الْخُلَاصَةُ'}, subs:1, render:Ls.renderFiche}
+  {ico:'carte', name:{fr:'Carte',ar:'الْخَرِيطَةُ'}, subs:1, render:()=>renderSchema(Ls)},
+  {ico:'prof',  name:{fr:'Le prof',ar:'الشَّرْحُ'}, subs:Ls.prof.length, render:()=>Ls.prof[state.sub]()},
+  {ico:'labo',  name:Ls.labName||{fr:'Laboratoire',ar:'الْمُخْتَبَرُ'}, subs:1, render:Ls.renderLab},
+  {ico:'coran', name:{fr:'Coran',ar:'الْآيَاتُ'}, subs:1, render:()=>renderExplorer(Ls)},
+  {ico:'exos',  name:{fr:'Exercices',ar:'التَّمَارِينُ'}, subs:1, render:()=>renderQuiz(Ls)},
+  {ico:'fiche', name:{fr:'Fiche',ar:'الْخُلَاصَةُ'}, subs:1, render:Ls.renderFiche}
 ];
 
-function openMap(){
-  const bg = document.createElement('div');
-  bg.className = 'sheet-bg';
-  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">${T('Le parcours','خُطَّةُ الدُّرُوسِ')}</h2><button class="ghost" type="button" data-close>${T('Fermer','إِغْلَاقٌ')}</button></div>
-    <p class="muted small">${T(`${COURSE_FLAT.length} leçons qui suivent l’ordre du livre. Touche une leçon disponible pour l’ouvrir.`,`${AN(COURSE_FLAT.length)} دَرْسًا عَلَى تَرْتِيبِ الْكِتَابِ. الْمِسْ دَرْسًا مُتَاحًا لِفَتْحِهِ.`)}</p>
-    ${(()=>{ let g=-1; return COURSE.map(([t,ls],mi)=>`<div class="mod"><div class="mod-h"><span>${T('Module '+(mi+1),'الْوَحْدَةُ '+AN(mi+1))}</span><span class="ar" lang="ar" dir="rtl">${t}</span></div>
-      ${ls.map(l=>{ g++; const Ls = LESSONS.find(x=>x.idx===g);
-        if (Ls) return `<button type="button" class="les open ${Ls===cur?'cur':''}" data-open="${g}"><small>${saved.done[Ls.id]?T('terminée','مُكْتَمِلٌ'):(Ls===cur?T('en cours','الْحَالِيُّ'):T('disponible','مُتَاحٌ'))}</small><span class="ar" lang="ar" dir="rtl">${l}</span></button>`;
-        return `<div class="les"><small>${T('bientôt','قَرِيبًا')}</small><span class="ar" lang="ar" dir="rtl">${l}</span></div>`; }).join('')}</div>`).join(''); })()}
-  </div>`;
-  bg.addEventListener('click', e=>{
-    const o = e.target.closest('[data-open]');
-    if (o){ bg.remove(); openLesson(+o.dataset.open); return; }
-    if (e.target===bg || e.target.closest('[data-close]')) bg.remove();
-  });
-  document.body.appendChild(bg);
-  bg.querySelector('[data-close]').focus();
+/* =====================================================================
+   ÉTAT D'UNE LEÇON
+   ===================================================================== */
+const isDone = Ls => !!saved.done[Ls.id];
+const doneSteps = Ls => saved.steps[Ls.id] || {};
+const isStarted = Ls => isDone(Ls) || Object.keys(doneSteps(Ls)).length > 0 || pos(Ls).step > 0;
+/* 'done' : étape faite ; 'now' : celle où reprendre ; '' : à venir */
+const stepStates = Ls => { const d = doneSteps(Ls), p = pos(Ls).step;
+  return [0,1,2,3,4,5].map(i => isDone(Ls) || d[i] ? 'done' : i===p ? 'now' : ''); };
+function statusOf(Ls){
+  const best = saved.best[Ls.id], n = Ls.Q.length;
+  if (isDone(Ls)) return best==null ? T('Terminée','مُكْتَمِلٌ') : T(`Terminée, ${best} sur ${n} aux exercices`,`مُكْتَمِلٌ، التَّمَارِينُ: ${AN(best)} مِنْ ${AN(n)}`);
+  if (isStarted(Ls)) return T(`En cours, étape ${pos(Ls).step+1} sur 6`,`الْحَالِيُّ، الْخُطْوَةُ ${AN(pos(Ls).step+1)} مِنْ ${AN(6)}`);
+  return T('Pas encore commencée','لَمْ يَبْدَأْ بَعْدُ');
 }
-function openLesson(i){ cur = LESSONS.find(l=>l.idx===i) || cur; saved.cur = cur.idx; state.sub = 0; persist(); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+/* Ce qu'on trouve dans chaque étape, compté dans la leçon elle-même. */
+function stepHint(Ls, i){
+  const words = Ls.verses.reduce((a,v)=>a+v.words.length,0), best = saved.best[Ls.id];
+  return [
+    T('Toute la leçon en un arbre','الدَّرْسُ كُلُّهُ فِي شَجَرَةٍ'),
+    T(`${Ls.prof.length} écrans animés`,`الشَّاشَاتُ: ${AN(Ls.prof.length)}`),
+    T('Tu manipules les mots toi-même','جَرِّبْ بِنَفْسِكَ'),
+    T(`${Ls.verses.length} versets, ${words} mots à découvrir`,`الْآيَاتُ: ${AN(Ls.verses.length)}، الْكَلِمَاتُ: ${AN(words)}`),
+    best==null ? T(`${Ls.Q.length} questions`,`الْأَسْئِلَةُ: ${AN(Ls.Q.length)}`) : T(`${Ls.Q.length} questions, ton meilleur score : ${best}`,`الْأَسْئِلَةُ: ${AN(Ls.Q.length)}، أَفْضَلُ نَتِيجَةٍ: ${AN(best)}`),
+    T('Le tableau à retenir','جَدْوَلُ الدَّرْسِ')
+  ][i];
+}
+const nextLesson = Ls => LESSONS.find(l=>l.idx===Ls.idx+1);
 
+/* =====================================================================
+   LES TROIS ONGLETS
+   ===================================================================== */
+const TABS = [
+  {id:'lecon',    ico:'lecon',    name:{fr:'Leçon',ar:'الدَّرْسُ'},       title:{fr:'Ma leçon',ar:'دَرْسِي'},          over:'النَّحْوُ الصَّغِيرُ', render:tabLecon},
+  {id:'parcours', ico:'parcours', name:{fr:'Parcours',ar:'الدُّرُوسُ'},   title:{fr:'Parcours',ar:'خُطَّةُ الدُّرُوسِ'}, over:'خُطَّةُ الدُّرُوسِ',   render:tabParcours},
+  {id:'reviser',  ico:'reviser',  name:{fr:'Réviser',ar:'الْمُرَاجَعَةُ'}, title:{fr:'Réviser',ar:'الْمُرَاجَعَةُ'},     over:'الْمُرَاجَعَةُ',      render:tabReviser}
+];
+let view = 'lecon';          // un onglet, ou 'lesson' (leçon en plein écran)
+let lastTab = 'lecon';       // l'onglet où revenir en quittant la leçon
+const tabScroll = {};        // et à quelle hauteur
+
+function tabLecon(){
+  const Ls = cur, st = stepStates(Ls), S = stepsOf(Ls), p = pos(Ls).step, done = isDone(Ls), nx = nextLesson(Ls);
+  const cta = done && nx && !isDone(nx) ? `<button class="strong" type="button" data-open="${nx.idx}">${ico('jouer')}${T('Passer à la leçon suivante','الدَّرْسُ التَّالِي')}</button>`
+    : `<button class="strong" type="button" data-gostep="${done?0:p}">${ico('jouer')}${done ? T('Revoir la leçon','رَاجِعِ الدَّرْسَ') : isStarted(Ls) ? T(`Continuer : ${S[p].name.fr}`,`تَابِعْ: ${S[p].name.ar}`) : T('Commencer la leçon','ابْدَإِ الدَّرْسَ')}</button>`;
+  return `<section class="hero">
+      ${ring6(st, harakat(Ls.titleAr))}
+      ${T(`<h2>${Ls.title.fr}</h2>`,'')}
+      <p class="hero-s">${T(`Leçon ${Ls.idx+1} sur ${COURSE_FLAT.length}`,`الدَّرْسُ ${AN(Ls.idx+1)} مِنْ ${AN(COURSE_FLAT.length)}`)}</p>
+      ${cta}
+    </section>
+    <h2 class="sec">${T('Les six étapes','الْخُطُوَاتُ السِّتُّ')}</h2>
+    <ol class="steps">${S.map((s,i)=>`<li><button type="button" class="step ${st[i]}" data-gostep="${i}" ${st[i]==='now'?'aria-current="step"':''}>
+      <span class="tile">${ico(s.ico)}</span>
+      <span class="step-t"><b>${L(s.name)}</b><small>${stepHint(Ls,i)}</small></span>
+      ${st[i]==='done' ? `<span class="check" role="img" aria-label="${T('Étape faite','خُطْوَةٌ مُكْتَمِلَةٌ')}">${ico('fait')}</span>` : ico('suite','flip')}
+    </button></li>`).join('')}</ol>`;
+}
+
+function tabParcours(){
+  const total = COURSE_FLAT.length, n = LESSONS.filter(isDone).length;
+  let g = -1;
+  const mods = COURSE.map(([t,ls],mi)=>{
+    let open = false;
+    const rows = ls.map(l=>{ g++; const Ls = LESSONS.find(x=>x.idx===g);
+      if (!Ls) return `<li class="les"><span class="les-n">${star(AN(g+1),'soon')}</span><span class="les-t"><span class="ar" lang="ar" dir="rtl">${l}</span></span></li>`;
+      open = true;
+      return `<li><button type="button" class="les open" data-open="${g}"><span class="les-n">${star(isDone(Ls)?ico('fait'):AN(g+1), isDone(Ls)?'done':Ls===cur?'now':'')}</span>
+        <span class="les-t">${T(`<b>${Ls.title.fr}</b>`,`<b class="ar">${Ls.titleAr}</b>`)}<small>${statusOf(Ls)}</small></span>${T(`<span class="ar gold" lang="ar" dir="rtl">${l}</span>`,'')}</button></li>`; }).join('');
+    const count = T(`${ls.length} leçons`,`الدُّرُوسُ: ${AN(ls.length)}`);
+    return `<details class="mod" ${open?'open':''}><summary><span class="mod-t">${T(`<b>${MODULES_FR[mi]}</b>`,`<b class="ar">${t}</b>`)}<small>${open ? count : `${count}${T(', bientôt','، قَرِيبًا')}`}</small></span>${T(`<span class="ar gold" lang="ar" dir="rtl">${t}</span>`,'')}${ico('bas')}</summary><ol>${rows}</ol></details>`;
+  }).join('');
+  return `<div class="prog"><p>${T(`<b>${n}</b> ${n>1?'leçons terminées':'leçon terminée'} sur ${total}`,`الدُّرُوسُ الْمُكْتَمِلَةُ: <b>${AN(n)}</b> مِنْ ${AN(total)}`)}</p><div class="bar"><i style="width:${n/total*100}%"></i></div></div>${mods}`;
+}
+
+function tabReviser(){
+  return `<p class="lead-p">${T('Retrouve une fiche, des versets ou des exercices sans reprendre la leçon depuis le début.','ارْجِعْ إِلَى الْخُلَاصَةِ أَوِ الْآيَاتِ أَوِ التَّمَارِينِ مُبَاشَرَةً.')}</p>
+    ${LESSONS.map(Ls=>`<section class="rev"><div class="rev-h"><div>${T(`<span class="ar gold" lang="ar" dir="rtl">${Ls.titleAr}</span><h2>${Ls.title.fr}</h2>`,`<h2>${Ls.titleAr}</h2>`)}<small>${statusOf(Ls)}</small></div>${scoreRing(saved.best[Ls.id], Ls.Q.length)}</div>
+      <div class="rev-b">${[[5,'fiche',{fr:'Fiche',ar:'الْخُلَاصَةُ'}],[4,'exos',{fr:'Exercices',ar:'التَّمَارِينُ'}],[3,'coran',{fr:'Versets',ar:'الْآيَاتُ'}]].map(([s,ic,nm])=>`<button type="button" data-review="${Ls.idx}:${s}">${ico(ic)}${L(nm)}</button>`).join('')}</div></section>`).join('')}`;
+}
+
+/* =====================================================================
+   AFFICHAGE
+   ===================================================================== */
+function applyMode(){
+  const m = saved.mode || 'nuit', day = m==='jour' || (m==='auto' && !matchMedia('(prefers-color-scheme: dark)').matches);
+  if (day) document.documentElement.dataset.mode = 'jour'; else delete document.documentElement.dataset.mode;
+  const tc = $('meta[name="theme-color"]'); if (tc) tc.content = day ? '#F4F4F2' : '#0A0A0A';
+}
+function label(el, text, icon){ el.innerHTML = icon; el.setAttribute('aria-label', text); }
 function applyLang(){
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
   document.body.classList.toggle('l-ar', LANG==='ar');
-  $('#langBtn').textContent = LANG==='ar' ? 'Français' : 'عَرَبِيّ';
-  $('#langBtn').setAttribute('aria-label', LANG==='ar' ? 'Passer en français' : 'التَّحْوِيلُ إِلَى الْعَرَبِيَّةِ');
-  $('#mapBtn').textContent = T('Parcours','الدُّرُوسُ');
-  $('#prevBtn').textContent = T('Retour','رُجُوعٌ');
+  label($('#langBtn'), LANG==='ar' ? 'Passer en français' : 'التَّحْوِيلُ إِلَى الْعَرَبِيَّةِ', LANG==='ar' ? 'Fr' : 'ع');
+  label($('#mapBtn'), T('Quitter la leçon','الْخُرُوجُ مِنَ الدَّرْسِ'), ico('croix'));
+  label($('#setBtn'), T('Réglages','الْإِعْدَادَاتُ'), ico('reglages'));
+  label($('#prevBtn'), T('Retour','رُجُوعٌ'), ico('retour','flip'));
+  $('#tabs').setAttribute('aria-label', T('Sections','الْأَقْسَامُ'));
+  if (!$('#tabs').children.length) $('#tabs').innerHTML = '<span class="tab-ink"></span>' + TABS.map(t=>`<button type="button" data-tab="${t.id}"><i>${ico(t.ico)}</i><span></span></button>`).join('');
+  TABS.forEach(t=>{ $(`#tabs [data-tab="${t.id}"] span`).textContent = L(t.name); });
 }
-function render(){
+/* fresh : nouvel écran, on joue l'entrée. Sinon (réponse, essai au labo…) l'écran ne rejoue rien. */
+function render(fresh){
   applyLang();
+  document.body.dataset.view = view==='lesson' ? 'lesson' : 'tab';
+  if (view==='lesson') renderLesson(fresh); else renderTab(fresh);
+  persist();
+}
+function renderTab(fresh){
+  const i = TABS.findIndex(t=>t.id===view), t = TABS[i];
+  $('#topTitle').innerHTML = `${T(`<span class="ar gold" lang="ar" dir="rtl">${t.over}</span>`,'')}<h1>${L(t.title)}</h1>`;
+  $('#main').innerHTML = `<div class="stage ${fresh?'fresh':''}">${t.render()}</div>`;
+  $('#tabs').style.setProperty('--i', i);
+  TABS.forEach(x=>{ const b = $(`#tabs [data-tab="${x.id}"]`); if (x===t) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+}
+function renderLesson(fresh){
   const S = stepsOf(cur), p = pos(cur);
   if (p.step > 5) p.step = 0;
   if (state.sub >= S[p.step].subs) state.sub = 0;
-  $('#main').innerHTML = `<div class="stage">${S[p.step].render()}</div>`;
-  const doneSteps = saved.steps[cur.id] || {};
-  $('#stepper').innerHTML = S.map((s,i)=>`<button type="button" class="seg ${i<p.step||doneSteps[i]?'done':''} ${i===p.step?'cur':''}" data-step="${i}" aria-current="${i===p.step?'step':'false'}"><i></i><span>${L(s.name)}</span></button>`).join('');
-  $('#brandSub').textContent = T(`Leçon ${cur.idx+1} · ${cur.title.fr} · ${S[p.step].name.fr}`, `الدَّرْسُ ${AN(cur.idx+1)}: ${cur.titleAr} · ${S[p.step].name.ar}`);
-  $('#subDots').innerHTML = S[p.step].subs>1 ? Array.from({length:S[p.step].subs},(_,i)=>`<i class="${i===state.sub?'on':''}"></i>`).join('') : '';
-  const atStart = p.step===0 && state.sub===0;
-  $('#prevBtn').disabled = atStart; $('#prevBtn').style.visibility = atStart ? 'hidden' : 'visible';
-  const last = p.step===S.length-1;
-  $('#nextBtn').textContent = last ? T('Revoir depuis le début','مِنَ الْبِدَايَةِ') : (state.sub < S[p.step].subs-1 ? T('Suivant','التَّالِي') : `${T('Suite','التَّالِي')} : ${L(S[p.step+1].name)}`);
-  fitTree();
-  const ring = $('#ringFg'); if (ring && window.requestAnimationFrame) requestAnimationFrame(()=>requestAnimationFrame(()=>{ ring.style.strokeDashoffset = ring.dataset.target; }));
-  persist();
+  $('#main').innerHTML = `<div class="stage ${fresh?'fresh':''}">${S[p.step].render()}</div>`;
+  labelTables();
+  const st = stepStates(cur);
+  $('#stepper').innerHTML = S.map((s,i)=>`<button type="button" class="seg ${st[i]==='done'?'done':''} ${i===p.step?'cur':''}" data-step="${i}" aria-label="${L(s.name)}" ${i===p.step?'aria-current="step"':''}><i></i></button>`).join('') + `<span aria-hidden="true">${L(S[p.step].name)}</span>`;
+
+  // barre du bas : retour, position dans l'étape, et la seule action forte de l'écran
+  const n = S[p.step].subs, last = p.step===5, qz = cur.ui.quiz, inQuiz = p.step===4 && !qz.finished;
+  $('#subDots').innerHTML = n>1 ? Array.from({length:n},(_,i)=>`<i class="${i===state.sub?'on':''}"></i>`).join('') : '';
+  $('#prevBtn').disabled = p.step===0 && state.sub===0;
+  $('#nextBtn').classList.toggle('soft', inQuiz);
+  $('#nextBtn').textContent = last ? (!isDone(cur) ? T('Terminer la leçon','أَتِمَّ الدَّرْسَ') : nextLesson(cur) ? T('Leçon suivante','الدَّرْسُ التَّالِي') : T('Revenir à mes leçons','الْعَوْدَةُ إِلَى الدُّرُوسِ'))
+    : inQuiz ? T('Passer à la fiche','إِلَى الْخُلَاصَةِ')
+    : state.sub < n-1 ? T('Suivant','التَّالِي') : `${T('Suite','التَّالِي')}${T(' : ',': ')}${L(S[p.step+1].name)}`;
+  const fb = p.step===4 ? quizFeedback(cur) : '';
+  $('#feedback').innerHTML = fb; $('#cap').hidden = !!fb;
+  wrapArabic(); fitTree(); fitDock();
+  const ring = $('#ringFg'); if (ring) requestAnimationFrame(()=>requestAnimationFrame(()=>{ ring.style.strokeDashoffset = ring.dataset.target; }));
+}
+/* Sur téléphone, une ligne de tableau devient une carte : chaque case porte le titre de sa colonne. */
+function labelTables(){
+  document.querySelectorAll('#main table').forEach(t=>{ const h = [...t.querySelectorAll('th')].map(x=>x.textContent);
+    t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((d,i)=>{ d.dataset.l = h[i] || ''; })); });
+}
+/* Un mot arabe écrit nu dans une phrase française prend la police et la taille des autres mots arabes. */
+function wrapArabic(){
+  if (LANG==='ar') return;
+  document.querySelectorAll('#main,#feedback').forEach(root=>{
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), todo = [];
+    while (w.nextNode()){ const n = w.currentNode; if (/[\u0621-\u064A]/.test(n.data) && !/^"?Amiri/.test(getComputedStyle(n.parentElement).fontFamily)) todo.push(n); }
+    todo.forEach(n=>{ const x = document.createElement('span'); x.innerHTML = arWrap(n.data.replace(/&/g,'&amp;').replace(/</g,'&lt;')); n.replaceWith(...x.childNodes); });
+  });
+}
+/* La page garde toujours la place de la barre du bas, même quand la correction la fait grandir. */
+function fitDock(){ document.documentElement.style.setProperty('--dock', $('#dock').offsetHeight + 'px'); }
+
+/* =====================================================================
+   NAVIGATION
+   ===================================================================== */
+const top0 = () => window.scrollTo(0,0);
+try { history.scrollRestoration = 'manual'; } catch(e){}   // c'est tabScroll qui ramène à la bonne hauteur
+function showTab(id, y=0){ view = lastTab = id; render(true); window.scrollTo(0,y); }
+/* Une seule entrée d'historique pour la leçon : le geste « retour » du téléphone la quitte. */
+function enter(){
+  if (view!=='lesson'){ tabScroll[view] = window.scrollY; lastTab = view; view = 'lesson';
+    try { history[history.state && history.state.nahw ? 'replaceState' : 'pushState']({nahw:'lesson'},''); } catch(e){} }
+  render(true); top0();
+}
+function leave(){
+  if (view!=='lesson') return;
+  try { if (history.state && history.state.nahw) history.replaceState({nahw:'tab'},''); } catch(e){}
+  showTab(lastTab, tabScroll[lastTab]||0);
+}
+window.addEventListener('popstate', ()=>{ if (view==='lesson') showTab(lastTab, tabScroll[lastTab]||0); });
+
+function openLesson(i, step){
+  cur = LESSONS.find(l=>l.idx===i) || cur; saved.cur = cur.idx; state.sub = 0;
+  if (step!=null) pos(cur).step = step;
+  if (pos(cur).step===4 && cur.ui.quiz.finished) cur.ui.quiz = newQuiz(cur.Q.length);
+  enter();
 }
 function go(step, sub=0){
   const p = pos(cur);
   if (step > p.step){ (saved.steps[cur.id] = saved.steps[cur.id] || {})[p.step] = true; }
-  p.step = step; state.sub = sub; render();
-  window.scrollTo({top:0, behavior:'smooth'});
+  p.step = step; state.sub = sub; render(true); top0();
 }
-$('#nextBtn').addEventListener('click', ()=>{
+function next(){
   const S = stepsOf(cur), p = pos(cur);
-  if (state.sub < S[p.step].subs-1){ state.sub++; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
-  if (p.step === S.length-1){ go(0,0); return; }
-  go(p.step+1, 0);
-});
-$('#prevBtn').addEventListener('click', ()=>{
+  if (state.sub < S[p.step].subs-1){ state.sub++; render(true); top0(); return; }
+  if (p.step < 5){ go(p.step+1); return; }
+  if (!isDone(cur)) finish();
+  else if (nextLesson(cur)) openLesson(cur.idx+1, 0);
+  else leave();
+}
+function prev(){
   const p = pos(cur);
-  if (state.sub > 0){ state.sub--; render(); return; }
-  if (p.step > 0){ const S = stepsOf(cur); go(p.step-1, S[p.step-1].subs-1); }
-});
-$('#stepper').addEventListener('click', e=>{ const b=e.target.closest('[data-step]'); if (b) go(+b.dataset.step, 0); });
-$('#mapBtn').addEventListener('click', openMap);
-$('#langBtn').addEventListener('click', ()=>{ LANG = LANG==='ar' ? 'fr' : 'ar'; saved.lang = LANG; persist(); render(); });
+  if (state.sub > 0){ state.sub--; render(true); top0(); }
+  else if (p.step > 0) go(p.step-1, stepsOf(cur)[p.step-1].subs-1);
+}
 
-$('#main').addEventListener('click', e=>{
+/* ---------- Feuilles ---------- */
+function openDialog(cls, html, onClick){
+  const d = document.createElement('dialog'); d.className = cls; d.innerHTML = html;
+  d.addEventListener('click', e=>{ if (e.target===d || e.target.closest('[data-close]')) d.close(); else onClick(e, d); });
+  d.addEventListener('close', ()=>d.remove());
+  document.body.appendChild(d); d.showModal(); return d;
+}
+function finish(){
+  const Ls = cur, nx = nextLesson(Ls), best = saved.best[Ls.id];
+  saved.done[Ls.id] = true; saved.steps[Ls.id] = {0:1,1:1,2:1,3:1,4:1,5:1}; persist(); render();
+  openDialog('fin', `<div class="fin-in">
+      ${ring6(Array(6).fill('done'), harakat(Ls.titleAr))}
+      <h2>${T('Leçon terminée','أَتْمَمْتَ الدَّرْسَ')}</h2>
+      <p>${best==null ? T('Pense à faire les exercices pour vérifier que tout est clair.','لَا تَنْسَ التَّمَارِينَ لِتَخْتَبِرَ فَهْمَكَ.') : T(`Ton meilleur score aux exercices : ${best} sur ${Ls.Q.length}.`,`أَفْضَلُ نَتِيجَةٍ فِي التَّمَارِينِ: ${AN(best)} مِنْ ${AN(Ls.Q.length)}.`)}</p>
+      <button class="strong" type="button" data-fin="next">${nx ? T('Leçon suivante','الدَّرْسُ التَّالِي') : T('Revenir à mes leçons','الْعَوْدَةُ إِلَى الدُّرُوسِ')}</button>
+      <button class="link" type="button" data-close>${T('Relire la fiche','رَاجِعِ الْخُلَاصَةَ')}</button>
+    </div>`, (e,d)=>{ if (!e.target.closest('[data-fin]')) return; d.close(); if (nx) openLesson(nx.idx, 0); else leave(); });
+}
+function openSettings(){
+  const html = () => { const m = saved.mode || 'nuit';
+    return `<div class="sheet-in"><div class="sheet-h"><h2>${T('Réglages','الْإِعْدَادَاتُ')}</h2><button class="round" type="button" data-close aria-label="${T('Fermer','إِغْلَاقٌ')}">${ico('croix')}</button></div>
+      <h3>${T('Apparence','الْمَظْهَرُ')}</h3>
+      <div class="modes">${[['nuit',{fr:'Nuit',ar:'لَيْلِيٌّ'}],['jour',{fr:'Jour',ar:'نَهَارِيٌّ'}],['auto',{fr:'Auto',ar:'تِلْقَائِيٌّ'}]].map(([k,nm])=>`<button type="button" data-mode-set="${k}" aria-pressed="${m===k}"><span class="mode-p ${k}"><i lang="ar">نَحْوُ</i></span>${L(nm)}</button>`).join('')}</div>
+      <p class="muted small">${T('Auto suit le mode sombre du téléphone.','الْمَظْهَرُ التِّلْقَائِيُّ يَتْبَعُ إِعْدَادَ الْهَاتِفِ.')}</p>
+      <h3>${T('Langue','اللُّغَةُ')}</h3>
+      <div class="segc">${[['fr','Français'],['ar','الْعَرَبِيَّةُ']].map(([k,nm])=>`<button type="button" data-lang-set="${k}" lang="${k}" aria-pressed="${LANG===k}">${nm}</button>`).join('')}</div></div>`; };
+  openDialog('sheet', html(), (e,d)=>{
+    const m = e.target.closest('[data-mode-set]'), l = e.target.closest('[data-lang-set]');
+    if (m){ saved.mode = m.dataset.modeSet; applyMode(); } else if (l) setLang(l.dataset.langSet); else return;
+    persist(); d.innerHTML = html();
+  });
+}
+function setLang(l){ LANG = l; saved.lang = l; persist(); render(); }
+
+/* =====================================================================
+   CLICS
+   ===================================================================== */
+$('#nextBtn').addEventListener('click', next);
+$('#prevBtn').addEventListener('click', prev);
+$('#mapBtn').addEventListener('click', leave);
+$('#setBtn').addEventListener('click', openSettings);
+$('#langBtn').addEventListener('click', ()=>setLang(LANG==='ar' ? 'fr' : 'ar'));
+$('#stepper').addEventListener('click', e=>{ const b=e.target.closest('[data-step]'); if (b) go(+b.dataset.step, 0); });
+$('#tabs').addEventListener('click', e=>{ const b=e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
+
+function onTab(e){
+  const o = e.target.closest('[data-open]'); if (o){ openLesson(+o.dataset.open); return; }
+  const g = e.target.closest('[data-gostep]'); if (g){ openLesson(cur.idx, +g.dataset.gostep); return; }
+  const r = e.target.closest('[data-review]'); if (r){ const [i,s] = r.dataset.review.split(':').map(Number); openLesson(i, s); }
+}
+function onLesson(e){
   const Ls = cur, ex = Ls.ui.ex, qz = Ls.ui.quiz;
   const actEl = e.target.closest('[data-act]'), act = actEl?.dataset.act;
   if (act==='replay'){ render(); return; }
@@ -98,12 +274,10 @@ $('#main').addEventListener('click', e=>{
   if (act==='revall'){ Ls.verses[ex.v].words.forEach((_,wi)=>ex.rev[ex.v+'-'+wi]=true); render(); return; }
   if (act==='qnext'){
     if (qz.i < Ls.Q.length-1){ qz.i++; qz.answered=false; qz.picked=null; }
-    else { qz.finished = true; if (saved.best[Ls.id]==null || qz.score>saved.best[Ls.id]) saved.best[Ls.id] = qz.score; persist(); }
-    render(); return;
+    else { qz.finished = true; if (saved.best[Ls.id]==null || qz.score>saved.best[Ls.id]) saved.best[Ls.id] = qz.score; }
+    render(true); top0(); return;
   }
-  if (act==='qrestart'){ Ls.ui.quiz = newQuiz(Ls.Q.length); render(); return; }
-  if (act==='tofiche'){ go(5); return; }
-  if (act==='finish'){ saved.done[Ls.id] = true; saved.steps[Ls.id] = {0:1,1:1,2:1,3:1,4:1,5:1}; persist(); render(); return; }
+  if (act==='qrestart'){ Ls.ui.quiz = newQuiz(Ls.Q.length); render(true); top0(); return; }
   if (act==='golesson'){ openLesson(+actEl.dataset.l); return; }
 
   const vd = e.target.closest('[data-v]'); if (vd){ ex.v = +vd.dataset.v; ex.seen[ex.v]=true; render(); return; }
@@ -130,11 +304,15 @@ $('#main').addEventListener('click', e=>{
     const q = Ls.Q[qz.order[qz.i]];
     qz.picked = ans.dataset.ans; qz.answered = true;
     if (isRight(q, qz.picked)) qz.score++;
-    render(); return;
+    render(); $('.stage .right')?.scrollIntoView({block:'nearest', behavior:'smooth'}); return;
   }
   if (Ls.onClick) Ls.onClick(e);
-});
+}
+$('#main').addEventListener('click', e=>{ if (view==='lesson'){ onLesson(e); wrapArabic(); } else onTab(e); });
+$('#feedback').addEventListener('click', onLesson);
 
-window.addEventListener('resize', ()=>fitTree());
-try { document.fonts && document.fonts.ready.then(()=>fitTree()); } catch(e){}
-render();
+window.addEventListener('resize', ()=>{ fitTree(); fitDock(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyMode);
+try { document.fonts && document.fonts.ready.then(()=>{ fitTree(); fitDock(); }); } catch(e){}
+applyMode();
+render(true);

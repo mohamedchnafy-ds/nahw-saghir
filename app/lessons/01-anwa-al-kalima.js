@@ -32,8 +32,7 @@ L1.tree = N('الْكَلِمَةُ','le mot','',I('Tout mot arabe appartient à
 
 const L1_SENT = [{t:'قُلْ', f:'fiil'}, {t:'أَعُوذُ', f:'fiil'}, {t:'بِـ', f:'harf'}, {t:'رَبِّ', f:'ism'}, {t:'الْفَلَقِ', f:'ism'}];
 L1.prof = [
-  () => `${K2()}
-    <h1>${T('Trois familles de mots','ثَلَاثَةُ أَقْسَامٍ لِلْكَلِمَةِ')}</h1>
+  () => `<h1>${T('Trois familles de mots','ثَلَاثَةُ أَقْسَامٍ لِلْكَلِمَةِ')}</h1>
     <div class="prof">${PROF()}
       <p>${T(`Un verset est fait de ${ar('كَلِمَاتٌ')} (des mots). Chaque mot appartient à <b>une seule</b> des trois familles de la carte. Regarde ce verset se colorer.`,
              'الْآيَةُ مُكَوَّنَةٌ مِنْ كَلِمَاتٍ، وَكُلُّ كَلِمَةٍ تَنْتَمِي إِلَى قِسْمٍ <b>وَاحِدٍ فَقَطْ</b>. انْظُرْ إِلَى هَذِهِ الْآيَةِ وَهِيَ تَتَلَوَّنُ.')}</p>
@@ -49,8 +48,7 @@ L1.prof = [
       <span class="chip fiil">${ar('فِعْلٌ')}${T(' verbe','')}</span>
       <span class="chip harf">${ar('حَرْفٌ')}${T(' particule','')}</span>
     </div>${REPLAY()}`,
-  () => `${K2()}
-    <h1>${T(`${ar('الِاسْمُ')} : le mot qui nomme`,'الِاسْمُ: الْكَلِمَةُ الَّتِي تُسَمِّي')}</h1>
+  () => `<h1>${T(`${ar('الِاسْمُ')} : le mot qui nomme`,'الِاسْمُ: الْكَلِمَةُ الَّتِي تُسَمِّي')}</h1>
     <div class="prof">${PROF()}
       <p>${T(`Le ${ar('اِسْمٌ')} désigne une personne, une chose, un lieu ou une idée. Il ne contient <b>aucune indication de temps</b>.`,
              'الِاسْمُ يَدُلُّ عَلَى شَخْصٍ أَوْ شَيْءٍ أَوْ مَكَانٍ أَوْ مَعْنًى، وَ<b>لَا يَدُلُّ عَلَى زَمَنٍ</b>.')}</p>
@@ -61,8 +59,7 @@ L1.prof = [
     </div>
     <p style="margin-top:14px">${T(`Tous ces noms viennent du Coran. Remarque le ${ar('أَلْ')} au début de الْقَلَمِ ou الصَّبْرِ : c’est un premier indice du ${ar('اِسْمٌ')}.`,
                                     `كُلُّ هَذِهِ الْأَسْمَاءِ مِنَ الْقُرْآنِ. لَاحِظْ ${ar('أَلْ')} فِي أَوَّلِ الْقَلَمِ وَالصَّبْرِ: إِنَّهَا مِنْ عَلَامَاتِ الِاسْمِ.`)}</p>`,
-  () => `${K2()}
-    <h1>${T(`${ar('الْفِعْلُ')} : l’action dans le temps`,'الْفِعْلُ: حَدَثٌ فِي زَمَنٍ')}</h1>
+  () => `<h1>${T(`${ar('الْفِعْلُ')} : l’action dans le temps`,'الْفِعْلُ: حَدَثٌ فِي زَمَنٍ')}</h1>
     <div class="prof">${PROF()}
       <p>${T(`Le ${ar('فِعْلٌ')} exprime un événement <b>lié à un temps</b>. Il a trois formes. Suis le point sur la ligne.`,
              'الْفِعْلُ يَدُلُّ عَلَى حَدَثٍ <b>مُرْتَبِطٍ بِزَمَنٍ</b>، وَهُوَ ثَلَاثَةُ أَنْوَاعٍ. تَابِعِ النُّقْطَةَ عَلَى الْخَطِّ.')}</p>
@@ -76,13 +73,12 @@ L1.prof = [
     </div>
     <div class="note">${T('Dans le Coran :','فِي الْقُرْآنِ:')}
       <div class="quran-row">
-        <span class="chip fiil">${ar('خَلَقَ')} ${ar('مَاضٍ')} · ${AN('96:1')}</span>
-        <span class="chip fiil">${ar('نَعْبُدُ')} ${ar('مُضَارِعٌ')} · ${AN('1:5')}</span>
-        <span class="chip fiil">${ar('اقْرَأْ')} ${ar('أَمْرٌ')} · ${AN('96:1')}</span>
+        <span class="chip fiil">${ar('خَلَقَ')} ${ar('مَاضٍ')} ${rf('96:1')}</span>
+        <span class="chip fiil">${ar('نَعْبُدُ')} ${ar('مُضَارِعٌ')} ${rf('1:5')}</span>
+        <span class="chip fiil">${ar('اقْرَأْ')} ${ar('أَمْرٌ')} ${rf('96:1')}</span>
       </div>
     </div>`,
-  () => `${K2()}
-    <h1>${T(`${ar('الْحَرْفُ')} : le mot qui relie`,'الْحَرْفُ: الْكَلِمَةُ الَّتِي تَرْبِطُ')}</h1>
+  () => `<h1>${T(`${ar('الْحَرْفُ')} : le mot qui relie`,'الْحَرْفُ: الْكَلِمَةُ الَّتِي تَرْبِطُ')}</h1>
     <div class="prof">${PROF()}
       <p>${T(`Seul, un ${ar('حَرْفٌ')} n’a pas de sens complet. Il prend son sens <b>en se liant</b> à d’autres mots.`,
              'الْحَرْفُ وَحْدَهُ لَا يَتِمُّ مَعْنَاهُ، وَإِنَّمَا يَظْهَرُ مَعْنَاهُ <b>مَعَ غَيْرِهِ</b>.')}</p>
@@ -98,8 +94,7 @@ L1.prof = [
         ${[['فِي','dans'],['مِنْ','de'],['لَمْ','ne… pas'],['إِنَّ','certes']].map((x,i)=>`<span class="chip harf" style="--i:${i}">${ar(x[0])}${T(' '+x[1],'')}</span>`).join('')}
       </div>
     </div>${REPLAY()}`,
-  () => `${K2()}
-    <h1>${T('Comment les reconnaître ?','كَيْفَ نُمَيِّزُ بَيْنَهَا؟')}</h1>
+  () => `<h1>${T('Comment les reconnaître ?','كَيْفَ نُمَيِّزُ بَيْنَهَا؟')}</h1>
     <div class="prof">${PROF()}
       <p>${T(`La méthode des grammairiens est le <b>test des signes</b> (${ar('الْعَلَامَاتُ')}) : on regarde ce que le mot <b>accepte</b> de recevoir. Chaque exemple vient du Coran.`,
              'طَرِيقَةُ النُّحَاةِ هِيَ <b>الْعَلَامَاتُ</b>: نَنْظُرُ مَاذَا <b>تَقْبَلُ</b> الْكَلِمَةُ. وَكُلُّ الْأَمْثِلَةِ مِنَ الْقُرْآنِ.')}</p>
@@ -112,8 +107,7 @@ L1.prof = [
       <div class="sign-row fiil" style="--i:3"><div class="who">أَمْرٌ</div><div class="what">${T(`accepte le ${ar('ي')} de l’interlocutrice <b>et</b> exprime une demande : ${ar('فَكُلِي وَاشْرَبِي')}`,`يَقْبَلُ يَاءَ الْمُخَاطَبَةِ <b>مَعَ</b> دَلَالَتِهِ عَلَى الطَّلَبِ: ${ar('فَكُلِي وَاشْرَبِي')}`)}</div></div>
       <div class="sign-row harf" style="--i:4"><div class="who">حَرْفٌ</div><div class="what">${T('n’accepte <b>aucun</b> de ces signes','لَا يَقْبَلُ <b>شَيْئًا</b> مِنْ هَذِهِ الْعَلَامَاتِ')}</div></div>
     </div>`,
-  () => `${K2()}
-    <h1>${T('Les mots collés du Coran','الْكَلِمَاتُ الْمُتَّصِلَةُ')}</h1>
+  () => `<h1>${T('Les mots collés du Coran','الْكَلِمَاتُ الْمُتَّصِلَةُ')}</h1>
     <div class="prof">${PROF()}
       <p>${T(`Dans l’écriture arabe, un mot écrit peut contenir <b>plusieurs</b> ${ar('كَلِمَاتٌ')}. Les petites particules (${ar('بِـ')}, ${ar('وَ')}, ${ar('لِـ')}, ${ar('فَ')}) se collent au mot suivant, et les pronoms (${ar('ـكَ')} « ton ») au mot précédent. Le livre cite d’ailleurs ce ${ar('كَافُ الْخِطَابِ')} parmi les exemples du ${ar('اِسْمٌ')}.`,
              'قَدْ تَجْتَمِعُ فِي الْكَلِمَةِ الْمَكْتُوبَةِ الْوَاحِدَةِ <b>أَكْثَرُ مِنْ كَلِمَةٍ</b>: فَالْحُرُوفُ الصَّغِيرَةُ (بِـ، وَ، لِـ، فَ) تَتَّصِلُ بِمَا بَعْدَهَا، وَالضَّمَائِرُ (ـكَ) تَتَّصِلُ بِمَا قَبْلَهَا. وَقَدْ ذَكَرَ الْمُصَنِّفُ كَافَ الْخِطَابِ فِي أَمْثِلَةِ الِاسْمِ.')}</p>
@@ -178,7 +172,6 @@ function l1Verdict(w){
 L1.renderLab = () => {
   const lab = L1.ui.lab, w = LAB_WORDS[lab.w], t = lab.tested[w.id] || {};
   return `
-    <p class="kicker">${T('Étape 3 · Le laboratoire','الْخُطْوَةُ ٣ · الْمُخْتَبَرُ')}</p>
     <h1>${T('Fais passer le test','جَرِّبِ الْعَلَامَاتِ')}</h1>
     <div class="prof">${PROF()}
       <p>${T('Choisis un mot, puis colle-lui un signe. Si le mot l’accepte, il se transforme. Sinon, l’arabe refuse. Tous ces mots sont dans le Coran.',
@@ -346,7 +339,6 @@ L1.renderFiche = () => {
     ['harf',{fr:'Relie les mots ; sens incomplet seul.',ar:'لَا يَظْهَرُ مَعْنَاهُ إِلَّا مَعَ غَيْرِهِ.'},'—','فِي · مِنْ · إِنَّ','97:1 · 97:3 · 103:2']
   ];
   return `
-    <p class="kicker">${T('Étape 6 · La fiche','الْخُطْوَةُ ٦ · الْخُلَاصَةُ')}</p>
     <h1>${T('À retenir','خُلَاصَةُ الدَّرْسِ')}</h1>
     <div class="tbl-wrap"><table>
       <thead><tr><th>${T('Famille','الْقِسْمُ')}</th><th>${T('Ce qu’il exprime','مَعْنَاهُ')}</th><th>${T('Signe','الْعَلَامَةُ')}</th><th>${T('Dans le Coran','مِنَ الْقُرْآنِ')}</th></tr></thead>

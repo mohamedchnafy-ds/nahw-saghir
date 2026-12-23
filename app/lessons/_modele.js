@@ -27,16 +27,15 @@ LX.tree = N('الْكَلِمَةُ', 'le mot', '', I('…', '…'), null, [
 ]);
 
 /* ---------- 2. Le prof : un écran = une fonction qui renvoie du HTML ----------
-   Outils : K2() en-tête d'étape, PROF() badge, REPLAY() bouton rejouer, T(fr, ar), ar('texte'),
-   refTag('S:V'), AN(n) chiffres arabes en mode arabe. Classes d'animation dispo dans app.css :
+   Outils : PROF() le prof, REPLAY() bouton rejouer, T(fr, ar), ar('texte'),
+   refTag('S:V'), rf('S:V') référence courte dans une pastille, AN(n) chiffres arabes en mode arabe. Classes d'animation dispo dans app.css :
    .sentence/.w (mots qui tombent et se colorent), .grid2/.ex-card, .timeline, .harf-demo,
    .glue (mots collés), .signs/.sign-row, .altest/.alrow, .annex/.anrow, .note, .chip. */
 LX.prof = [
-  () => `${K2()}
-    <h1>${T('Titre de l’écran', 'عُنْوَانُ الشَّاشَةِ')}</h1>
+  () => `<h1>${T('Titre de l’écran', 'عُنْوَانُ الشَّاشَةِ')}</h1>
     <div class="prof">${PROF()}<p>${T('Explication en français avec ' + ar('مِثَالٌ') + '.', 'شَرْحٌ بِالْعَرَبِيَّةِ.')}</p></div>
     <div class="note">${T('Dans le Coran :', 'فِي الْقُرْآنِ:')}
-      <div class="quran-row"><span class="chip ism">${ar('الْحَمْدُ لِلَّهِ')} · ${AN('1:2')}</span></div>
+      <div class="quran-row"><span class="chip ism">${ar('الْحَمْدُ لِلَّهِ')} ${rf('1:2')}</span></div>
     </div>${REPLAY()}`
 ];
 
@@ -44,7 +43,6 @@ LX.prof = [
    onClick(e) renvoie true si le clic a été traité. Appeler render() pour redessiner,
    et saved.labNN + persist() pour mémoriser l'état. */
 LX.renderLab = () => `
-  <p class="kicker">${T('Étape 3 · Le laboratoire', 'الْخُطْوَةُ ٣ · الْمُخْتَبَرُ')}</p>
   <h1>${T('…', '…')}</h1>
   <div class="prof">${PROF()}<p>${T('…', '…')}</p></div>
   <div class="lab-tile" id="tile"><div class="lab-word" lang="ar" dir="rtl">…</div></div>`;
@@ -80,7 +78,6 @@ LX.ui.quiz = newQuiz(LX.Q.length);
 
 /* ---------- 6. Fiche ---------- */
 LX.renderFiche = () => `
-  <p class="kicker">${T('Étape 6 · La fiche', 'الْخُطْوَةُ ٦ · الْخُلَاصَةُ')}</p>
   <h1>${T('À retenir', 'خُلَاصَةُ الدَّرْسِ')}</h1>
   <div class="memo"><b>${T('La méthode en une phrase', 'الطَّرِيقَةُ فِي سَطْرٍ')}</b>${T('…', '…')}</div>
   ${finishBlock(LX)}

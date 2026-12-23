@@ -59,8 +59,7 @@ L2.tree = N('الِاسْمُ','le nom','',I('Tout nom est soit indéfini, soit 
 ]);
 
 L2.prof = [
-  () => `${K2()}
-    <h1>${T('« Un messager » ou « le messager » ?','«رَسُولٌ» أَمْ «الرَّسُولُ»؟')}</h1>
+  () => `<h1>${T('« Un messager » ou « le messager » ?','«رَسُولٌ» أَمْ «الرَّسُولُ»؟')}</h1>
     <div class="prof">${PROF()}
       <p>${T(`Une ${ar('نَكِرَةٌ')} désigne <b>n’importe lequel</b> d’un groupe : « un messager ». Une ${ar('مَعْرِفَةٌ')} désigne <b>un être précis</b>, que l’on connaît : « le messager ».`,
              'النَّكِرَةُ تَدُلُّ عَلَى <b>غَيْرِ مُعَيَّنٍ</b>: رَسُولٌ، أَيْ أَيُّ رَسُولٍ. وَالْمَعْرِفَةُ تَدُلُّ عَلَى <b>مُعَيَّنٍ</b>: الرَّسُولُ.')}</p>
@@ -78,8 +77,7 @@ L2.prof = [
       <div>${refTag('73:15')} ${refTag('73:16')}</div>
     </div>
     <p style="margin-top:12px">${T('Première mention : on présente « un messager ». Deuxième mention : c’est « le messager » dont on vient de parler.','ذُكِرَ أَوَّلًا نَكِرَةً، ثُمَّ أُعِيدَ مَعْرِفَةً لِأَنَّهُ صَارَ مَعْلُومًا.')}</p>${REPLAY()}`,
-  () => `${K2()}
-    <h1>${T('Le test de أَلْ','اخْتِبَارُ «أَلْ»')}</h1>
+  () => `<h1>${T('Le test de أَلْ','اخْتِبَارُ «أَلْ»')}</h1>
     <div class="prof">${PROF()}
       <p>${T(`La règle du livre est simple : la ${ar('نَكِرَةٌ')} est tout nom qui <b>accepte</b> ${ar('أَلْ')}. La ${ar('مَعْرِفَةٌ')} est tout nom qui <b>ne l’accepte pas</b> : soit il est déjà défini, soit il l’est par nature.`,
              'النَّكِرَةُ: كُلُّ اسْمٍ <b>يَقْبَلُ</b> أَلْ. وَالْمَعْرِفَةُ: كُلُّ اسْمٍ <b>لَا يَقْبَلُ</b> أَلْ.')}</p>
@@ -90,8 +88,7 @@ L2.prof = [
     </div>
     <p style="margin-top:12px">${T(`Les deux premiers acceptent ${ar('أَلْ')} : ce sont des ${ar('نَكِرَاتٌ')}. Les trois derniers refusent : on va voir pourquoi chacun est déjà défini.`,
                                     'الْأَوَّلَانِ قَبِلَا أَلْ فَهُمَا نَكِرَتَانِ، وَالْبَاقِي لَا يَقْبَلُهَا فَهِيَ مَعَارِفُ.')}</p>${REPLAY()}`,
-  () => `${K2()}
-    <h1>${T(`1. ${ar('الضَّمِيرُ')} séparé`,'١. الضَّمِيرُ الْمُنْفَصِلُ')}</h1>
+  () => `<h1>${T(`1. ${ar('الضَّمِيرُ')} séparé`,'١- الضَّمِيرُ الْمُنْفَصِلُ')}</h1>
     <div class="prof">${PROF()}
       <p>${T(`Un ${ar('ضَمِيرٌ')} (pronom) remplace quelqu’un de déjà connu, il est donc toujours ${ar('مَعْرِفَةٌ')}. Le livre retient <b>six</b> pronoms séparés, écrits seuls (avec leurs variantes : ${ar('نَحْنُ')}, ${ar('أَنْتُمْ')}, ${ar('هُمْ')}…).`,
              'الضَّمِيرُ يَدُلُّ عَلَى مُعَيَّنٍ فَهُوَ مَعْرِفَةٌ. وَالضَّمَائِرُ الْمُنْفَصِلَةُ سِتَّةٌ (وَفُرُوعُهَا).')}</p>
@@ -106,12 +103,11 @@ L2.prof = [
     </div>
     <div class="note">${T('Dans le Coran :','فِي الْقُرْآنِ:')}
       <div class="quran-row">
-        <span class="chip mar">${ar('قُلْ هُوَ اللَّهُ أَحَدٌ')} · ${AN('112:1')}</span>
-        <span class="chip mar">${ar('إِيَّاكَ نَعْبُدُ')} · ${AN('1:5')}</span>
+        <span class="chip mar">${ar('قُلْ هُوَ اللَّهُ أَحَدٌ')} ${rf('112:1')}</span>
+        <span class="chip mar">${ar('إِيَّاكَ نَعْبُدُ')} ${rf('1:5')}</span>
       </div>
     </div>`,
-  () => `${K2()}
-    <h1>${T(`1 bis. ${ar('الضَّمِيرُ')} attaché`,'١. الضَّمِيرُ الْمُتَّصِلُ')}</h1>
+  () => `<h1>${T(`1 bis. ${ar('الضَّمِيرُ')} attaché`,'١- الضَّمِيرُ الْمُتَّصِلُ')}</h1>
     <div class="prof">${PROF()}
       <p>${T(`Les pronoms attachés se collent au mot. Le livre les résume en <b>trois mots faciles à retenir</b> : ${ar('تَوَانِي')}, ${ar('هَيْكَ')} et ${ar('نَا')}. Chaque lettre est un pronom.`,
              'الضَّمَائِرُ الْمُتَّصِلَةُ تِسْعَةٌ، يَجْمَعُهَا: <b>تَوَانِي</b> لِلرَّفْعِ، وَ<b>هَيْكَ</b> لِلنَّصْبِ وَالْجَرِّ، وَ<b>نَا</b> لِلثَّلَاثَةِ.')}</p>
@@ -133,8 +129,7 @@ L2.prof = [
     </div>
     <p class="small muted">${T(`${ar('أَعْطَيْنَا')} « Nous avons donné » (sujet), ${ar('اهْدِنَا')} « guide-nous » (complément), ${ar('لَنَا')} « pour nous » (après une préposition). Ces trois cas (رَفْعٌ، نَصْبٌ، جَرٌّ) seront expliqués dans les leçons suivantes.`,
                                  'أَعْطَيْنَا: «نَا» فِي مَحَلِّ رَفْعٍ، وَاهْدِنَا: فِي مَحَلِّ نَصْبٍ، وَلَنَا: فِي مَحَلِّ جَرٍّ. وَسَتَأْتِي هَذِهِ الْأَحْكَامُ.')}</p>`,
-  () => `${K2()}
-    <h1>${T(`2. ${ar('الْعَلَمُ')} : le nom propre`,'٢. الْعَلَمُ')}</h1>
+  () => `<h1>${T(`2. ${ar('الْعَلَمُ')} : le nom propre`,'٢- الْعَلَمُ')}</h1>
     <div class="prof">${PROF()}
       <p>${T(`Un ${ar('عَلَمٌ')} est le nom propre d’un être unique : il est défini par nature. Le livre cite les noms d’Allah, des anges, des gens, des pays, des astres et des mois. Le Coran en donne de chaque sorte :`,
              'الْعَلَمُ اسْمٌ يُعَيِّنُ مُسَمَّاهُ، كَأَسْمَاءِ اللَّهِ وَالْمَلَائِكَةِ وَالنَّاسِ وَالْبُلْدَانِ وَالْكَوَاكِبِ وَالشُّهُورِ. وَمِنْ أَمْثِلَتِهِ فِي الْقُرْآنِ:')}</p>
@@ -145,8 +140,7 @@ L2.prof = [
     </div>
     <div class="note">${T(`${ar('الشِّعْرَىٰ')} (Sirius) commence par ${ar('ال')}, mais ce ${ar('ال')} fait partie du nom : c’est un ${ar('عَلَمٌ')}, comme le confirme le Quranic Arabic Corpus.`,
                            'الشِّعْرَى: «أَلْ» فِيهَا جُزْءٌ مِنَ الِاسْمِ، وَهِيَ عَلَمٌ عَلَى نَجْمٍ.')}</div>`,
-  () => `${K2()}
-    <h1>${T(`3. ${ar('اسْمُ الْإِشَارَةِ')} : le démonstratif`,'٣. اسْمُ الْإِشَارَةِ')}</h1>
+  () => `<h1>${T(`3. ${ar('اسْمُ الْإِشَارَةِ')} : le démonstratif`,'٣- اسْمُ الْإِشَارَةِ')}</h1>
     <div class="prof">${PROF()}
       <p>${T('On montre du doigt quelque chose de précis : il est donc défini. Voici la liste du livre, selon le genre et le nombre :','نُشِيرُ بِهِ إِلَى شَيْءٍ مُعَيَّنٍ فَهُوَ مَعْرِفَةٌ. وَهَذِهِ أَسْمَاءُ الْإِشَارَةِ:')}</p>
     </div>
@@ -161,15 +155,14 @@ L2.prof = [
     </div>
     <div class="note">${T('Dans le Coran :','فِي الْقُرْآنِ:')}
       <div class="quran-row">
-        <span class="chip mar">${ar('وَلَا تَقْرَبَا هَٰذِهِ الشَّجَرَةَ')} · ${AN('2:35')}</span>
-        <span class="chip mar">${ar('إِنَّا هَاهُنَا قَاعِدُونَ')} · ${AN('5:24')}</span>
-        <span class="chip mar">${ar('ذَٰلِكَ الْكِتَابُ')} · ${AN('2:2')}</span>
+        <span class="chip mar">${ar('وَلَا تَقْرَبَا هَٰذِهِ الشَّجَرَةَ')} ${rf('2:35')}</span>
+        <span class="chip mar">${ar('إِنَّا هَاهُنَا قَاعِدُونَ')} ${rf('5:24')}</span>
+        <span class="chip mar">${ar('ذَٰلِكَ الْكِتَابُ')} ${rf('2:2')}</span>
       </div>
-      <p class="small" style="margin:8px 0 0">${T(`Dans le Coran, ${ar('هَٰذَا')} s’écrit avec un petit alif (ٰ). ${ar('ذَٰلِكَ')} (« cela », pour le lointain) est aussi un démonstratif, même s’il n’est pas dans la liste courte du livre.`,
+      <p class="small" style="margin:8px 0 0">${T(`Dans le Coran, ${ar('هَٰذَا')} s’écrit avec un petit alif (ـٰ). ${ar('ذَٰلِكَ')} (« cela », pour le lointain) est aussi un démonstratif, même s’il n’est pas dans la liste courte du livre.`,
                                                   'تُكْتَبُ «هَذَا» فِي الْمُصْحَفِ بِأَلِفٍ صَغِيرَةٍ، وَ«ذَلِكَ» اسْمُ إِشَارَةٍ لِلْبَعِيدِ.')}</p>
     </div>`,
-  () => `${K2()}
-    <h1>${T(`4. ${ar('الِاسْمُ الْمَوْصُولُ')} : le relatif`,'٤. الِاسْمُ الْمَوْصُولُ')}</h1>
+  () => `<h1>${T(`4. ${ar('الِاسْمُ الْمَوْصُولُ')} : le relatif`,'٤- الِاسْمُ الْمَوْصُولُ')}</h1>
     <div class="prof">${PROF()}
       <p>${T(`${ar('الَّذِي')} veut dire « celui qui ». Seul, il est incomplet : il a besoin d’une phrase après lui (la ${ar('صِلَةٌ')}), et c’est elle qui le rend précis.`,
              'الِاسْمُ الْمَوْصُولُ لَا يَتِمُّ مَعْنَاهُ إِلَّا بِجُمْلَةٍ بَعْدَهُ تُسَمَّى <b>الصِّلَةَ</b>، وَبِهَا يَتَعَيَّنُ.')}</p>
@@ -190,10 +183,9 @@ L2.prof = [
       </div>
     </div>
     <div class="note">${T('Dans le Coran :','فِي الْقُرْآنِ:')}
-      <div class="quran-row"><span class="chip mar">${ar('إِلَّا الَّذِينَ آمَنُوا')} · ${AN('103:3')}</span><span class="chip mar">${ar('شَهْرُ رَمَضَانَ الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ')} · ${AN('2:185')}</span></div>
+      <div class="quran-row"><span class="chip mar">${ar('إِلَّا الَّذِينَ آمَنُوا')} ${rf('103:3')}</span><span class="chip mar">${ar('شَهْرُ رَمَضَانَ الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ')} ${rf('2:185')}</span></div>
     </div>${REPLAY()}`,
-  () => `${K2()}
-    <h1>${T(`5 et 6. ${ar('أَلْ')} et l’annexion`,'٥ وَ٦. الْمُعَرَّفُ بِأَلْ وَالْمُضَافُ')}</h1>
+  () => `<h1>${T(`5 et 6. ${ar('أَلْ')} et l’annexion`,'٥ وَ٦- الْمُعَرَّفُ بِأَلْ وَالْمُضَافُ')}</h1>
     <div class="prof">${PROF()}
       <p>${T(`Une ${ar('نَكِرَةٌ')} peut <b>devenir</b> ${ar('مَعْرِفَةٌ')} de deux façons : en recevant ${ar('أَلْ')}, ou en se collant (annexion, ${ar('إِضَافَةٌ')}) à un nom déjà défini.`,
              'تَصِيرُ النَّكِرَةُ مَعْرِفَةً بِطَرِيقَيْنِ: بِدُخُولِ أَلْ عَلَيْهَا، أَوْ بِإِضَافَتِهَا إِلَى مَعْرِفَةٍ.')}</p>
@@ -261,11 +253,10 @@ L2.renderLab = () => {
   }
   const found = Object.keys(d.st).filter(k=>d.st[k].tested && (DET.find(x=>x.id===k).c==='nak' || d.st[k].solved)).length;
   return `
-    <p class="kicker">${T('Étape 3 · Le détecteur','الْخُطْوَةُ ٣ · الْكَاشِفُ')}</p>
     <h1>${T('Défini ou indéfini ?','مَعْرِفَةٌ أَمْ نَكِرَةٌ؟')}</h1>
     <div class="prof">${PROF()}
       <p>${T('Deux questions, comme un vrai grammairien : <b>1.</b> le nom accepte-t-il أَلْ ? <b>2.</b> s’il refuse, quel est son type parmi les six ? Tous les mots viennent du Coran.',
-             'سُؤَالَانِ: <b>١.</b> هَلْ يَقْبَلُ الِاسْمُ أَلْ؟ <b>٢.</b> إِنْ لَمْ يَقْبَلْهَا فَمَا نَوْعُ الْمَعْرِفَةِ؟ وَكُلُّ الْكَلِمَاتِ مِنَ الْقُرْآنِ.')}</p>
+             'سُؤَالَانِ: <b>١-</b> هَلْ يَقْبَلُ الِاسْمُ أَلْ؟ <b>٢-</b> إِنْ لَمْ يَقْبَلْهَا فَمَا نَوْعُ الْمَعْرِفَةِ؟ وَكُلُّ الْكَلِمَاتِ مِنَ الْقُرْآنِ.')}</p>
     </div>
     <div class="word-pick" role="group">
       ${DET.map((x,i)=>{ const s=d.st[x.id]||{}; const f = s.tested && (x.c==='nak' || s.solved);
@@ -430,7 +421,6 @@ L2.renderFiche = () => {
     ['mudaf',{fr:'Nom annexé à un défini',ar:'مَا أُضِيفَ إِلَى مَعْرِفَةٍ'},'رَبُّكَ · نَصْرُ اللَّهِ','رَبِّ الْعَالَمِينَ','1:2']
   ];
   return `
-    <p class="kicker">${T('Étape 6 · La fiche','الْخُطْوَةُ ٦ · الْخُلَاصَةُ')}</p>
     <h1>${T('À retenir','خُلَاصَةُ الدَّرْسِ')}</h1>
     <div class="signs" style="margin-bottom:12px">
       <div class="sign-row nak"><div class="who">نَكِرَةٌ</div><div class="what">${T(`tout nom qui <b>accepte</b> ${ar('أَلْ')} : ${ar('رَسُولًا')} (73:15)`,'كُلُّ اسْمٍ يَقْبَلُ أَلْ: رَسُولًا')}</div></div>

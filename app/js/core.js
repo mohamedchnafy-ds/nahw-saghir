@@ -6,6 +6,46 @@
 const $ = s => document.querySelector(s);
 const ar = (t, cls='') => `<span class="ar ${cls}" lang="ar" dir="rtl">${t}</span>`;
 
+/* ---------- Icônes (traits, 24 × 24) ---------- */
+const ICONS = {
+  carte:'<circle cx="19" cy="12" r="2.4"/><circle cx="5" cy="5.5" r="2.4"/><circle cx="5" cy="18.5" r="2.4"/><path d="M16.6 12H12M7.4 5.5H10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7.4"/>',
+  prof:'<path d="M20.5 11.6c0 4.1-3.8 7.4-8.5 7.4-1 0-2-.2-2.9-.4L4 20.5l1.4-3.9a6.900 6.900 0 0 1-1.900-5c0-4.100 3.800-7.400 8.500-7.400s8.500 3.300 8.500 7.400z"/><path d="M8.600 10h6.800M8.600 13.200h4.200"/>',
+  labo:'<path d="M9.500 3.500h5M10.500 3.500v5.600L5 18.200a1.600 1.600 0 0 0 1.400 2.300h11.200a1.600 1.600 0 0 0 1.400-2.300L13.500 9.100V3.500"/><path d="M7.700 14.500h8.600"/>',
+  coran:'<path d="M3 5.700c2.600-1.300 6-1.200 9 .7 3-1.900 6.400-2 9-.7v13c-2.600-1.300-6-1.200-9 .7-3-1.900-6.400-2-9-.7z"/><path d="M12 6.400v13"/>',
+  exos:'<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><path d="M8 12.300l2.800 2.800L16 9.500"/>',
+  fiche:'<path d="M6 3.500h8.500L19 8v11a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 19V4.500a1 1 0 0 1 1-1z"/><path d="M14 3.700V8.500h4.800M8.500 12.500h7M8.500 16h4.500"/>',
+  lecon:'<path d="M4 5h16M4 5v11.500a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5M12 17.500v2.500M8.500 20.500h7"/><path d="M8 9.500h8M8 13h5"/>',
+  parcours:'<circle cx="6" cy="19" r="2.300"/><circle cx="18" cy="5" r="2.300"/><path d="M8.300 19H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.700"/>',
+  reviser:'<path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500"/>',
+  reglages:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/>',
+  plume:'<path d="M4 20c1-6.500 5-13.500 16-16-1 6-4 9.500-8.500 10.500L8 15M4 20l5-6.500"/>',
+  croix:'<path d="M6 6l12 12M18 6L6 18"/>',
+  retour:'<path d="M14.500 5.500L8 12l6.500 6.500"/>',
+  suite:'<path d="M9.500 5.500L16 12l-6.500 6.500"/>',
+  bas:'<path d="M6 9.500l6 6 6-6"/>',
+  fait:'<path d="M5.500 12.500l4.300 4.300L18.500 8"/>',
+  jouer:'<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>'
+};
+const ico = (n, cls='') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+
+/* Titre arabe dont les voyelles sont en or : la couleur est dans la police (tools/build_font.py). */
+const harakat = t => `<span class="hk" lang="ar" dir="rtl">${t}</span>`;
+
+/* Étoile à huit branches (deux carrés) : numéro de leçon. */
+const star = (txt, cls='') => `<span class="star ${cls}"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="28" height="28" rx="5"/><rect x="10" y="10" width="28" height="28" rx="5" transform="rotate(45 24 24)"/></svg><b>${txt}</b></span>`;
+
+/* Anneau de six segments : les six étapes d'une leçon. st = tableau de 6 états ('done', 'now', ''). */
+function ring6(st, inner){
+  const R = 122, C = 130, gap = 7;
+  const pt = a => { const r = (a-90)*Math.PI/180; return `${(C+R*Math.cos(r)).toFixed(2)} ${(C+R*Math.sin(r)).toFixed(2)}`; };
+  return `<div class="ring6"><svg viewBox="0 0 260 260" aria-hidden="true">${st.map((s,i)=>`<path class="${s}" style="--i:${i}" pathLength="1" d="M${pt(i*60+gap/2)}A${R} ${R} 0 0 1 ${pt((i+1)*60-gap/2)}"/>`).join('')}</svg><div class="ring6-c">${inner}</div></div>`;
+}
+/* Petit anneau de score. */
+function scoreRing(s, n, size=64){
+  const r = 27, c = 2*Math.PI*r, p = s==null ? 0 : s/n;
+  return `<span class="sring" style="--s:${size}px" role="img" aria-label="${s==null ? T('Pas encore de score','لَا نَتِيجَةَ بَعْدُ') : T(`Meilleur score : ${s} sur ${n}`,`أَفْضَلُ نَتِيجَةٍ: ${AN(s)} مِنْ ${AN(n)}`)}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}"/>${p?`<circle class="v" cx="32" cy="32" r="${r}" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}"/>`:''}</svg><b>${s==null?'–':AN(s)}</b></span>`;
+}
+
 /* ---------- Mémoire locale (facultative) ---------- */
 const KEY = 'nahw-app-v3';
 let saved = {};
@@ -14,10 +54,15 @@ if (!saved.done) { try { const old = JSON.parse(localStorage.getItem('nahw-l1-v2
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){} };
 saved.done = saved.done || {}; saved.pos = saved.pos || {}; saved.best = saved.best || {}; saved.steps = saved.steps || {};
 let LANG = saved.lang === 'ar' ? 'ar' : 'fr';
-const T = (fr, a) => LANG === 'ar' ? a : fr;
-const L = o => (o && typeof o === 'object') ? o[LANG] : o;
-const AN = n => LANG==='ar' ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
-const PROF = () => `<span class="prof-badge">${T('Le prof','الْأُسْتَاذُ')}</span>`;
+// Espaces insécables du français (« : », « ? », guillemets…), posées à l'affichage : rien à écrire dans les leçons.
+const typo = s => typeof s === 'string' ? s.replace(/ (?=[:;!?»])/g, '\u00a0').replace(/« /g, '«\u00a0') : s;
+const T = (fr, a) => LANG === 'ar' ? a : typo(fr);
+const L = o => (o && typeof o === 'object') ? (LANG === 'ar' ? o.ar : typo(o.fr)) : o;
+// Chiffres arabes en mode arabe. Le zéro arabe est un point (٠) : jamais de « · » à côté d'un chiffre, il se lirait ٢٠ au lieu de ٢.
+const AN = n => LANG==='ar' ? String(n).replace(/ · /g, '، ').replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
+// Référence courte « 96:1 » à la suite d'un mot cité, dans une pastille.
+const rf = r => `<small class="rf">${AN(r)}</small>`;
+const PROF = () => `<span class="prof-badge" role="img" aria-label="${T('Le prof','الْأُسْتَاذُ')}">${ico('plume')}</span>`;
 const arWrap = s => s.replace(/([؀-ۿ][؀-ۿً-ْٰـ]*(?:\s[؀-ۿ][؀-ۿً-ْٰـ]*)*)/g, m => LANG==='ar'? m : ar(m));
 
 /* ---------- Catégories (toutes leçons) ---------- */
@@ -53,7 +98,7 @@ const SET_PROMPT = {
 };
 
 const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',5:'الْمَائِدَة',11:'هُود',12:'يُوسُف',19:'مَرْيَم',20:'طه',48:'الْفَتْح',53:'النَّجْم',73:'الْمُزَّمِّل',81:'التَّكْوِير',82:'الِانْفِطَار',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',103:'الْعَصْر',105:'الْفِيل',108:'الْكَوْثَر',110:'النَّصْر',112:'الْإِخْلَاص',113:'الْفَلَق'};
-const refTag = r => { const [s,v] = r.split(':'); return `<span class="ref">${T(`Coran ${s}:${v}`, `${SURA[s]} · ${AN(v)}`)}</span>`; };
+const refTag = r => { const [s,v] = r.split(':'); return `<span class="ref">${T(`Coran ${s}:${v}`, `${SURA[s]}: ${AN(v)}`)}</span>`; };
 
 /* =====================================================================
    MOTEURS PARTAGÉS : schéma, versets, exercices
@@ -71,7 +116,7 @@ function treeHtml(Ls, n, p, depth, col){
   const box = `<button type="button" class="mm-box ${sel?'sel':''}" data-tn="${p}" ${kids?`aria-expanded="${open}"`:''}>
       <span class="mm-l" lang="ar">${n.label}</span>
       ${n.fl && LANG==='fr' ? `<span class="mm-fr">${n.fl}</span>` : ''}
-      ${kids ? `<span class="mm-badge">${open?'−':'+'+AN(kids.length)}</span>` : ''}
+      ${kids ? `<span class="mm-badge"><bdi dir="ltr">${open?'−':'+'+AN(kids.length)}</bdi></span>` : ''}
       ${!kids ? exChips(n) : ''}
     </button>`;
   const fresh = Ls.ui.fresh === p;
@@ -92,7 +137,6 @@ function panelHtml(Ls){
 function renderSchema(Ls){
   const S = Ls.schema;
   return `
-    <p class="kicker">${T('Étape 1 · La carte','الْخُطْوَةُ ١ · الْخَرِيطَةُ')}</p>
     <h1>${L(S.h1)}</h1>
     <div class="prof">${PROF()}<p>${L(S.prof)}</p></div>
     <div class="tree-bar">
@@ -101,7 +145,7 @@ function renderSchema(Ls){
     </div>
     <div class="mm-wrap" id="treeWrap"><div class="mm" id="tree">${treeHtml(Ls, Ls.tree, 'r', 0, '')}</div></div>
     <div id="treePanel">${panelHtml(Ls)}</div>
-    <p class="tap-hint"><i></i>${T('Touche une case pour faire pousser ses branches. L’arbre se réduit pour tenir dans l’écran ; s’il est encore trop large, fais-le glisser.','الْمِسْ خَانَةً لِتَنْمُوَ فُرُوعُهَا. تَصْغُرُ الشَّجَرَةُ لِتَتَّسِعَ لَهَا الشَّاشَةُ، فَإِنْ لَمْ تَتَّسِعْ فَاسْحَبْهَا.')}</p>`;
+    <p class="tap-hint">${T('L’arbre se réduit pour tenir dans l’écran ; s’il est encore trop large, fais-le glisser.','تَصْغُرُ الشَّجَرَةُ لِتَتَّسِعَ لَهَا الشَّاشَةُ، فَإِنْ لَمْ تَتَّسِعْ فَاسْحَبْهَا.')}</p>`;
 }
 function fitTree(){
   const wrap = $('#treeWrap'), t = $('#tree'); if (!wrap || !t) return;
@@ -155,18 +199,18 @@ function exCount(Ls){
 function renderExplorer(Ls){
   const ex = Ls.ui.ex, vi = ex.v, v = Ls.verses[vi], s = v.ref.split(':')[0];
   return `
-    <p class="kicker">${T('Étape 4 · Exemples du Coran','الْخُطْوَةُ ٤ · أَمْثِلَةٌ قُرْآنِيَّةٌ')}</p>
     <h1>${L(Ls.exTitle)}</h1>
     <div class="prof">${PROF()}<p>${L(Ls.exProf)}</p></div>
     <div class="vnav">
-      <button class="ghost" type="button" data-act="vprev" ${vi===0?'disabled':''}>${T('‹ Précédent','السَّابِقَةُ')}</button>
-      <div class="vdots">${Ls.verses.map((_,i)=>`<button type="button" class="${i===vi?'on':''} ${ex.seen[i]?'seen':''}" data-v="${i}" aria-label="${i+1}"></button>`).join('')}</div>
-      <button class="ghost" type="button" data-act="vnext" ${vi===Ls.verses.length-1?'disabled':''}>${T('Suivant ›','التَّالِيَةُ')}</button>
+      <button class="round" type="button" data-act="vprev" aria-label="${T('Verset précédent','السَّابِقَةُ')}" ${vi===0?'disabled':''}>${ico('retour','flip')}</button>
+      <div class="vpos"><span>${T(`Verset ${vi+1} sur ${Ls.verses.length}`,`الْآيَةُ ${AN(vi+1)} مِنْ ${AN(Ls.verses.length)}`)}</span>
+      <div class="vdots">${Ls.verses.map((_,i)=>`<button type="button" class="${i===vi?'on':''} ${ex.seen[i]?'seen':''}" data-v="${i}" aria-label="${T('Verset','الْآيَةُ')} ${AN(i+1)}"><i></i></button>`).join('')}</div></div>
+      <button class="round" type="button" data-act="vnext" aria-label="${T('Verset suivant','التَّالِيَةُ')}" ${vi===Ls.verses.length-1?'disabled':''}>${ico('suite','flip')}</button>
     </div>
     <div class="verse">
-      <div class="verse-h"><span class="verse-name" lang="ar">${T(`Sourate ${SURA[s]}`,`سُورَةُ ${SURA[s]}`)}</span>${refTag(v.ref)}</div>
-      <div class="ex-words">${v.lead?`<span class="muted ar" style="font-size:26px">${v.lead}</span>`:''}${v.words.map((w,wi)=>verseWordHtml(Ls,vi,wi,w)).join('')}</div>
-      ${T(`<p class="ex-tr">« ${v.tr} » <span style="font-style:normal">(sens approché)</span></p>`,'')}
+      <div class="verse-h"><span class="verse-name" lang="ar" dir="rtl">سُورَةُ ${SURA[s]}</span></div>
+      <div class="ex-words">${v.lead?`<span class="lead ar">${v.lead}</span>`:''}${v.words.map((w,wi)=>verseWordHtml(Ls,vi,wi,w)).join('')}</div>
+      <p class="ex-tr">${T(`« ${v.tr} » <small>(sens approché)</small>`,'')} ${refTag(v.ref)}</p>
       <div id="why">${whyHtml(Ls,vi)}</div>
     </div>
     <div class="toolbar"><span class="small muted" id="exCount">${exCount(Ls)}</span><button class="ghost" type="button" data-act="revall">${T('Tout colorer','لَوِّنِ الْكُلَّ')}</button></div>
@@ -202,20 +246,17 @@ function renderQuiz(Ls){
     body = `<p class="q-t">${L(q.q)}</p>
       <div class="tap-words">${q.words.map((w,i)=>`<button type="button" class="${optCls(qz,q,i)}" data-ans="${i}" lang="ar" ${qz.answered?'disabled':''}>${w}</button>`).join('')}</div>`;
   }
-  let fb = '';
-  if (qz.answered){
-    const good = isRight(q, qz.picked);
-    fb = `<div class="fb ${good?'ok':'ko'}"><b>${good?T('Bien vu !','أَحْسَنْتَ!'):T('Pas tout à fait.','لَيْسَ تَمَامًا.')}</b>${L(q.why)}</div>
-      <div class="row"><button class="btn" type="button" data-act="qnext">${qz.i<n-1?T('Question suivante','السُّؤَالُ التَّالِي'):T('Voir mon score','النَّتِيجَةُ')}</button></div>`;
-  }
   return `
-    <p class="kicker">${T('Étape 5 · Exercices','الْخُطْوَةُ ٥ · التَّمَارِينُ')}</p>
-    <h1>${T('À toi de jouer','دَوْرُكَ الْآنَ')}</h1>
+    <div class="q-top"><span>${T(`Question ${qz.i+1} sur ${n}`,`السُّؤَالُ ${AN(qz.i+1)} مِنْ ${AN(n)}`)}</span><span>${T(qz.score>1?`${qz.score} bonnes réponses`:`${qz.score} bonne réponse`,`النَّتِيجَةُ ${AN(qz.score)}`)}</span></div>
     <div class="bar"><i style="width:${(qz.i/n)*100}%"></i></div>
-    <div class="q-card">
-      <div class="q-n"><span>${T(`Question ${qz.i+1} / ${n}`,`السُّؤَالُ ${AN(qz.i+1)} / ${AN(n)}`)} · ${T('score','النَّتِيجَةُ')} ${AN(qz.score)}</span>${refTag(q.ref)}</div>
-      ${body}${fb}
-    </div>`;
+    <div class="q-card">${body}<p class="q-ref">${refTag(q.ref)}</p></div>`;
+}
+/* Correction d'une question, affichée dans la barre du bas, sous le pouce. */
+function quizFeedback(Ls){
+  const qz = Ls.ui.quiz; if (qz.finished || !qz.answered) return '';
+  const q = Ls.Q[qz.order[qz.i]], good = isRight(q, qz.picked);
+  return `<div class="fb ${good?'ok':'ko'}" role="status"><b>${ico(good?'fait':'croix')}${good?T('Bien vu !','أَحْسَنْتَ!'):T('Pas tout à fait.','لَيْسَ تَمَامًا.')}</b><p>${L(q.why)}</p>
+    <button class="strong" type="button" data-act="qnext">${qz.i<Ls.Q.length-1?T('Question suivante','السُّؤَالُ التَّالِي'):T('Voir mon score','النَّتِيجَةُ')}</button></div>`;
 }
 function renderScore(Ls){
   const qz = Ls.ui.quiz, n = Ls.Q.length, s = qz.score, pct = s/n, C = 2*Math.PI*62, best = saved.best[Ls.id];
@@ -224,23 +265,21 @@ function renderScore(Ls){
     : pct>=.5 ? T('Bon début. Repasse par le laboratoire, puis réessaie.','بِدَايَةٌ طَيِّبَةٌ. ارْجِعْ إِلَى الْمُخْتَبَرِ ثُمَّ أَعِدِ الْمُحَاوَلَةَ.')
     : T('Reprends l’explication du prof et les versets, puis recommence.','ارْجِعْ إِلَى الشَّرْحِ وَالْآيَاتِ ثُمَّ أَعِدْ.');
   return `
-    <p class="kicker">${T('Étape 5 · Exercices','الْخُطْوَةُ ٥ · التَّمَارِينُ')}</p>
     <h1>${T('Ton résultat','نَتِيجَتُكَ')}</h1>
     <div class="card score">
       <svg class="ring" viewBox="0 0 150 150" aria-label="${s}/${n}">
         <circle class="bg" cx="75" cy="75" r="62"/>
         <circle class="fg" id="ringFg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-target="${C*(1-pct)}"/>
-        <text x="75" y="75">${s}/${n}</text>
+        <text x="75" y="75">${AN(s)}</text>
       </svg>
-      <p style="margin:0 auto 4px">${msg}</p>
-      ${best!=null?`<p class="muted small" style="margin:0 auto">${T('Meilleur score','أَفْضَلُ نَتِيجَةٍ')} : ${best}/${n}</p>`:''}
-      <div class="row"><button class="btn sec" type="button" data-act="qrestart">${T('Nouvelle série (mélangée)','سِلْسِلَةٌ جَدِيدَةٌ')}</button><button class="btn" type="button" data-act="tofiche">${T('Voir la fiche','الْخُلَاصَةُ')}</button></div>
+      <p class="score-msg">${msg}</p>
+      ${best!=null?`<p class="muted small">${T(`${s} sur ${n}. Meilleur score : ${best}.`,`${AN(s)} مِنْ ${AN(n)}. أَفْضَلُ نَتِيجَةٍ: ${AN(best)}.`)}</p>`:''}
+      <div class="row"><button class="btn" type="button" data-act="qrestart">${ico('reviser')}${T('Refaire une série mélangée','سِلْسِلَةٌ جَدِيدَةٌ')}</button></div>
     </div>`;
 }
 
 /* ---------- Gabarits communs aux leçons ---------- */
-const K2 = () => `<p class="kicker">${T('Étape 2 · Le prof explique','الْخُطْوَةُ ٢ · الشَّرْحُ')}</p>`;
-const REPLAY = () => `<div class="center" style="margin-top:12px"><button class="ghost" type="button" data-act="replay">${T('Rejouer l’animation','إِعَادَةُ الْحَرَكَةِ')}</button></div>`;
+const REPLAY = () => `<div class="center replay"><button class="ghost" type="button" data-act="replay">${ico('reviser')}${T('Rejouer l’animation','إِعَادَةُ الْحَرَكَةِ')}</button></div>`;
 
 /* ---------- Programme du livre (31 leçons) et registre des leçons construites ---------- */
 const COURSE = [
@@ -252,17 +291,19 @@ const COURSE = [
   ['التَّوَابِعُ',['النَّعْتُ','الْمَعْطُوفُ','التَّوْكِيدُ','الْبَدَلُ']],
   ['إِعْرَابُ الْمُضَارِعِ',['نَصْبُ الْمُضَارِعِ','جَزْمُ الْمُضَارِعِ','رَفْعُ الْمُضَارِعِ','خُلَاصَةُ إِعْرَابِ الِاسْمِ']]
 ];
+/* Nom français des modules, dans l'ordre de COURSE. */
+const MODULES_FR = ['Le mot','La phrase verbale','La phrase nominale','Les noms à l’accusatif','Les noms au génitif','Les mots qui s’accordent','Le verbe inaccompli'];
 const COURSE_FLAT = COURSE.flatMap(([, ls]) => ls);
 const LESSONS = [];
 function registerLesson(Ls){ LESSONS.push(Ls); LESSONS.sort((a,b)=>a.idx-b.idx); }
+/* Fin de fiche. « Terminer la leçon » est le bouton de la barre du bas (app.js). */
 function finishBlock(Ls){
-  return `<div class="row" style="margin-top:16px">${saved.done[Ls.id] ? `<span class="done-badge">${T('Leçon terminée','أَتْمَمْتَ الدَّرْسَ')}</span>` : `<button class="btn" type="button" data-act="finish">${T('Marquer la leçon comme terminée','أَتْمَمْتُ الدَّرْسَ')}</button>`}</div>`;
+  return saved.done[Ls.id] ? `<p class="done-badge">${ico('fait')}${T('Leçon terminée','أَتْمَمْتَ الدَّرْسَ')}</p>` : '';
 }
 function nextBlock(nextIdx){
-  const name = COURSE_FLAT[nextIdx] || '';
+  const name = COURSE_FLAT[nextIdx]; if (!name) return '';
   const avail = LESSONS.find(l=>l.idx===nextIdx);
-  return `<div class="next">
-    <div><p class="kicker">${T('Leçon suivante','الدَّرْسُ التَّالِي')}</p><span class="ar" lang="ar" dir="rtl">${name}</span>${avail?T(` <span class="muted small">${avail.title.fr.toLowerCase()}</span>`,''):''}</div>
-    ${avail ? `<button class="btn" type="button" data-act="golesson" data-l="${nextIdx}">${T('Commencer','ابْدَأْ')}</button>` : `<span class="muted small">${T('bientôt','قَرِيبًا')}</span>`}
-  </div>`;
+  const txt = `<span class="next-t"><small>${T('Leçon suivante','الدَّرْسُ التَّالِي')}</small><span class="ar" lang="ar" dir="rtl">${name}</span></span>`;
+  return avail ? `<button class="next" type="button" data-act="golesson" data-l="${nextIdx}">${txt}${ico('suite','flip')}</button>`
+    : `<div class="next is-soon">${txt}<span class="muted small">${T('Bientôt','قَرِيبًا')}</span></div>`;
 }

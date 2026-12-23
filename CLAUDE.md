@@ -34,10 +34,11 @@ qui veut un vrai prof animé, avec beaucoup d'exemples et d'exercices **tirés d
 | Fichier | Rôle |
 |---|---|
 | `index.html` | Coquille HTML ; charge les scripts **dans cet ordre** : core → leçons → app |
-| `css/app.css` | Jetons de couleur (clair + sombre), polices, tous les styles |
-| `js/core.js` | Outils partagés : `T`, `L`, `AN`, `ar`, `arWrap`, `refTag`, `CATS`, `SETS`, `SURA`, moteurs communs (carte en arbre, explorateur de versets, quiz), `COURSE`, `registerLesson` |
+| `css/app.css` | Jetons de couleur (Nuit par défaut, Jour), polices, tous les styles |
+| `fonts/nahw-voyelles.woff2` | Amiri dont les voyelles sont en or (`tools/build_font.py`), pour les titres `harakat()` |
+| `js/core.js` | Outils partagés : `T`, `L`, `AN`, `ar`, `arWrap`, `refTag`, `rf`, `ico`, `harakat`, `CATS`, `SETS`, `SURA`, moteurs communs (carte en arbre, explorateur de versets, quiz), `COURSE`, `registerLesson` |
 | `lessons/NN-slug.js` | **Une leçon par fichier**, dans un bloc privé, terminée par `registerLesson(Lx)` |
-| `js/app.js` | Navigation des 6 étapes, parcours, langue, délégation des clics |
+| `js/app.js` | Onglets Leçon / Parcours / Réviser, leçon plein écran et ses 6 étapes, réglages, langue, délégation des clics |
 
 Scripts classiques (pas de modules) : les `const` de haut niveau de `core.js` sont visibles
 dans les leçons. Chaque leçon s'enveloppe dans `(function(){ … })();` pour ne rien exposer.
@@ -55,11 +56,20 @@ dans les leçons. Chaque leçon s'enveloppe dans `(function(){ … })();` pour n
 
 ## Design
 
-- Couleurs par catégorie : `ism` bleu, `fiil` orange, `harf` vert, `nak` violet, `mar` turquoise,
-  `oth` gris, or (`--gold`) pour le Coran et les mots collés. Une nouvelle catégorie = un jeton
-  dans `:root` **et** dans les deux blocs sombres de `app.css`, plus une classe `.xxx{--c;--cb}`.
-- Polices : Amiri (arabe), Atkinson Hyperlegible (texte), Young Serif (titres), Noto Naskh (UI arabe).
-- Mobile d'abord (390 px), aucun débordement horizontal, `prefers-reduced-motion` respecté.
+Même famille que l'app Coran de l'utilisateur (fond noir, or discret, Plus Jakarta Sans, barre flottante).
+
+- **L'interface n'a pas de couleur ; la couleur appartient aux mots.** Une teinte vive veut toujours dire une
+  catégorie : `ism` bleu, `fiil` orange, `harf` vert, `nak` violet, `mar` turquoise, `oth` gris. Jamais un bouton,
+  un onglet ou un état. L'or (`--gold`) = le Coran, les mots collés, les voyelles des titres et ce qui est fait.
+- **Une seule action pleine (`.strong`) par écran**, dans la barre du bas, sous le pouce. Le reste est `.btn`,
+  `.ghost` ou `.round`. Pas de boîte dans une boîte, pas de sur-titre : l'en-tête dit déjà l'étape.
+- Deux thèmes : Nuit (`:root`, par défaut) et Jour (`:root[data-mode="jour"]`) ; « Auto » est résolu en JS.
+  Une nouvelle catégorie = un jeton `--xxx` et `--xxx-bg` dans **ces deux blocs**, plus une classe `.xxx{--c;--cb}`.
+- Polices : Plus Jakarta Sans (texte, titres), Amiri (arabe), Noto Naskh (interface arabe).
+- **Zéro arabe** : `٠` est un point. Jamais de « · » ni de « . » collé à un chiffre arabe (٢ se lirait ٢٠) :
+  écrire `١- …`, `سورة: ٢`, et `rf('S:V')` pour une référence dans une pastille.
+- Français : les espaces insécables (« : », « ? », guillemets) sont posées par `T` et `L`, ne pas les écrire.
+- Mobile d'abord (390 px, et rien ne déborde à 320 px), zones tactiles de 44 px, `prefers-reduced-motion` respecté.
 
 ## Publier
 
@@ -71,5 +81,5 @@ dans les leçons. Chaque leçon s'enveloppe dans `(function(){ … })();` pour n
 L'artifact est multi-fichiers. Dans une nouvelle conversation, il faut d'abord le **lire**
 (`Artifact` action `read` avec l'URL), puis publier avec `url` = l'URL ci-dessus,
 `file_path` = `app/index.html` et `files` = tous les fichiers (`css/app.css`, `js/core.js`,
-`js/app.js`, chaque `lessons/*.js`), chemins relatifs à `app/` (utiliser `root: "app"`).
+`js/app.js`, `fonts/nahw-voyelles.woff2`, chaque `lessons/*.js`), chemins relatifs à `app/` (utiliser `root: "app"`).
 Alternative : `python3 tools/bundle.py` produit `dist/nahw-saghir.html` en un seul fichier.

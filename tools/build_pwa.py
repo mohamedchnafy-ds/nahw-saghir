@@ -1,7 +1,7 @@
 """Construit le site installable (PWA) dans site/ à partir de app/ et pwa/.
 
 - copie app/ (index, css, js, lessons — sauf _modele.js) ;
-- écrit un vrai index.html (doctype, <head> avec manifeste, icônes, couleur de thème,
+- écrit un vrai index.html (doctype, <head> avec manifeste, icônes,
   enregistrement du service worker) ;
 - génère manifest.webmanifest et sw.js avec la liste des fichiers et un numéro de version
   calculé sur leur contenu (chaque changement force la mise à jour sur le téléphone).
@@ -28,15 +28,12 @@ pwa_head = """<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Apprendre la grammaire arabe avec an-Nahw as-Saghîr, leçon par leçon, avec des exemples du Coran.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f2f4ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111613" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nahw">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>"""
+<meta name="apple-mobile-web-app-status-bar-style" content="default">"""
 sw_reg = """<script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
@@ -67,8 +64,8 @@ manifest = {
     "scope": "./",
     "display": "standalone",
     "orientation": "portrait",
-    "background_color": "#f2f4ef",
-    "theme_color": "#f2f4ef",
+    "background_color": "#0A0A0A",
+    "theme_color": "#0A0A0A",
     "icons": [
         {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
         {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},

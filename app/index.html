@@ -1,35 +1,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nahw Saghîr</title>
+<meta name="theme-color" content="#0A0A0A">
+<!-- apparence choisie, posée avant le premier affichage pour éviter un flash. Sans choix : Nuit. -->
+<script>try{var m=(JSON.parse(localStorage.getItem('nahw-app-v3')||'{}')||{}).mode;if(m==='jour'||(m==='auto'&&!matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.mode='jour'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Plus+Jakarta+Sans:wght@400..800&display=swap">
 <link rel="stylesheet" href="css/app.css">
 
 <header class="top">
   <div class="top-in">
-    <div class="brand">
-      <div class="brand-t">
-        <span class="brand-ar" lang="ar" dir="rtl">النَّحْوُ الصَّغِيرُ</span>
-        <span class="brand-sub" id="brandSub"></span>
-      </div>
-      <div class="top-btns">
-        <button class="pill lang" id="langBtn" type="button"></button>
-        <button class="pill" id="mapBtn" type="button"></button>
-      </div>
-    </div>
+    <button class="round" id="mapBtn" type="button"></button>
+    <div class="top-title" id="topTitle"></div>
     <nav class="stepper" id="stepper"></nav>
+    <button class="round lang" id="langBtn" type="button"></button>
+    <button class="round" id="setBtn" type="button"></button>
   </div>
 </header>
 
-<main id="main"></main>
+<main id="main" tabindex="-1"></main>
 
-<div class="nav">
-  <div class="nav-in">
-    <button class="btn sec" id="prevBtn" type="button"></button>
+<nav class="tabs" id="tabs"></nav>
+
+<div class="dock" id="dock">
+  <div class="cap" id="cap">
+    <button class="round" id="prevBtn" type="button"></button>
     <div class="sub-dots" id="subDots" aria-hidden="true"></div>
-    <button class="btn" id="nextBtn" type="button"></button>
+    <button class="strong" id="nextBtn" type="button"></button>
   </div>
+  <div id="feedback"></div>
 </div>
 
 <script src="js/core.js" charset="utf-8"></script>
