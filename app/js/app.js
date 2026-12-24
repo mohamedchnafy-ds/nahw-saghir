@@ -9,7 +9,8 @@
 
 let cur = LESSONS.find(l=>l.idx===saved.cur) || LESSONS[0];
 const pos = l => saved.pos[l.id] || (saved.pos[l.id] = {step:0});
-const state = { sub: 0 };
+const state = { view:'home', sub: 0 };   // view : 'home' | 'lesson' | 'review'
+LESSONS.forEach(restoreQuiz);
 
 const stepsOf = Ls => [
   {name:{fr:'Carte',ar:'الْخَرِيطَةُ'}, subs:1, render:()=>renderSchema(Ls)},
@@ -21,9 +22,17 @@ const stepsOf = Ls => [
 ];
 
 function openMap(){
+  const back = document.activeElement;
+  const close = () => { bg.remove(); document.removeEventListener('keydown', onKey); if (back && back.focus) back.focus(); };
+  const onKey = e => {
+    if (e.key==='Escape') return close();
+    if (e.key!=='Tab') return;
+    const f = [...bg.querySelectorAll('button')], out = e.shiftKey ? f[0] : f[f.length-1];
+    if (document.activeElement===out){ e.preventDefault(); (e.shiftKey ? f[f.length-1] : f[0]).focus(); }
+  };
   const bg = document.createElement('div');
   bg.className = 'sheet-bg';
-  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${T('Le parcours','خُطَّةُ الدُّرُوسِ')}">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">${T('Le parcours','خُطَّةُ الدُّرُوسِ')}</h2><button class="ghost" type="button" data-close>${T('Fermer','إِغْلَاقٌ')}</button></div>
     <p class="muted small">${T(`${COURSE_FLAT.length} leçons qui suivent l’ordre du livre. Touche une leçon disponible pour l’ouvrir.`,`${AN(COURSE_FLAT.length)} دَرْسًا عَلَى تَرْتِيبِ الْكِتَابِ. الْمِسْ دَرْسًا مُتَاحًا لِفَتْحِهِ.`)}</p>
     ${(()=>{ let g=-1; return COURSE.map(([t,ls],mi)=>`<div class="mod"><div class="mod-h"><span>${T('Module '+(mi+1),'الْوَحْدَةُ '+AN(mi+1))}</span><span class="ar" lang="ar" dir="rtl">${t}</span></div>
@@ -33,13 +42,14 @@ function openMap(){
   </div>`;
   bg.addEventListener('click', e=>{
     const o = e.target.closest('[data-open]');
-    if (o){ bg.remove(); openLesson(+o.dataset.open); return; }
-    if (e.target===bg || e.target.closest('[data-close]')) bg.remove();
+    if (o){ close(); openLesson(+o.dataset.open); return; }
+    if (e.target===bg || e.target.closest('[data-close]')) close();
   });
+  document.addEventListener('keydown', onKey);
   document.body.appendChild(bg);
   bg.querySelector('[data-close]').focus();
 }
-function openLesson(i){ cur = LESSONS.find(l=>l.idx===i) || cur; saved.cur = cur.idx; state.sub = 0; persist(); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+function openLesson(i){ cur = LESSONS.find(l=>l.idx===i) || cur; saved.cur = cur.idx; state.view = 'lesson'; state.sub = 0; persist(); render(); window.scrollTo({top:0,behavior:'smooth'}); }
 
 function applyLang(){
   document.documentElement.lang = LANG;
@@ -50,15 +60,26 @@ function applyLang(){
   $('#mapBtn').textContent = T('Parcours','الدُّرُوسُ');
   $('#prevBtn').textContent = T('Retour','رُجُوعٌ');
 }
-function render(){
+/* still : redessine sans rejouer l'animation d'entrée (réponse à une question). */
+function render(still){
   applyLang();
+  const lesson = state.view==='lesson';
+  $('#stepper').hidden = $('#nav').hidden = !lesson;
+  document.body.classList.toggle('no-nav', !lesson);
+  $('#homeBtn').setAttribute('aria-label', T('Accueil','الصَّفْحَةُ الرَّئِيسَةُ'));
+  if (!lesson){
+    $('#main').innerHTML = `<div class="stage ${still?'still':''}">${state.view==='review' ? renderReview() : renderHome(cur)}</div>`;
+    $('#brandSub').textContent = state.view==='review' ? T('Révision','الْمُرَاجَعَةُ') : T('La grammaire arabe par le Coran','النَّحْوُ بِأَمْثِلَةِ الْقُرْآنِ');
+    persist(); return;
+  }
   const S = stepsOf(cur), p = pos(cur);
   if (p.step > 5) p.step = 0;
   if (state.sub >= S[p.step].subs) state.sub = 0;
-  $('#main').innerHTML = `<div class="stage">${S[p.step].render()}</div>`;
+  $('#main').innerHTML = `<div class="stage ${still?'still':''}">${S[p.step].render()}</div>`;
+  labelTables();
   const doneSteps = saved.steps[cur.id] || {};
   $('#stepper').innerHTML = S.map((s,i)=>`<button type="button" class="seg ${i<p.step||doneSteps[i]?'done':''} ${i===p.step?'cur':''}" data-step="${i}" aria-current="${i===p.step?'step':'false'}"><i></i><span>${L(s.name)}</span></button>`).join('');
-  $('#brandSub').textContent = T(`Leçon ${cur.idx+1} · ${cur.title.fr} · ${S[p.step].name.fr}`, `الدَّرْسُ ${AN(cur.idx+1)}: ${cur.titleAr} · ${S[p.step].name.ar}`);
+  $('#brandSub').textContent = T(`Leçon ${cur.idx+1} · ${cur.title.fr}`, `الدَّرْسُ ${AN(cur.idx+1)}: ${cur.titleAr}`);
   $('#subDots').innerHTML = S[p.step].subs>1 ? Array.from({length:S[p.step].subs},(_,i)=>`<i class="${i===state.sub?'on':''}"></i>`).join('') : '';
   const atStart = p.step===0 && state.sub===0;
   $('#prevBtn').disabled = atStart; $('#prevBtn').style.visibility = atStart ? 'hidden' : 'visible';
@@ -67,6 +88,21 @@ function render(){
   fitTree();
   const ring = $('#ringFg'); if (ring && window.requestAnimationFrame) requestAnimationFrame(()=>requestAnimationFrame(()=>{ ring.style.strokeDashoffset = ring.dataset.target; }));
   persist();
+}
+/* Sur téléphone la fiche s'affiche en cartes : chaque case reprend le titre de sa colonne. */
+function labelTables(){
+  document.querySelectorAll('#main table').forEach(t=>{
+    const heads = [...t.querySelectorAll('th')].map(h=>h.textContent);
+    t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((d,i)=>{ d.dataset.l = heads[i] || ''; }));
+  });
+}
+function showView(v){ state.view = v; render(); window.scrollTo({top:0}); }
+/* Après une réponse : la correction doit être visible et le bouton suivant prêt au clavier. */
+function afterAnswer(){
+  render(true);
+  const b = document.querySelector('.q-next .btn'); if (!b) return;
+  b.focus({preventScroll:true});
+  b.parentElement.scrollIntoView({block:'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 function go(step, sub=0){
   const p = pos(cur);
@@ -87,21 +123,33 @@ $('#prevBtn').addEventListener('click', ()=>{
 });
 $('#stepper').addEventListener('click', e=>{ const b=e.target.closest('[data-step]'); if (b) go(+b.dataset.step, 0); });
 $('#mapBtn').addEventListener('click', openMap);
+$('#homeBtn').addEventListener('click', ()=>showView('home'));
 $('#langBtn').addEventListener('click', ()=>{ LANG = LANG==='ar' ? 'fr' : 'ar'; saved.lang = LANG; persist(); render(); });
 
 $('#main').addEventListener('click', e=>{
   const Ls = cur, ex = Ls.ui.ex, qz = Ls.ui.quiz;
   const actEl = e.target.closest('[data-act]'), act = actEl?.dataset.act;
+  if (act==='resume'){ openLesson(cur.idx); return; }
+  if (act==='gohome'){ showView('home'); return; }
+  if (act==='review'){ startReview(); showView('review'); return; }
+  if (state.view==='review'){
+    const a = e.target.closest('[data-ans]');
+    if (a && answerReview(a.dataset.ans)) afterAnswer();
+    else if (act==='qnext'){ nextReview(); render(); window.scrollTo({top:0}); }
+    return;
+  }
+  if (state.view!=='lesson') return;
   if (act==='replay'){ render(); return; }
   if (act==='vprev'){ ex.v = Math.max(0,ex.v-1); ex.seen[ex.v]=true; render(); return; }
   if (act==='vnext'){ ex.v = Math.min(Ls.verses.length-1,ex.v+1); ex.seen[ex.v]=true; render(); return; }
   if (act==='revall'){ Ls.verses[ex.v].words.forEach((_,wi)=>ex.rev[ex.v+'-'+wi]=true); render(); return; }
   if (act==='qnext'){
-    if (qz.i < Ls.Q.length-1){ qz.i++; qz.answered=false; qz.picked=null; }
-    else { qz.finished = true; if (saved.best[Ls.id]==null || qz.score>saved.best[Ls.id]) saved.best[Ls.id] = qz.score; persist(); }
-    render(); return;
+    if (qz.i < qz.order.length-1){ qz.i++; qz.answered=false; qz.picked=null; }
+    else { qz.finished = true; if (!qz.partial && (saved.best[Ls.id]==null || qz.score>saved.best[Ls.id])) saved.best[Ls.id] = qz.score; }
+    saveQuiz(Ls); render(); return;
   }
-  if (act==='qrestart'){ Ls.ui.quiz = newQuiz(Ls.Q.length); render(); return; }
+  if (act==='qrestart'){ Ls.ui.quiz = newQuiz(Ls.Q.length); saveQuiz(Ls); render(); return; }
+  if (act==='qerrors'){ Ls.ui.quiz = newQuiz(Ls.Q.length, qz.wrong); saveQuiz(Ls); render(); return; }
   if (act==='tofiche'){ go(5); return; }
   if (act==='finish'){ saved.done[Ls.id] = true; saved.steps[Ls.id] = {0:1,1:1,2:1,3:1,4:1,5:1}; persist(); render(); return; }
   if (act==='golesson'){ openLesson(+actEl.dataset.l); return; }
@@ -130,11 +178,15 @@ $('#main').addEventListener('click', e=>{
     const q = Ls.Q[qz.order[qz.i]];
     qz.picked = ans.dataset.ans; qz.answered = true;
     if (isRight(q, qz.picked)) qz.score++;
-    render(); return;
+    else { qz.wrong.push(qz.order[qz.i]); addMistake(Ls, q); }
+    saveQuiz(Ls); afterAnswer(); return;
   }
   if (Ls.onClick) Ls.onClick(e);
 });
 
 window.addEventListener('resize', ()=>fitTree());
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if (n.nodeType===1) tidyText(n); else if (n.nodeType===3 && n.parentElement) tidyText(n.parentElement); })))
+  .observe(document.body, {childList:true, subtree:true});
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(()=>{}); } catch(e){}
 try { document.fonts && document.fonts.ready.then(()=>fitTree()); } catch(e){}
 render();

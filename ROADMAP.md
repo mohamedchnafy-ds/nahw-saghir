@@ -50,6 +50,4 @@ Notes :
 - « خُلَاصَةُ إِعْرَابِ الِاسْمِ » est p. 32 dans le livre mais sert de révision finale dans l'app.
 
 ## Idées notées pour plus tard
-- Révision espacée des questions ratées, toutes leçons confondues.
 - Un mode « إِعْرَابٌ guidé » mot par mot quand les cas (رفع، نصب، جر، جزم) auront été vus (leçons 4 à 6).
-- Passage en PWA installable (Claude Code), comme l'app Coran de Mohamed.

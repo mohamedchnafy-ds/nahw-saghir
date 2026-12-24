@@ -56,7 +56,7 @@ L1.prof = [
              'الِاسْمُ يَدُلُّ عَلَى شَخْصٍ أَوْ شَيْءٍ أَوْ مَكَانٍ أَوْ مَعْنًى، وَ<b>لَا يَدُلُّ عَلَى زَمَنٍ</b>.')}</p>
     </div>
     <div class="grid2">
-      ${[[['Personne','شَخْصٌ'],'مَرْيَمُ','Maryam','19:16'],[['Chose','شَيْءٌ'],'الْقَلَمِ','le calame','96:4'],[['Nature','مَكَانٌ'],'الْجِبَالُ','les montagnes','81:3'],[['Idée','مَعْنًى'],'الصَّبْرِ','la patience','103:3']]
+      ${[[['Personne','شَخْصٌ'],'مَرْيَمَ','Maryam','19:16'],[['Chose','شَيْءٌ'],'الْقَلَمِ','le calame','96:4'],[['Lieu','مَكَانٌ'],'الْجِبَالُ','les montagnes','81:3'],[['Idée','مَعْنًى'],'الصَّبْرِ','la patience','103:3']]
         .map((x,i)=>`<div class="ex-card" style="--i:${i}"><div class="lab">${L({fr:x[0][0],ar:x[0][1]})}</div>${ar(x[1])}<div class="tr">${T(x[2]+' · ','')}${AN(x[3])}</div></div>`).join('')}
     </div>
     <p style="margin-top:14px">${T(`Tous ces noms viennent du Coran. Remarque le ${ar('أَلْ')} au début de الْقَلَمِ ou الصَّبْرِ : c’est un premier indice du ${ar('اِسْمٌ')}.`,
@@ -334,7 +334,7 @@ L1.Q = [
     why:{fr:'لَمْ n’entre que sur le مُضَارِعٌ.', ar:'لَمْ لَا تَدْخُلُ إِلَّا عَلَى الْمُضَارِعِ.'}}
 ];
 L1.ui.quiz = newQuiz(L1.Q.length);
-L1.labName = {fr:'Laboratoire', ar:'الْمُخْتَبَرُ'};
+L1.labName = {fr:'Labo', ar:'الْمُخْتَبَرُ'};
 if (saved.lab1) L1.ui.lab.tested = saved.lab1;
 
 L1.renderFiche = () => {

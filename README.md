@@ -39,14 +39,16 @@ docs/sources.md         versets vérifiés et cas délicats déjà tranchés
 app/index.html          l'app (ouvre-la via un petit serveur local, voir plus bas)
 app/css/app.css         styles, couleurs, thème clair/sombre
 app/js/core.js          outils et moteurs communs
+app/js/revision.js      accueil et révision espacée des erreurs
 app/js/app.js           navigation
 app/lessons/            une leçon par fichier + _modele.js
 tools/smoke_test.py     test automatique de toutes les leçons (Chromium/Playwright)
+tools/check_coran.py    compare chaque citation coranique au texte Tanzil
 tools/bundle.py         fabrique dist/nahw-saghir.html, l'app en un seul fichier
 dist/nahw-saghir.html   version un-fichier, à ouvrir directement dans un navigateur
 pwa/                    service worker et icônes de l'app installable
 tools/build_pwa.py      construit site/ (l'app installable) à partir de app/ et pwa/
-.github/workflows/      publie site/ sur GitHub Pages à chaque push sur main
+.github/workflows/      teste, puis publie site/ sur GitHub Pages à chaque push sur main
 ```
 
 ## Mettre à jour l'app sur le téléphone

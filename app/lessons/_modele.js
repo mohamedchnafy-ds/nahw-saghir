@@ -8,7 +8,7 @@ const LX = {
   idx: 2,                   // position dans COURSE (0-based) — voir ROADMAP.md
   title: {fr:'Déclinable et indéclinable', ar:'الْمُعْرَبُ وَالْمَبْنِيُّ'},
   titleAr: 'الْمُعْرَبُ وَالْمَبْنِيُّ',
-  labName: {fr:'Laboratoire', ar:'الْمُخْتَبَرُ'},
+  labName: {fr:'Labo', ar:'الْمُخْتَبَرُ'},
   ui: { sel:'r', open:{r:true}, ex:{v:0, rev:{}, open:{}, seen:{0:true}}, lab:{} }
 };
 

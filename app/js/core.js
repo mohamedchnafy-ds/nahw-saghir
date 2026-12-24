@@ -20,6 +20,35 @@ const AN = n => LANG==='ar' ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨�
 const PROF = () => `<span class="prof-badge">${T('Le prof','الْأُسْتَاذُ')}</span>`;
 const arWrap = s => s.replace(/([؀-ۿ][؀-ۿً-ْٰـ]*(?:\s[؀-ۿ][؀-ۿً-ْٰـ]*)*)/g, m => LANG==='ar'? m : ar(m));
 
+/* ---------- Mise au propre du texte français ----------
+   Un mot arabe posé tel quel dans une phrase française se mélange avec la ponctuation et les
+   chiffres voisins (« أَلْ ? 2. » s'affiche dans le désordre). Après chaque affichage, on isole
+   donc ces mots dans un <span class="ar" dir="rtl">, et on colle « : ? ! ; » au mot précédent. */
+const AR_RUN = /[؀-ۿ]+(?:\s+[؀-ۿ]+)*/g;
+const LATIN = /[A-Za-zÀ-ÿ]/;
+const directText = el => [...el.childNodes].filter(n => n.nodeType===3).map(n => n.data).join('');
+function tidyText(root){
+  if (LANG !== 'fr') return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n => {
+    const el = n.parentElement;
+    if (!el || el.closest('[lang="ar"],script,style')) return;
+    const spaced = n.data.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+    if (spaced !== n.data) n.data = spaced;
+    if (n.data.search(AR_RUN) < 0) return;
+    const inline = /^(B|EM|STRONG|SPAN|I)$/.test(el.tagName) && el.parentElement;
+    if (!LATIN.test(directText(el)) && !(inline && LATIN.test(directText(inline)))) return;
+    const frag = document.createDocumentFragment(); let at = 0;
+    for (const m of n.data.matchAll(AR_RUN)){
+      frag.append(n.data.slice(at, m.index));
+      const s = document.createElement('span'); s.className = 'ar'; s.lang = 'ar'; s.dir = 'rtl'; s.textContent = m[0];
+      frag.append(s); at = m.index + m[0].length;
+    }
+    frag.append(n.data.slice(at)); n.replaceWith(frag);
+  });
+}
+
 /* ---------- Catégories (toutes leçons) ---------- */
 const CATS = {
   ism:    {ar:'اِسْمٌ',         fr:'Nom',                 col:'ism'},
@@ -176,7 +205,8 @@ function renderExplorer(Ls){
 
 /* --- Exercices --- */
 const shuffle = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; };
-const newQuiz = n => ({ order: shuffle([...Array(n).keys()]), i:0, score:0, answered:false, picked:null, finished:false });
+/* only : numéros des questions à reprendre (« refaire mes erreurs ») ; sinon toute la série. */
+const newQuiz = (n, only) => ({ order: shuffle(only || [...Array(n).keys()]), partial: !!only, wrong:[], opts:{}, i:0, score:0, answered:false, picked:null, finished:false });
 const isRight = (q, v) => Array.isArray(q.a) ? q.a.map(String).includes(String(v)) : String(q.a)===String(v);
 function optCls(qz, q, o){
   if (!qz.answered) return '';
@@ -184,10 +214,13 @@ function optCls(qz, q, o){
   if (String(o)===String(qz.picked)) return 'wrong';
   return '';
 }
-function renderQuiz(Ls){
-  const qz = Ls.ui.quiz, QQ = Ls.Q;
-  if (qz.finished) return renderScore(Ls);
-  const q = QQ[qz.order[qz.i]], n = QQ.length;
+/* Ordre d'affichage des réponses : tiré au hasard une fois par question, puis stable. */
+function optOrder(qz, q){
+  const k = qz.order[qz.i];
+  return qz.opts[k] || (qz.opts[k] = shuffle([...q.opts.keys()]));
+}
+/* Une question + sa correction. qz : état de la série ; nextLabel : texte du bouton après la réponse. */
+function questionHtml(q, qz, nextLabel){
   let body = '';
   if (q.k==='choice'){
     const set = q.set || 'fam';
@@ -197,7 +230,7 @@ function renderQuiz(Ls){
         return `<button type="button" class="opt ${f.col} ${optCls(qz,q,o)}" data-ans="${o}" ${qz.answered?'disabled':''}>${T(`<span class="fr">${f.sfr||f.fr}</span>`,'')}<span class="ar" lang="ar">${f.sar||f.ar}</span></button>`; }).join('')}</div>`;
   } else if (q.k==='sign'){
     body = `<p class="q-t">${L(q.q)}</p>
-      <div class="opts">${q.opts.map((o,i)=>`<button type="button" class="opt ${optCls(qz,q,i)}" data-ans="${i}" ${qz.answered?'disabled':''}><span class="fr">${T(o[1],o[2])}</span><span class="ar" lang="ar">${o[0]}</span></button>`).join('')}</div>`;
+      <div class="opts">${optOrder(qz,q).map(i=>{ const o=q.opts[i]; return `<button type="button" class="opt ${optCls(qz,q,i)}" data-ans="${i}" ${qz.answered?'disabled':''}><span class="fr">${T(o[1],o[2])}</span><span class="ar" lang="ar">${o[0]}</span></button>`; }).join('')}</div>`;
   } else {
     body = `<p class="q-t">${L(q.q)}</p>
       <div class="tap-words">${q.words.map((w,i)=>`<button type="button" class="${optCls(qz,q,i)}" data-ans="${i}" lang="ar" ${qz.answered?'disabled':''}>${w}</button>`).join('')}</div>`;
@@ -205,20 +238,26 @@ function renderQuiz(Ls){
   let fb = '';
   if (qz.answered){
     const good = isRight(q, qz.picked);
-    fb = `<div class="fb ${good?'ok':'ko'}"><b>${good?T('Bien vu !','أَحْسَنْتَ!'):T('Pas tout à fait.','لَيْسَ تَمَامًا.')}</b>${L(q.why)}</div>
-      <div class="row"><button class="btn" type="button" data-act="qnext">${qz.i<n-1?T('Question suivante','السُّؤَالُ التَّالِي'):T('Voir mon score','النَّتِيجَةُ')}</button></div>`;
+    fb = `<div class="fb ${good?'ok':'ko'}" role="status"><b>${good?T('Bien vu !','أَحْسَنْتَ!'):T('Pas tout à fait.','لَيْسَ تَمَامًا.')}</b>${L(q.why)}</div>
+      <div class="row q-next"><button class="btn" type="button" data-act="qnext">${nextLabel}</button></div>`;
   }
+  return body + fb;
+}
+function renderQuiz(Ls){
+  const qz = Ls.ui.quiz;
+  if (qz.finished) return renderScore(Ls);
+  const q = Ls.Q[qz.order[qz.i]], n = qz.order.length;
   return `
     <p class="kicker">${T('Étape 5 · Exercices','الْخُطْوَةُ ٥ · التَّمَارِينُ')}</p>
     <h1>${T('À toi de jouer','دَوْرُكَ الْآنَ')}</h1>
     <div class="bar"><i style="width:${(qz.i/n)*100}%"></i></div>
     <div class="q-card">
       <div class="q-n"><span>${T(`Question ${qz.i+1} / ${n}`,`السُّؤَالُ ${AN(qz.i+1)} / ${AN(n)}`)} · ${T('score','النَّتِيجَةُ')} ${AN(qz.score)}</span>${refTag(q.ref)}</div>
-      ${body}${fb}
+      ${questionHtml(q, qz, qz.i<n-1?T('Question suivante','السُّؤَالُ التَّالِي'):T('Voir mon score','النَّتِيجَةُ'))}
     </div>`;
 }
 function renderScore(Ls){
-  const qz = Ls.ui.quiz, n = Ls.Q.length, s = qz.score, pct = s/n, C = 2*Math.PI*62, best = saved.best[Ls.id];
+  const qz = Ls.ui.quiz, n = qz.order.length, s = qz.score, pct = s/n, C = 2*Math.PI*62, best = saved.best[Ls.id];
   const msg = pct===1 ? T('Parfait. Leçon maîtrisée.','مُمْتَازٌ! أَتْقَنْتَ الدَّرْسَ.')
     : pct>=.75 ? T('Très bien. Relis la fiche pour les points manqués.','جَيِّدٌ جِدًّا. رَاجِعِ الْخُلَاصَةَ لِمَا فَاتَكَ.')
     : pct>=.5 ? T('Bon début. Repasse par le laboratoire, puis réessaie.','بِدَايَةٌ طَيِّبَةٌ. ارْجِعْ إِلَى الْمُخْتَبَرِ ثُمَّ أَعِدِ الْمُحَاوَلَةَ.')
@@ -233,7 +272,9 @@ function renderScore(Ls){
         <text x="75" y="75">${s}/${n}</text>
       </svg>
       <p style="margin:0 auto 4px">${msg}</p>
-      ${best!=null?`<p class="muted small" style="margin:0 auto">${T('Meilleur score','أَفْضَلُ نَتِيجَةٍ')} : ${best}/${n}</p>`:''}
+      ${best!=null && !qz.partial?`<p class="muted small" style="margin:0 auto">${T('Meilleur score','أَفْضَلُ نَتِيجَةٍ')} : ${best}/${n}</p>`:''}
+      ${qz.wrong.length?`<p class="muted small" style="margin:6px auto 0">${T('Tes erreurs sont gardées : elles reviendront dans « Réviser », sur l’accueil.','أَخْطَاؤُكَ مَحْفُوظَةٌ، وَسَتَعُودُ فِي «الْمُرَاجَعَةِ» فِي الصَّفْحَةِ الرَّئِيسَةِ.')}</p>
+      <div class="row"><button class="btn" type="button" data-act="qerrors">${T(`Refaire mes erreurs (${qz.wrong.length})`,`أَعِدْ أَخْطَائِي (${AN(qz.wrong.length)})`)}</button></div>`:''}
       <div class="row"><button class="btn sec" type="button" data-act="qrestart">${T('Nouvelle série (mélangée)','سِلْسِلَةٌ جَدِيدَةٌ')}</button><button class="btn" type="button" data-act="tofiche">${T('Voir la fiche','الْخُلَاصَةُ')}</button></div>
     </div>`;
 }

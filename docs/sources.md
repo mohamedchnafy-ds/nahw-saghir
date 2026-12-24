@@ -23,3 +23,7 @@ Sourates complètes relevées : 1, 94, 97, 103, 108, 110, 112, 113 ; début de 8
 
 Si tu ajoutes une sourate, ajoute aussi son nom dans `SURA` (js/core.js), sinon la référence
 s'affiche mal en mode arabe.
+
+## Polices
+Amiri, Atkinson Hyperlegible, Noto Naskh Arabic et Young Serif, sous licence SIL Open Font License 1.1
+(fichiers des paquets npm `@fontsource/*`), copiées dans `app/fonts/`.
