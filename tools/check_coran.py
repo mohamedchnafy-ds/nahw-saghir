@@ -53,9 +53,9 @@ AR = r"'([\u0600-\u06ff][\u0600-\u06ff \u0670]*)'"
 
 def citations(src):
     """Donne (référence, texte cité, position)."""
-    # Étape 4 : {ref:'S:V', … words:[ W('…',…), … ]}
+    # Étape 4 : {ref:'S:V', … words:[ W('…',…), M('…',…) ]}
     for m in re.finditer(r"\{ref:'(" + REF + r")',.*?words:\[(.*?)\]\}(?=,?\s*\n)", src, re.S):
-        yield m[1], " ".join(re.findall(r"\bW\('([^']*)'", m[2])), m.start()
+        yield m[1], " ".join(re.findall(r"\b[WM]\('([^']*)'", m[2])), m.start()
     # Questions à choix : C1('S:V', avant, mot, après…) ou C2('set','S:V', …)
     for m in re.finditer(r"\bC\d+\((?:'\w+',)?'(" + REF + r")'," + ",".join([STR] * 3), src):
         yield m[1], m[2] + m[3] + m[4], m.start()
@@ -68,6 +68,9 @@ def citations(src):
     # Puces : ${ar('texte')} … · ${AN('S:V')}
     for m in re.finditer(r"<span class=\"chip[^\"]*\">\$\{ar\(" + AR + r"\)\}[^\n]*?\$\{AN\('(" + REF + r")'\)\}", src):
         yield m[2], m[1], m.start()
+    # Lignes animées : ['mot<b>lettre</b>', {fr:…} ou 'raf' ou 'الفتح', 'S:V']
+    for m in re.finditer(r"\['([^'\n]*<b>[^'\n]*)',(?:'[^'\n]*',|\{[^}\n]*\},)+?'(" + REF + r")'", src):
+        yield m[2], re.sub(r"</?b>", "", m[1]), m.start()
     # Lignes d'annexion : [['a','b'],null,…,'S:V']
     for m in re.finditer(r"\[\[" + AR + "," + AR + r"\],null,[^\n]*?'(" + REF + r")'\]", src):
         a, b = m[1], m[2]
@@ -81,9 +84,10 @@ def main():
         n = 0
         for ref, text, at in citations(src):
             n += 1
-            # « خَلَقَ ← خَلَقَتْ » : seule la partie avant la flèche est une citation.
-            text = norm(text.split("←")[0])
-            if not text or text not in norm(ayah(ref)):
+            # « خَلَقَ ← خَلَقَتْ » : un côté de la flèche est la citation, l'autre la transformation.
+            parts = [norm(p) for p in text.split("←")]
+            text = parts[0]
+            if not any(p and p in norm(ayah(ref)) for p in parts):
                 line = src.count("\n", 0, at) + 1
                 bad.append(f"{f.name}:{line} {ref} : « {text} »\n      verset : {norm(ayah(ref))}")
         print(f"{f.name} : {n} citations contrôlées")

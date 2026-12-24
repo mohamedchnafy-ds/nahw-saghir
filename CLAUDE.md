@@ -64,6 +64,7 @@ Les réponses des questions `sign` sont mélangées à l'affichage : la bonne pe
 
 ## Design
 
+- Formes des trois familles (leçons 1 et suivantes) : bloc plein = nom, flèche = verbe, anneau pointillé = particule.
 - Couleurs par catégorie : `ism` bleu, `fiil` orange, `harf` vert, `nak` violet, `mar` turquoise,
   `oth` gris, or (`--gold`) pour le Coran et les mots collés. Une nouvelle catégorie = un jeton
   dans `:root` **et** dans les deux blocs sombres de `app.css`, plus une classe `.xxx{--c;--cb}`.
@@ -75,7 +76,8 @@ Les réponses des questions `sign` sont mélangées à l'affichage : la bonne pe
 **PWA** : committer et pousser sur `main` ; le workflow `.github/workflows/pages.yml` lance
 `tools/build_pwa.py` et publie `site/`. Ne jamais éditer `site/` à la main.
 
-**Artifact** (aperçu dans Claude) :
+**Artifact** (aperçu dans Claude) : il sert d'aperçu, le dépôt fait foi. Toute leçon publiée dans
+l'artifact doit aussi être poussée ici (les leçons 3 et 4 n'y étaient pas, récupérées le 24/12/2026).
 
 L'artifact est multi-fichiers. Dans une nouvelle conversation, il faut d'abord le **lire**
 (`Artifact` action `read` avec l'URL), puis publier avec `url` = l'URL ci-dessus,

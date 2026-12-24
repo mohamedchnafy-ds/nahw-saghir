@@ -67,21 +67,32 @@ const CATS = {
   mudaf:  {ar:'مَعْرِفَةٌ · مُضَافٌ إِلَى مَعْرِفَةٍ', sar:'الْمُضَافُ إِلَى مَعْرِفَةٍ', fr:'Défini · annexé à un défini', sfr:'Annexé à un défini', col:'mar'},
   xfiil:  {ar:'فِعْلٌ',         fr:'Verbe (pas un nom)',  col:'oth'},
   xharf:  {ar:'حَرْفٌ',         fr:'Particule (pas un nom)', col:'oth'},
-  other:  {ar:'اسْمٌ',          fr:'Nom (vu plus tard)',  col:'oth'}
+  other:  {ar:'اسْمٌ',          fr:'Nom (vu plus tard)',  col:'oth'},
+  murab:  {ar:'مُعْرَبٌ',        fr:'Déclinable',          col:'mur'},
+  mabni:  {ar:'مَبْنِيٌّ',        fr:'Invariable (figé)',   col:'mab'},
+  raf:    {ar:'رَفْعٌ',          fr:'Rafʿ',                col:'raf'},
+  nasb:   {ar:'نَصْبٌ',          fr:'Naṣb',                col:'nasb'},
+  jarr:   {ar:'جَرٌّ',           fr:'Jarr',                col:'jarr'},
+  jazm:   {ar:'جَزْمٌ',          fr:'Jazm',                col:'jazm'},
+  none:   {ar:'لَا حُكْمَ لَهُ',  fr:'Aucun حُكْمٌ',         col:'oth'}
 };
 const catLabel = c => LANG==='ar' ? ar(CATS[c].ar) : `${CATS[c].fr.toLowerCase()} (${ar(CATS[c].ar)})`;
 const SETS = {
   fam:['ism','madi','mudari','amr','harf'],
   nm:['nak','mar'],
-  type:['damir','alam','ishara','mawsul','al','mudaf']
+  type:['damir','alam','ishara','mawsul','al','mudaf'],
+  mm:['murab','mabni'],
+  hukm:['raf','nasb','jarr','jazm','none']
 };
 const SET_PROMPT = {
   fam:{fr:'Quelle est la famille du mot souligné ?', ar:'مَا قِسْمُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
   nm:{fr:'Le nom souligné est-il نَكِرَةٌ ou مَعْرِفَةٌ ?', ar:'هَلِ الِاسْمُ الْمُشَارُ إِلَيْهِ نَكِرَةٌ أَمْ مَعْرِفَةٌ؟'},
-  type:{fr:'Quel type de مَعْرِفَةٌ est le mot souligné ?', ar:'مَا نَوْعُ الْمَعْرِفَةِ الْمُشَارِ إِلَيْهَا؟'}
+  type:{fr:'Quel type de مَعْرِفَةٌ est le mot souligné ?', ar:'مَا نَوْعُ الْمَعْرِفَةِ الْمُشَارِ إِلَيْهَا؟'},
+  mm:{fr:'Le mot souligné est-il مُعْرَبٌ (sa fin change) ou مَبْنِيٌّ (sa fin est figée) ?', ar:'هَلِ الْكَلِمَةُ الْمُشَارُ إِلَيْهَا مُعْرَبَةٌ أَمْ مَبْنِيَّةٌ؟'},
+  hukm:{fr:'Quel est le حُكْمٌ إِعْرَابِيٌّ du mot souligné ?', ar:'مَا الْحُكْمُ الْإِعْرَابِيُّ لِلْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'}
 };
 
-const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',5:'الْمَائِدَة',11:'هُود',12:'يُوسُف',19:'مَرْيَم',20:'طه',48:'الْفَتْح',53:'النَّجْم',73:'الْمُزَّمِّل',81:'التَّكْوِير',82:'الِانْفِطَار',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',103:'الْعَصْر',105:'الْفِيل',108:'الْكَوْثَر',110:'النَّصْر',112:'الْإِخْلَاص',113:'الْفَلَق'};
+const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',5:'الْمَائِدَة',9:'التَّوْبَة',11:'هُود',12:'يُوسُف',16:'النَّحْل',17:'الْإِسْرَاء',19:'مَرْيَم',20:'طه',22:'الْحَجّ',23:'الْمُؤْمِنُون',28:'الْقَصَص',48:'الْفَتْح',53:'النَّجْم',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',81:'التَّكْوِير',82:'الِانْفِطَار',90:'الْبَلَد',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',99:'الزَّلْزَلَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',110:'النَّصْر',112:'الْإِخْلَاص',113:'الْفَلَق'};
 const refTag = r => { const [s,v] = r.split(':'); return `<span class="ref">${T(`Coran ${s}:${v}`, `${SURA[s]} · ${AN(v)}`)}</span>`; };
 
 /* =====================================================================
@@ -226,7 +237,7 @@ function questionHtml(q, qz, nextLabel){
     const set = q.set || 'fam';
     body = `<p class="q-t">${L(SET_PROMPT[set])}</p>
       <div class="q-verse" lang="ar">${q.pre}<mark>${q.hl}</mark>${q.post||''}</div>
-      <div class="opts ${set==='nm'?'two':''}">${SETS[set].map(o=>{ const f=CATS[o];
+      <div class="opts ${SETS[set].length===2?'two':''}">${SETS[set].map(o=>{ const f=CATS[o];
         return `<button type="button" class="opt ${f.col} ${optCls(qz,q,o)}" data-ans="${o}" ${qz.answered?'disabled':''}>${T(`<span class="fr">${f.sfr||f.fr}</span>`,'')}<span class="ar" lang="ar">${f.sar||f.ar}</span></button>`; }).join('')}</div>`;
   } else if (q.k==='sign'){
     body = `<p class="q-t">${L(q.q)}</p>
@@ -282,6 +293,12 @@ function renderScore(Ls){
 /* ---------- Gabarits communs aux leçons ---------- */
 const K2 = () => `<p class="kicker">${T('Étape 2 · Le prof explique','الْخُطْوَةُ ٢ · الشَّرْحُ')}</p>`;
 const REPLAY = () => `<div class="center" style="margin-top:12px"><button class="ghost" type="button" data-act="replay">${T('Rejouer l’animation','إِعَادَةُ الْحَرَكَةِ')}</button></div>`;
+/* Code visuel des trois familles : bloc (اسم), flèche (فعل), anneau (حرف). Styles : .sg, .sig, .sig-legend (app.css). */
+const SIG_LEGEND = () => `<div class="sig-legend">
+  <div><i class="sg ism" aria-hidden="true"></i>${ar('اِسْمٌ')}<span>${T('bloc plein, immobile : un être, une chose','كُتْلَةٌ ثَابِتَةٌ: ذَاتٌ أَوْ شَيْءٌ')}</span></div>
+  <div><i class="sg fiil" aria-hidden="true"></i>${ar('فِعْلٌ')}<span>${T('flèche qui avance : une action dans le temps','سَهْمٌ يَتَقَدَّمُ: حَدَثٌ فِي زَمَنٍ')}</span></div>
+  <div><i class="sg harf" aria-hidden="true"></i>${ar('حَرْفٌ')}<span>${T('anneau creux qui pulse : il relie','حَلْقَةٌ مُفَرَّغَةٌ: تَرْبِطُ غَيْرَهَا')}</span></div>
+</div>`;
 
 /* ---------- Programme du livre (31 leçons) et registre des leçons construites ---------- */
 const COURSE = [

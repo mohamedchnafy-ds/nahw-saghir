@@ -14,6 +14,10 @@
 
 Sourates complètes relevées : 1, 94, 97, 103, 108, 110, 112, 113 ; début de 81 (v. 1-6), 96 (v. 1-5), 105 (v. 1-2).
 
+## Leçons 3-4
+Versets ajoutés : 2:71 · 2:216 · 2:228 · 9:36 · 12:4 · 16:125 · 17:23 · 22:77 · 23:36 · 28:27 · 74:30 · 82:8 · 90:5 ·
+99:7 · 102:3 · 104:4 · 106:3 · 107:1 · 112:4. Texte contrôlé par `tools/check_coran.py`.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
