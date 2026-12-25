@@ -27,6 +27,12 @@ head, rest = body[:head_end].strip(), body[head_end:]
 pwa_head = """<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Apprendre la grammaire arabe avec an-Nahw as-Saghîr, leçon par leçon, avec des exemples du Coran.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nahw Saghîr · la grammaire arabe par le Coran">
+<meta property="og:description" content="Des leçons animées, des versets analysés mot par mot et des exercices corrigés, pour débuter en nahw.">
+<meta property="og:url" content="https://mohamedchnafy-ds.github.io/nahw-saghir/">
+<meta property="og:image" content="https://mohamedchnafy-ds.github.io/nahw-saghir/icons/icon-512.png">
+<meta property="og:locale" content="fr_FR">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f2f4ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111613" media="(prefers-color-scheme: dark)">

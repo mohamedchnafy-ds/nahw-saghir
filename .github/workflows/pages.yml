@@ -1,19 +1,33 @@
-# Publie l'app (PWA) sur GitHub Pages à chaque push sur main.
+# Teste l'app, puis la publie (PWA) sur GitHub Pages à chaque push sur main.
+# Sur une pull request : les tests seulement.
 # Réglage unique : Settings → Pages → Source : « GitHub Actions ».
 name: Publier l'app
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tools/check_coran.py
+      - run: pip install playwright==1.63.0 && python3 -m playwright install --with-deps chromium
+      - run: python3 tools/smoke_test.py
   deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

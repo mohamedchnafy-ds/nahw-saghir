@@ -7,6 +7,10 @@
   --nak:#7b4fa8; --mar:#0d7468;
   --ism-bg:#e5edf8; --fiil-bg:#fbeae2; --harf-bg:#edf3df; --ok-bg:#e2f2e7; --bad-bg:#f8e4e4; --gold-bg:#f6efdc;
   --nak-bg:#f1e9f8; --mar-bg:#dcf0ec;
+  --mur:#b5651d; --mab:#4f5d73; --raf:#1a5fb4; --nasb:#b23a7a; --jarr:#1f7a8c; --jazm:#5b4bb7;
+  --mur-bg:#fbeedf; --mab-bg:#e6eaf0; --raf-bg:#e3ecf8; --nasb-bg:#f8e6ef; --jarr-bg:#dff1f4; --jazm-bg:#ebe8f8;
+  --zah:#46701f; --muq:#6a5591; --far:#a84a12;
+  --zah-bg:#eaf2de; --muq-bg:#eeeaf6; --far-bg:#fbe9dc;
   --f-ar:"Amiri","Scheherazade New","Noto Naskh Arabic","Traditional Arabic",serif;
   --f-ui-ar:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;
   --f-display:"Young Serif",Georgia,"Times New Roman",serif;
@@ -20,6 +24,10 @@
     --nak:#c59cec; --mar:#5ccfbd;
     --ism-bg:#1b2738; --fiil-bg:#33211a; --harf-bg:#222b17; --ok-bg:#16301f; --bad-bg:#371c1c; --gold-bg:#2e2715;
     --nak-bg:#2a1f36; --mar-bg:#142e29;
+    --mur:#f0a868; --mab:#a9b6c9; --raf:#8db8f0; --nasb:#ee8fbf; --jarr:#6cc9db; --jazm:#aea2f0;
+    --mur-bg:#33261a; --mab-bg:#222a35; --raf-bg:#1b2738; --nasb-bg:#351f2b; --jarr-bg:#15303a; --jazm-bg:#241f3a;
+    --zah:#a5d07f; --muq:#c4b5ea; --far:#f5a67a;
+    --zah-bg:#202c18; --muq-bg:#292339; --far-bg:#38241a;
     color-scheme:dark;
   }
 }
@@ -29,6 +37,10 @@
   --nak:#c59cec; --mar:#5ccfbd;
   --ism-bg:#1b2738; --fiil-bg:#33211a; --harf-bg:#222b17; --ok-bg:#16301f; --bad-bg:#371c1c; --gold-bg:#2e2715;
   --nak-bg:#2a1f36; --mar-bg:#142e29;
+  --mur:#f0a868; --mab:#a9b6c9; --raf:#8db8f0; --nasb:#ee8fbf; --jarr:#6cc9db; --jazm:#aea2f0;
+  --mur-bg:#33261a; --mab-bg:#222a35; --raf-bg:#1b2738; --nasb-bg:#351f2b; --jarr-bg:#15303a; --jazm-bg:#241f3a;
+  --zah:#a5d07f; --muq:#c4b5ea; --far:#f5a67a;
+  --zah-bg:#202c18; --muq-bg:#292339; --far-bg:#38241a;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -39,6 +51,7 @@ body{font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-tap-highl
 body.l-ar{font-family:var(--f-ui-ar);font-size:17px;line-height:1.85}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ism);outline-offset:2px}
+[hidden]{display:none!important}
 a{color:var(--ism)}
 .ar{font-family:var(--f-ar);line-height:1.9}
 .ism{--c:var(--ism);--cb:var(--ism-bg)}
@@ -47,12 +60,21 @@ a{color:var(--ism)}
 .nak{--c:var(--nak);--cb:var(--nak-bg)}
 .mar{--c:var(--mar);--cb:var(--mar-bg)}
 .oth{--c:var(--muted);--cb:var(--soft)}
+.mur{--c:var(--mur);--cb:var(--mur-bg)}
+.mab{--c:var(--mab);--cb:var(--mab-bg)}
+.raf{--c:var(--raf);--cb:var(--raf-bg)}
+.nasb{--c:var(--nasb);--cb:var(--nasb-bg)}
+.jarr{--c:var(--jarr);--cb:var(--jarr-bg)}
+.jazm{--c:var(--jazm);--cb:var(--jazm-bg)}
+.zah{--c:var(--zah);--cb:var(--zah-bg)}
+.muq{--c:var(--muq);--cb:var(--muq-bg)}
+.far{--c:var(--far);--cb:var(--far-bg)}
 
 /* ---------- En-tête ---------- */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
 .top-in{max-width:760px;margin:0 auto;padding:10px 16px 12px;display:grid;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;justify-content:space-between}
-.brand-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.brand-t{border:0;background:transparent;padding:0;text-align:start;align-items:stretch;display:flex;flex-direction:column;min-width:0;flex:1}
 .brand-ar{font-family:var(--f-ar);font-size:22px;font-weight:700;line-height:1.3}
 .brand-sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-btns{display:flex;gap:6px;flex-shrink:0}
@@ -71,6 +93,8 @@ body.l-ar .seg span{font-size:12px}
 /* ---------- Corps ---------- */
 main{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:18px 120px}
 .stage{animation:enter .45s cubic-bezier(.2,.8,.2,1) both}
+.stage.still,.stage.still .q-card{animation:none}
+body.no-nav main{padding-bottom:40px}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0}
 body.l-ar .kicker{letter-spacing:0;font-size:14px}
@@ -216,6 +240,8 @@ body.l-ar .tl-item .lab{letter-spacing:0;font-size:14px}
 .pron-grid .h{grid-column:1/-1;font-size:13px;color:var(--muted);font-weight:700;text-align:start}
 body.l-ar .pron-grid .h{font-size:15px}
 .pron{background:var(--mar-bg);color:var(--mar);border-radius:12px;text-align:center;font-family:var(--f-ar);font-size:28px;line-height:1.6;animation:pop .4s ease backwards;animation-delay:calc(.15s + var(--i)*.15s)}
+body:not(.l-ar) .pron-grid .h,body:not(.l-ar) .anrow .res{direction:ltr;unicode-bidi:isolate}
+body:not(.l-ar) .pron-grid .h{text-align:end}
 .pron small{display:block;font-family:var(--f-body);font-size:12px;color:var(--muted);line-height:1.3;padding-bottom:4px}
 body.l-ar .pron small{display:none}
 
@@ -236,6 +262,7 @@ body.l-ar .pointer{animation-name:pointR}
 .anrow .a.join{animation:joinL .6s cubic-bezier(.2,.9,.25,1.2) backwards;animation-delay:calc(.3s + var(--i)*.6s)}
 @keyframes joinL{from{opacity:0;transform:translateX(-30px)}}
 .anrow .res{font-family:var(--f-ar);font-size:15px;font-weight:700;border-radius:999px;padding:0 10px;background:var(--cb);color:var(--c);animation:pop .4s ease backwards;animation-delay:calc(.7s + var(--i)*.6s)}
+body:not(.l-ar) .anrow .res{font-family:var(--f-body);font-size:13px}
 
 /* Schéma */
 .schema-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px 4px;overflow-x:auto}
@@ -337,6 +364,7 @@ body.l-ar .mk small{font-size:13px}
 .step-label{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 0;text-align:center}
 
 /* Exemples coraniques */
+.vnav .ghost{white-space:nowrap;flex-shrink:0}
 .vnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .vdots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 .vdots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line)}
@@ -387,6 +415,7 @@ body.l-ar .q-n{letter-spacing:0;font-size:14px}
 .fb.ok{background:var(--ok-bg)} .fb.ko{background:var(--bad-bg)}
 .fb b{display:block;margin-bottom:2px}
 .fb .ar{font-size:1.2em}
+.q-next{scroll-margin-block:120px 100px}
 .score{text-align:center;padding:10px 0}
 .ring{width:150px;height:150px;display:block;margin:0 auto 10px}
 .ring circle{fill:none;stroke-width:12}
@@ -416,11 +445,36 @@ body.l-ar .memo b{font-family:var(--f-ar);font-weight:700}
 .next .ar{font-size:22px;font-weight:700}
 .done-badge{display:inline-flex;align-items:center;gap:8px;background:var(--ok-bg);color:var(--ok);font-weight:700;border-radius:999px;padding:6px 14px}
 
+@media (max-width:600px){
+  .tbl-wrap{border:0;background:transparent;overflow:visible}
+  table{min-width:0;display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody{display:grid;gap:10px}
+  tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--c,var(--line));border-radius:var(--r);padding:10px 14px}
+  tbody td{border:0;padding:0}
+  tbody td:nth-child(-n+2),tbody td:nth-child(3):last-child{grid-column:1/-1}
+  tbody td:nth-child(n+3)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--muted)}
+}
+
+/* Accueil et révision */
+.home-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.home-card .ar.t{display:block;font-size:28px;font-weight:700;line-height:1.6}
+.home-card .btn{width:100%;margin-top:8px}
+.home-card p:last-child{margin-bottom:0}
+.home-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.home-steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:baseline}
+.home-steps li>i{font-style:normal;font-weight:700;color:var(--fiil);text-align:center}
+.home-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}
+.home-bar i{height:5px;border-radius:3px;background:var(--line)}
+.home-bar i.on{background:var(--ink)}
+
 /* Navigation bas */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
 .nav-in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
-.nav .btn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav .sub-dots{display:flex;gap:5px;justify-content:center;min-width:54px;flex-wrap:wrap;max-width:90px}
+.nav .btn.sec{flex:0 0 auto}
+.nav .sub-dots:empty{display:none}
+.nav .btn{flex:1;min-width:0;padding-inline:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .sub-dots{display:flex;gap:5px;justify-content:center;min-width:44px;flex-wrap:wrap;max-width:58px}
 .nav .sub-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
 .nav .sub-dots i.on{background:var(--fiil)}
 
@@ -441,6 +495,146 @@ body.l-ar .memo b{font-family:var(--f-ar);font-weight:700}
 .les small{font-size:12px}
 .les.open small{color:var(--ok);font-weight:700}
 
+/* ---------- Leçons 3 et 4 : معرب / مبني et الأحكام ---------- */
+/* Rangées « même mot, autre place » : la dernière lettre change (معرب) ou reste (مبني) */
+.mv{display:grid;gap:8px}
+.mvrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;direction:rtl;animation:drop .45s ease backwards;animation-delay:calc(var(--i)*.55s)}
+.mvrow .mw{font-family:var(--f-ar);font-size:clamp(24px,7vw,30px);line-height:1.7;text-align:center}
+.mvrow .mw b{color:var(--c);font-weight:inherit;animation:paint .6s ease backwards;animation-delay:calc(.45s + var(--i)*.55s)}
+.mvrow .lab{font-size:13px;color:var(--muted);text-align:start;direction:ltr}
+body.l-ar .mvrow .lab{direction:rtl;font-size:15px}
+.mvrow .lab .ref{margin-top:2px}
+.mv-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.mv-head .tag{font-family:var(--f-ar);font-weight:700;font-size:18px;border-radius:999px;padding:0 12px;background:var(--cb);color:var(--c)}
+/* Deux bacs : toujours figés / variables */
+.bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bin{border:2px solid var(--c);background:var(--cb);border-radius:var(--r);padding:10px 8px 12px;text-align:center;min-width:0}
+.bin h3{margin:0 0 6px;font-family:var(--f-ar);color:var(--c);font-size:22px;line-height:1.5}
+.bin .sub{font-size:13px;color:var(--muted);margin:0 0 8px}
+.bin .it{display:block;background:var(--card);border-radius:10px;padding:4px 6px;margin-top:6px;font-weight:700;animation:slidein .55s cubic-bezier(.2,.9,.25,1.1) backwards;animation-delay:calc(.3s + var(--i)*.45s)}
+.bin .it .ar{font-size:1.25em;color:var(--c)}
+.bin .it small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+/* Tuiles de harakât */
+.hk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:560px){.hk-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hk{background:var(--cb);border-radius:var(--r);padding:8px 6px;text-align:center;min-width:0;animation:pop .45s cubic-bezier(.2,.9,.25,1.3) backwards;animation-delay:calc(.15s + var(--i)*.3s)}
+.hk .hw{display:block;font-family:var(--f-ar);font-size:34px;line-height:1.6;color:var(--ink)}
+.hk .hw b{color:var(--c);font-weight:inherit}
+.hk .k{display:inline-block;font-family:var(--f-ar);font-size:16px;font-weight:700;color:var(--c);background:var(--card);border-radius:999px;padding:0 10px}
+.hk .r{display:block;font-size:11px;color:var(--gold);font-weight:700;margin-top:2px}
+/* Matrice des أحكام */
+.mx{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr));gap:4px;direction:rtl;align-items:stretch}
+.mx .h{font-family:var(--f-ar);font-weight:700;font-size:16px;text-align:center;color:var(--c);background:var(--cb);border-radius:8px;padding:2px}
+.mx .rh{font-family:var(--f-ar);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--soft);border-radius:8px;padding:4px;line-height:1.4}
+.mx .c{display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:20px;font-weight:700;min-height:42px;animation:pop .35s ease backwards;animation-delay:calc(.2s + var(--i)*.12s)}
+.mx .c.y{background:var(--cb);color:var(--c)}
+.mx .c.n{background:var(--soft);color:var(--muted);opacity:.7}
+/* Machine à أحكام (labo leçon 4) */
+.ops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;direction:rtl;margin-top:10px}
+.ops button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:4px 2px;font-family:var(--f-ar);font-size:20px;line-height:1.6}
+.ops button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ops button small{display:block;font-family:var(--f-body);font-size:10px;color:var(--muted);line-height:1.2}
+body.l-ar .ops button small{font-family:var(--f-ui-ar);font-size:11px}
+.ops button.on small{color:var(--paper);opacity:.8}
+.lab-tile.case{border-style:solid;border-color:var(--c);background:var(--cb)}
+.lab-word b{color:var(--c);font-weight:inherit}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;direction:rtl;margin-top:10px}
+.frames button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:4px 2px;font-family:var(--f-ar);font-size:16px;line-height:1.7}
+.frames button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.frames button.seen::after{content:" ✓";color:var(--ok);font-family:var(--f-body);font-size:12px}
+
+/* =====================================================================
+   CODE VISUEL DES TROIS FAMILLES (concept A + B + C, choisi le 13/10/2026)
+   اِسْمٌ = bloc plein immobile · فِعْلٌ = flèche qui avance · حَرْفٌ = anneau creux qui pulse
+   Les mêmes formes partout : phrases .sig, mots révélés des versets, puces .chip, scène, verdict.
+   ===================================================================== */
+@keyframes nudge{50%{transform:translateX(-6px)}}
+@keyframes ring{50%{box-shadow:0 0 0 7px var(--harf-bg)}}
+@keyframes sigIsm{from{background-color:transparent;color:var(--ink);border-radius:4px}}
+@keyframes sigFiil{from{background-color:transparent;color:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 50%)}}
+@keyframes sigHarf{from{border-color:transparent;color:var(--ink)}}
+@keyframes stamp{0%{opacity:0;transform:scale(1.7) rotate(-8deg)}60%{opacity:1;transform:scale(.94) rotate(2deg)}100%{transform:none}}
+@keyframes sweep{from{left:-35%}to{left:100%}}
+
+/* Mini-formes (puces, légende, verdict) */
+.sg{display:inline-block;width:22px;height:14px;flex:none;vertical-align:middle}
+.sg.ism,.chip.ism::before{background:var(--ism);border-radius:5px}
+.sg.fiil,.chip.fiil::before{background:var(--fiil);clip-path:polygon(6px 0,100% 0,100% 100%,6px 100%,0 50%)}
+.sg.harf,.chip.harf::before{box-sizing:border-box;border:2px dashed var(--harf);border-radius:999px;background:var(--card)}
+.chip.ism::before,.chip.fiil::before,.chip.harf::before{content:"";width:16px;height:10px;flex:none}
+
+/* Phrase animée avec formes : <div class="sentence sig"> */
+.sig .w.ism .w-ar,.sig .w.fiil .w-ar,.sig .w.harf .w-ar{border-bottom:0;padding:0 14px 6px;line-height:1.45}
+.sig .w.ism .w-ar{background:var(--ism);color:var(--card);border-radius:14px;
+  animation:sigIsm .5s ease backwards;animation-delay:calc(1.2s + var(--i)*.32s)}
+.sig .w.fiil .w-ar{background:var(--fiil);color:var(--card);border-radius:6px;padding-left:26px;
+  clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);
+  animation:sigFiil .5s ease backwards, nudge 1.8s ease-in-out infinite;
+  animation-delay:calc(1.2s + var(--i)*.32s), calc(2.4s + var(--i)*.32s)}
+.sig .w.harf .w-ar{box-sizing:border-box;border:2.5px dashed var(--harf);border-radius:999px;background:var(--card);color:var(--harf);padding:0 14px 4px;
+  animation:sigHarf .5s ease backwards, ring 2.2s ease-in-out infinite;
+  animation-delay:calc(1.2s + var(--i)*.32s), calc(2.4s + var(--i)*.32s)}
+
+/* Mots révélés dans l'explorateur de versets (toutes les leçons) */
+.ex-w.rev.ism{background:var(--ism);border-color:var(--ism);color:var(--card);border-radius:12px}
+.ex-w.rev.fiil{background:var(--fiil);border-color:var(--fiil);color:var(--card);border-radius:6px;padding-left:22px;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
+.ex-w.rev.harf{border-style:dashed;border-radius:999px;background:var(--card);color:var(--harf);animation:ring 2.2s ease-in-out infinite}
+
+/* Légende des formes */
+.sig-legend{display:flex;flex-direction:column;gap:8px;background:var(--soft);border-radius:var(--r);padding:12px 14px;margin:12px 0}
+.sig-legend>div{display:flex;align-items:center;gap:10px;font-size:14px}
+.sig-legend .ar{font-size:19px;line-height:1.5;min-width:44px}
+.sig-legend span:last-child{color:var(--muted)}
+
+/* Concept C — la scène de la phrase */
+.scene{position:relative;height:312px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;direction:ltr;margin-top:12px}
+.sc-cap{position:absolute;left:12px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sc-tl{position:absolute;top:18px;left:var(--x);translate:-50% 0;font-family:var(--f-ar);font-size:16px;line-height:1.5;color:var(--muted);white-space:nowrap}
+.sc-line{position:absolute;left:8%;right:8%;top:58px;height:3px;border-radius:2px;background:var(--fiil-bg)}
+.sc-tick{position:absolute;top:53px;left:var(--x);width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--line)}
+.sc-tick.on{background:var(--fiil);animation:pop .4s ease backwards;animation-delay:var(--d)}
+.sc-verb{position:absolute;top:76px;left:var(--x);translate:-50% 0;white-space:nowrap;font-family:var(--f-ar);font-size:26px;line-height:1.5;
+  padding:0 14px 4px 28px;background:var(--fiil);color:var(--card);clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);
+  animation:scVerb .9s cubic-bezier(.2,.8,.2,1) backwards, nudge 1.8s ease-in-out infinite;animation-delay:var(--d), calc(var(--d) + 1s)}
+@keyframes scVerb{from{left:50%;opacity:0}}
+.sc-noun{position:absolute;top:212px;left:var(--x);translate:-50% 0;white-space:nowrap;font-family:var(--f-ar);font-size:26px;line-height:1.5;
+  padding:0 14px 4px;background:var(--ism);color:var(--card);border-radius:14px;animation:scDrop .7s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:var(--d)}
+@keyframes scDrop{from{transform:translateY(-80px);opacity:0}}
+.sc-floor{position:absolute;left:8%;right:8%;top:266px;height:3px;border-radius:2px;background:var(--line)}
+.sc-bridge{position:absolute;inset:0;width:100%;height:100%;animation:fadein .6s ease backwards;animation-delay:var(--d)}
+.sc-bridge path{fill:none;stroke:var(--harf);stroke-width:2.5;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
+.sc-ring{position:absolute;left:57%;top:140px;translate:-50% 0;box-sizing:border-box;width:46px;height:46px;border-radius:50%;
+  border:2.5px dashed var(--harf);background:var(--card);color:var(--harf);display:grid;place-items:center;font-family:var(--f-ar);font-size:22px;line-height:1;
+  animation:pop .5s cubic-bezier(.2,.9,.25,1.4) backwards, ring 2.2s ease-in-out infinite;animation-delay:var(--d), calc(var(--d) + .6s)}
+
+/* Concept B — le détecteur : balayage puis tampon du verdict */
+.lab-tile{overflow:hidden}
+.lab-tile.scan::after{content:"";position:absolute;top:0;bottom:0;width:35%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ism) 22%,transparent),transparent);animation:sweep .7s ease-in-out both}
+.verdict.win{gap:14px}
+.verdict.win .big{display:inline-flex;align-items:center;gap:8px;animation:stamp .55s ease-out .45s backwards}
+.verdict.win .big .sg{width:26px;height:17px}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ---------- Leçon 5 : l'atelier des signes ---------- */
+.ops.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ops button.ok{border-color:var(--ok);background:var(--ok-bg)}
+.ops button.ok.on{background:var(--ink);border-color:var(--ink)}
+.signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;direction:rtl;margin-top:10px}
+.signs button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 4px;font-family:var(--f-ar);font-size:18px;line-height:1.5}
+.signs button small{display:block;font-family:var(--f-body);font-size:12px;color:var(--muted);line-height:1.25}
+body:not(.l-ar) .signs button small{direction:ltr}
+.word-pick.small5{gap:6px;margin-bottom:8px}
+.word-pick.small5 button{font-size:18px;padding:0 9px}
+.lab-tile.small5{margin-top:8px;padding:8px 12px;min-height:0}
+.lab-tile.small5 .lab-word{font-size:32px;line-height:1.6}
+.signs button.right{border-color:var(--ok);background:var(--ok-bg)}
+.signs button.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.sg5{display:grid;gap:8px}
+.sg5 .fx{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:4px;direction:rtl}
+.sg5 .fx > *{border-radius:8px;padding:2px 4px;text-align:center;font-family:var(--f-ar);font-size:15px;line-height:1.6;display:flex;align-items:center;justify-content:center;min-width:0}
+.sg5 .fx .n{background:var(--soft);font-weight:700}
+.sg5 .fx .s{background:var(--cb);color:var(--c);font-weight:700}

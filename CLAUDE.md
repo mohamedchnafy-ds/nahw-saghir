@@ -20,6 +20,8 @@ qui veut un vrai prof animé, avec beaucoup d'exemples et d'exercices **tirés d
    mais on **reformule** avec nos propres mots ; on ne recopie pas le matn.
 3. **Coran : jamais de mémoire.** Chaque verset cité est vérifié avant d'être écrit :
    - texte vocalisé : `https://api.alquran.cloud/v1/ayah/S:V/quran-simple` (édition Tanzil simple) ;
+   - contrôle automatique : `python3 tools/check_coran.py` compare toutes les citations des leçons
+     au texte Tanzil, voyelles comprises (il marche aussi quand alquran.cloud est inaccessible) ;
    - nature et fonction des mots en cas de doute : `https://corpus.quran.com/wordbyword.jsp?chapter=S&verse=V`.
    Les traductions françaises sont les nôtres, marquées « sens approché ».
    Ajoute chaque nouveau verset à `docs/sources.md`.
@@ -27,20 +29,27 @@ qui veut un vrai prof animé, avec beaucoup d'exemples et d'exercices **tirés d
    jamais en texte libre dans la réponse.
 5. **Langues** : interface en français avec tous les termes en arabe vocalisé ; un bouton
    bascule l'app entière en arabe (RTL). Tout texte affiché passe par `T(fr, ar)` ou `{fr, ar}`.
-6. **Tester avant de publier** : `python3 tools/smoke_test.py` doit afficher « OK ».
+6. **Tester avant de publier** : `python3 tools/smoke_test.py` et `python3 tools/check_coran.py`
+   doivent afficher « OK ». GitHub relance les deux et ne publie pas l'app si l'un échoue.
 
 ## Architecture (app/)
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Coquille HTML ; charge les scripts **dans cet ordre** : core → leçons → app |
+| `index.html` | Coquille HTML ; charge les scripts **dans cet ordre** : core → leçons → revision → app |
 | `css/app.css` | Jetons de couleur (clair + sombre), polices, tous les styles |
 | `js/core.js` | Outils partagés : `T`, `L`, `AN`, `ar`, `arWrap`, `refTag`, `CATS`, `SETS`, `SURA`, moteurs communs (carte en arbre, explorateur de versets, quiz), `COURSE`, `registerLesson` |
 | `lessons/NN-slug.js` | **Une leçon par fichier**, dans un bloc privé, terminée par `registerLesson(Lx)` |
+| `css/fonts.css`, `fonts/` | Polices servies par l'app (aucun appel à Google, marche hors ligne) |
+| `js/revision.js` | Accueil, sauvegarde de la série en cours, révision espacée des erreurs (`saved.rev`) |
 | `js/app.js` | Navigation des 6 étapes, parcours, langue, délégation des clics |
 
 Scripts classiques (pas de modules) : les `const` de haut niveau de `core.js` sont visibles
 dans les leçons. Chaque leçon s'enveloppe dans `(function(){ … })();` pour ne rien exposer.
+
+Dans les textes français, un mot arabe posé tel quel est isolé automatiquement après l'affichage
+(`tidyText` dans `core.js`), et l'espace avant `: ; ? !` devient insécable. Rien à faire dans les leçons.
+Les réponses des questions `sign` sont mélangées à l'affichage : la bonne peut rester en premier dans le fichier.
 
 ## Les 6 étapes d'une leçon (ordre voulu par l'utilisateur)
 
@@ -55,8 +64,9 @@ dans les leçons. Chaque leçon s'enveloppe dans `(function(){ … })();` pour n
 
 ## Design
 
+- Formes des trois familles (leçons 1 et suivantes) : bloc plein = nom, flèche = verbe, anneau pointillé = particule.
 - Couleurs par catégorie : `ism` bleu, `fiil` orange, `harf` vert, `nak` violet, `mar` turquoise,
-  `oth` gris, or (`--gold`) pour le Coran et les mots collés. Une nouvelle catégorie = un jeton
+  `oth` gris, signes de la leçon 5 `zah` vert (apparent), `muq` mauve (supposé), `far` brique (dérivé), or (`--gold`) pour le Coran et les mots collés. Une nouvelle catégorie = un jeton
   dans `:root` **et** dans les deux blocs sombres de `app.css`, plus une classe `.xxx{--c;--cb}`.
 - Polices : Amiri (arabe), Atkinson Hyperlegible (texte), Young Serif (titres), Noto Naskh (UI arabe).
 - Mobile d'abord (390 px), aucun débordement horizontal, `prefers-reduced-motion` respecté.
@@ -66,10 +76,11 @@ dans les leçons. Chaque leçon s'enveloppe dans `(function(){ … })();` pour n
 **PWA** : committer et pousser sur `main` ; le workflow `.github/workflows/pages.yml` lance
 `tools/build_pwa.py` et publie `site/`. Ne jamais éditer `site/` à la main.
 
-**Artifact** (aperçu dans Claude) :
+**Artifact** (aperçu dans Claude) : il sert d'aperçu, le dépôt fait foi. Toute leçon publiée dans
+l'artifact doit aussi être poussée ici (les leçons 3 et 4 n'y étaient pas, récupérées le 24/12/2026).
 
 L'artifact est multi-fichiers. Dans une nouvelle conversation, il faut d'abord le **lire**
 (`Artifact` action `read` avec l'URL), puis publier avec `url` = l'URL ci-dessus,
-`file_path` = `app/index.html` et `files` = tous les fichiers (`css/app.css`, `js/core.js`,
-`js/app.js`, chaque `lessons/*.js`), chemins relatifs à `app/` (utiliser `root: "app"`).
+`file_path` = `app/index.html` et `files` = tous les fichiers (`css/*.css`, `fonts/*`, `js/*.js`,
+chaque `lessons/*.js`), chemins relatifs à `app/` (utiliser `root: "app"`).
 Alternative : `python3 tools/bundle.py` produit `dist/nahw-saghir.html` en un seul fichier.

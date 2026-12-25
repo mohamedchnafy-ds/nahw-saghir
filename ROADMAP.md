@@ -8,10 +8,10 @@ Page PDF = 2 × page du livre − 7 (pages PDF paires blanches). Sommaire du liv
 | **Module 1 — الْكَلِمَةُ** | | | | | |
 | 1 | 0 | أَنْوَاعُ الْكَلِمَةِ | 9 | 11 | ✅ fait (`01-anwa-al-kalima.js`) |
 | 2 | 1 | النَّكِرَةُ وَالْمَعْرِفَةُ | 10 | 13 | ✅ fait (`02-nakira-wal-marifa.js`) |
-| 3 | 2 | الْمُعْرَبُ وَالْمَبْنِيُّ | 11-12 | 15-17 | ⏭️ **prochaine** |
-| 4 | 3 | الْأَحْكَامُ الْإِعْرَابِيَّةُ (فَصْلٌ) | 13 | 19 | à faire |
-| 5 | 4 | عَلَامَاتُ الْإِعْرَابِ (فَصْلٌ) | 16-17 | 25-27 | à faire |
-| 6 | 5 | خَطُّ الْإِعْرَابِ (فَصْلٌ) | 13-15 | 19-23 | à faire |
+| 3 | 2 | الْمُعْرَبُ وَالْمَبْنِيُّ | 11-12 | 15-17 | ✅ fait (`03-murab-wal-mabni.js`) |
+| 4 | 3 | الْأَحْكَامُ الْإِعْرَابِيَّةُ (فَصْلٌ) | 13 | 19 | ✅ fait (`04-ahkam-irabiyya.js`) |
+| 5 | 4 | عَلَامَاتُ الْإِعْرَابِ (فَصْلٌ) | 16-17 | 25-27 | ✅ fait (`05-alamat-al-irab.js`) |
+| 6 | 5 | خَطُّ الْإِعْرَابِ (فَصْلٌ) | 13-15 | 19-23 | ⏭️ **prochaine** |
 | **Module 2 — الْجُمْلَةُ الْفِعْلِيَّةُ** | | | | | |
 | 7 | 6 | الْفَاعِلُ | 18 | 29 | à faire |
 | 8 | 7 | نَائِبُ الْفَاعِلِ | 19 | 31 | à faire |
@@ -50,6 +50,4 @@ Notes :
 - « خُلَاصَةُ إِعْرَابِ الِاسْمِ » est p. 32 dans le livre mais sert de révision finale dans l'app.
 
 ## Idées notées pour plus tard
-- Révision espacée des questions ratées, toutes leçons confondues.
 - Un mode « إِعْرَابٌ guidé » mot par mot quand les cas (رفع، نصب، جر، جزم) auront été vus (leçons 4 à 6).
-- Passage en PWA installable (Claude Code), comme l'app Coran de Mohamed.

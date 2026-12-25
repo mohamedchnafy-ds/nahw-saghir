@@ -3,7 +3,8 @@
 Ouvre app/index.html dans Chromium (Playwright), puis pour CHAQUE leçon enregistrée
 et dans les deux langues : déplie toute la carte, parcourt les écrans du prof, ouvre
 le laboratoire, touche tous les mots de tous les versets, répond à tout le quiz et
-affiche la fiche. Échoue s'il y a la moindre erreur JavaScript ou un débordement
+affiche la fiche. Vérifie ensuite l'accueil, la reprise d'une série après rechargement et
+la révision des erreurs. Échoue s'il y a la moindre erreur JavaScript ou un débordement
 horizontal de la page à 390 px.
 
 Usage :  python3 tools/smoke_test.py            (depuis la racine du projet)
@@ -27,6 +28,39 @@ async def click(pg, sel):
     await pg.eval_on_selector(sel, "el => el.dispatchEvent(new MouseEvent('click', {bubbles:true}))")
 
 
+async def check_review(pg, errors):
+    """Reprise d'une série, puis révision espacée d'une erreur (français, leçon 1)."""
+    await pg.evaluate("localStorage.clear()")
+    await pg.reload()
+    await click(pg, '[data-act="resume"]')
+    await click(pg, '[data-step="4"]')
+    # Une mauvaise réponse, puis on recharge : la série doit reprendre au même endroit.
+    wrong = "[...document.querySelectorAll('[data-ans]')].find(b => !isRight(%s, b.dataset.ans)).dataset.ans"
+    v = await pg.evaluate(wrong % "cur.Q[cur.ui.quiz.order[0]]")
+    await click(pg, f'[data-ans="{v}"]')
+    await click(pg, '[data-act="qnext"]')
+    await pg.reload()
+    if await pg.evaluate("cur.ui.quiz.i") != 1:
+        errors.append("la série d'exercices n'a pas repris après rechargement")
+    if await pg.evaluate("dueItems().length") != 1:
+        errors.append("l'erreur n'est pas proposée en révision")
+        return
+    # En révision : ratée, elle revient ; réussie, elle part à demain.
+    await click(pg, '[data-act="review"]')
+    v = await pg.evaluate(wrong % "review.items[0].q")
+    await click(pg, f'[data-ans="{v}"]')
+    await click(pg, '[data-act="qnext"]')
+    v = await pg.evaluate("[...document.querySelectorAll('[data-ans]')].find(b => isRight(review.items[1].q, b.dataset.ans)).dataset.ans")
+    await click(pg, f'[data-ans="{v}"]')
+    await click(pg, '[data-act="qnext"]')
+    if not await pg.query_selector('[data-act="gohome"]'):
+        errors.append("la révision ne se termine pas")
+    gap = await pg.evaluate("reviewItems()[0].d - today()")
+    if await pg.evaluate("dueItems().length") != 0 or gap != 1:
+        errors.append(f"la question réussie devrait revenir demain (écart {gap} j)")
+    print("Accueil, reprise de série et révision : vérifiés")
+
+
 async def run():
     httpd = serve()
     errors = []
@@ -34,12 +68,13 @@ async def run():
         b = await p.chromium.launch()
         pg = await b.new_page(viewport={"width": 390, "height": 844})
         pg.on("pageerror", lambda e: errors.append(str(e)))
-        # Les polices Google peuvent être bloquées hors ligne : on ignore ces échecs réseau.
-        pg.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errors.append(m.text))
+        pg.on("console", lambda m: m.type == "error" and errors.append(m.text))
         await pg.goto(f"http://127.0.0.1:{PORT}/index.html")
         await pg.evaluate("localStorage.clear()")
         await pg.reload()
         await pg.wait_for_timeout(300)
+        if not await pg.query_selector('[data-act="resume"]'):
+            errors.append("l'accueil ne propose pas de commencer")
         idxs = await pg.evaluate("LESSONS.map(l => l.idx)")
         print("Leçons enregistrées :", [i + 1 for i in idxs])
         for lang in ("fr", "ar"):
@@ -85,6 +120,7 @@ async def run():
                 if over > 1:
                     errors.append(f"débordement horizontal leçon {idx+1} ({lang}) : {over}px")
             await click(pg, "#langBtn")
+        await check_review(pg, errors)
         await b.close()
     httpd.shutdown()
     if errors:

@@ -20,6 +20,35 @@ const AN = n => LANG==='ar' ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨�
 const PROF = () => `<span class="prof-badge">${T('Le prof','الْأُسْتَاذُ')}</span>`;
 const arWrap = s => s.replace(/([؀-ۿ][؀-ۿً-ْٰـ]*(?:\s[؀-ۿ][؀-ۿً-ْٰـ]*)*)/g, m => LANG==='ar'? m : ar(m));
 
+/* ---------- Mise au propre du texte français ----------
+   Un mot arabe posé tel quel dans une phrase française se mélange avec la ponctuation et les
+   chiffres voisins (« أَلْ ? 2. » s'affiche dans le désordre). Après chaque affichage, on isole
+   donc ces mots dans un <span class="ar" dir="rtl">, et on colle « : ? ! ; » au mot précédent. */
+const AR_RUN = /[؀-ۿ]+(?:\s+[؀-ۿ]+)*/g;
+const LATIN = /[A-Za-zÀ-ÿ]/;
+const directText = el => [...el.childNodes].filter(n => n.nodeType===3).map(n => n.data).join('');
+function tidyText(root){
+  if (LANG !== 'fr') return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n => {
+    const el = n.parentElement;
+    if (!el || el.closest('[lang="ar"],script,style')) return;
+    const spaced = n.data.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+    if (spaced !== n.data) n.data = spaced;
+    if (n.data.search(AR_RUN) < 0) return;
+    const inline = /^(B|EM|STRONG|SPAN|I)$/.test(el.tagName) && el.parentElement;
+    if (!LATIN.test(directText(el)) && !(inline && LATIN.test(directText(inline)))) return;
+    const frag = document.createDocumentFragment(); let at = 0;
+    for (const m of n.data.matchAll(AR_RUN)){
+      frag.append(n.data.slice(at, m.index));
+      const s = document.createElement('span'); s.className = 'ar'; s.lang = 'ar'; s.dir = 'rtl'; s.textContent = m[0];
+      frag.append(s); at = m.index + m[0].length;
+    }
+    frag.append(n.data.slice(at)); n.replaceWith(frag);
+  });
+}
+
 /* ---------- Catégories (toutes leçons) ---------- */
 const CATS = {
   ism:    {ar:'اِسْمٌ',         fr:'Nom',                 col:'ism'},
@@ -38,21 +67,37 @@ const CATS = {
   mudaf:  {ar:'مَعْرِفَةٌ · مُضَافٌ إِلَى مَعْرِفَةٍ', sar:'الْمُضَافُ إِلَى مَعْرِفَةٍ', fr:'Défini · annexé à un défini', sfr:'Annexé à un défini', col:'mar'},
   xfiil:  {ar:'فِعْلٌ',         fr:'Verbe (pas un nom)',  col:'oth'},
   xharf:  {ar:'حَرْفٌ',         fr:'Particule (pas un nom)', col:'oth'},
-  other:  {ar:'اسْمٌ',          fr:'Nom (vu plus tard)',  col:'oth'}
+  other:  {ar:'اسْمٌ',          fr:'Nom (vu plus tard)',  col:'oth'},
+  murab:  {ar:'مُعْرَبٌ',        fr:'Déclinable',          col:'mur'},
+  mabni:  {ar:'مَبْنِيٌّ',        fr:'Invariable (figé)',   col:'mab'},
+  raf:    {ar:'رَفْعٌ',          fr:'Rafʿ',                col:'raf'},
+  nasb:   {ar:'نَصْبٌ',          fr:'Naṣb',                col:'nasb'},
+  jarr:   {ar:'جَرٌّ',           fr:'Jarr',                col:'jarr'},
+  jazm:   {ar:'جَزْمٌ',          fr:'Jazm',                col:'jazm'},
+  szah:   {ar:'أَصْلِيَّةٌ ظَاهِرَةٌ',  fr:'Signe originel, apparent', col:'zah'},
+  smuq:   {ar:'أَصْلِيَّةٌ مُقَدَّرَةٌ', fr:'Signe originel, supposé',  col:'muq'},
+  sfar:   {ar:'عَلَامَةٌ فَرْعِيَّةٌ',   fr:'Signe dérivé',             col:'far'},
+  none:   {ar:'لَا حُكْمَ لَهُ',  fr:'Aucun حُكْمٌ',         col:'oth'}
 };
 const catLabel = c => LANG==='ar' ? ar(CATS[c].ar) : `${CATS[c].fr.toLowerCase()} (${ar(CATS[c].ar)})`;
 const SETS = {
   fam:['ism','madi','mudari','amr','harf'],
   nm:['nak','mar'],
-  type:['damir','alam','ishara','mawsul','al','mudaf']
+  type:['damir','alam','ishara','mawsul','al','mudaf'],
+  mm:['murab','mabni'],
+  hukm:['raf','nasb','jarr','jazm','none'],
+  alama:['szah','smuq','sfar']
 };
 const SET_PROMPT = {
   fam:{fr:'Quelle est la famille du mot souligné ?', ar:'مَا قِسْمُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
   nm:{fr:'Le nom souligné est-il نَكِرَةٌ ou مَعْرِفَةٌ ?', ar:'هَلِ الِاسْمُ الْمُشَارُ إِلَيْهِ نَكِرَةٌ أَمْ مَعْرِفَةٌ؟'},
-  type:{fr:'Quel type de مَعْرِفَةٌ est le mot souligné ?', ar:'مَا نَوْعُ الْمَعْرِفَةِ الْمُشَارِ إِلَيْهَا؟'}
+  type:{fr:'Quel type de مَعْرِفَةٌ est le mot souligné ?', ar:'مَا نَوْعُ الْمَعْرِفَةِ الْمُشَارِ إِلَيْهَا؟'},
+  mm:{fr:'Le mot souligné est-il مُعْرَبٌ (sa fin change) ou مَبْنِيٌّ (sa fin est figée) ?', ar:'هَلِ الْكَلِمَةُ الْمُشَارُ إِلَيْهَا مُعْرَبَةٌ أَمْ مَبْنِيَّةٌ؟'},
+  hukm:{fr:'Quel est le حُكْمٌ إِعْرَابِيٌّ du mot souligné ?', ar:'مَا الْحُكْمُ الْإِعْرَابِيُّ لِلْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
+  alama:{fr:'Quelle sorte de signe porte le mot souligné ?', ar:'مَا نَوْعُ عَلَامَةِ الْإِعْرَابِ فِي الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'}
 };
 
-const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',5:'الْمَائِدَة',11:'هُود',12:'يُوسُف',19:'مَرْيَم',20:'طه',48:'الْفَتْح',53:'النَّجْم',73:'الْمُزَّمِّل',81:'التَّكْوِير',82:'الِانْفِطَار',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',103:'الْعَصْر',105:'الْفِيل',108:'الْكَوْثَر',110:'النَّصْر',112:'الْإِخْلَاص',113:'الْفَلَق'};
+const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',4:'النِّسَاء',5:'الْمَائِدَة',7:'الْأَعْرَاف',9:'التَّوْبَة',11:'هُود',12:'يُوسُف',16:'النَّحْل',17:'الْإِسْرَاء',18:'الْكَهْف',19:'مَرْيَم',20:'طه',22:'الْحَجّ',23:'الْمُؤْمِنُون',28:'الْقَصَص',29:'الْعَنْكَبُوت',30:'الرُّوم',33:'الْأَحْزَاب',48:'الْفَتْح',53:'النَّجْم',55:'الرَّحْمَٰن',59:'الْحَشْر',64:'التَّغَابُن',67:'الْمُلْك',68:'الْقَلَم',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',75:'الْقِيَامَة',81:'التَّكْوِير',82:'الِانْفِطَار',84:'الِانْشِقَاق',87:'الْأَعْلَى',89:'الْفَجْر',90:'الْبَلَد',92:'اللَّيْل',93:'الضُّحَى',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',99:'الزَّلْزَلَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق'};
 const refTag = r => { const [s,v] = r.split(':'); return `<span class="ref">${T(`Coran ${s}:${v}`, `${SURA[s]} · ${AN(v)}`)}</span>`; };
 
 /* =====================================================================
@@ -171,12 +216,13 @@ function renderExplorer(Ls){
     </div>
     <div class="toolbar"><span class="small muted" id="exCount">${exCount(Ls)}</span><button class="ghost" type="button" data-act="revall">${T('Tout colorer','لَوِّنِ الْكُلَّ')}</button></div>
     ${Ls.exLegend ? Ls.exLegend() : ''}
-    <p class="sources">${T('Sources : texte coranique de','الْمَصَادِرُ: نَصُّ الْقُرْآنِ مِنْ')} <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a> (${T('édition simple via','عَبْرَ')} <a href="https://alquran.cloud" target="_blank" rel="noopener">alquran.cloud</a>) · ${T('nature des mots vérifiée sur le','وَأَقْسَامُ الْكَلِمَاتِ مِنْ')} <a href="https://corpus.quran.com" target="_blank" rel="noopener">Quranic Arabic Corpus</a>.</p>`;
+    <p class="sources">${T('Sources : texte coranique de','الْمَصَادِرُ: نَصُّ الْقُرْآنِ مِنْ')} <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a> (${T('édition simple via','عَبْرَ')} <a href="https://alquran.cloud" target="_blank" rel="noopener">alquran.cloud</a>)${Ls.corpus===false?'':` · ${T('nature des mots vérifiée sur le','وَأَقْسَامُ الْكَلِمَاتِ مِنْ')} <a href="https://corpus.quran.com" target="_blank" rel="noopener">Quranic Arabic Corpus</a>`}.</p>`;
 }
 
 /* --- Exercices --- */
 const shuffle = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; };
-const newQuiz = n => ({ order: shuffle([...Array(n).keys()]), i:0, score:0, answered:false, picked:null, finished:false });
+/* only : numéros des questions à reprendre (« refaire mes erreurs ») ; sinon toute la série. */
+const newQuiz = (n, only) => ({ order: shuffle(only || [...Array(n).keys()]), partial: !!only, wrong:[], opts:{}, i:0, score:0, answered:false, picked:null, finished:false });
 const isRight = (q, v) => Array.isArray(q.a) ? q.a.map(String).includes(String(v)) : String(q.a)===String(v);
 function optCls(qz, q, o){
   if (!qz.answered) return '';
@@ -184,20 +230,23 @@ function optCls(qz, q, o){
   if (String(o)===String(qz.picked)) return 'wrong';
   return '';
 }
-function renderQuiz(Ls){
-  const qz = Ls.ui.quiz, QQ = Ls.Q;
-  if (qz.finished) return renderScore(Ls);
-  const q = QQ[qz.order[qz.i]], n = QQ.length;
+/* Ordre d'affichage des réponses : tiré au hasard une fois par question, puis stable. */
+function optOrder(qz, q){
+  const k = qz.order[qz.i];
+  return qz.opts[k] || (qz.opts[k] = shuffle([...q.opts.keys()]));
+}
+/* Une question + sa correction. qz : état de la série ; nextLabel : texte du bouton après la réponse. */
+function questionHtml(q, qz, nextLabel){
   let body = '';
   if (q.k==='choice'){
     const set = q.set || 'fam';
     body = `<p class="q-t">${L(SET_PROMPT[set])}</p>
       <div class="q-verse" lang="ar">${q.pre}<mark>${q.hl}</mark>${q.post||''}</div>
-      <div class="opts ${set==='nm'?'two':''}">${SETS[set].map(o=>{ const f=CATS[o];
+      <div class="opts ${SETS[set].length===2?'two':''}">${SETS[set].map(o=>{ const f=CATS[o];
         return `<button type="button" class="opt ${f.col} ${optCls(qz,q,o)}" data-ans="${o}" ${qz.answered?'disabled':''}>${T(`<span class="fr">${f.sfr||f.fr}</span>`,'')}<span class="ar" lang="ar">${f.sar||f.ar}</span></button>`; }).join('')}</div>`;
   } else if (q.k==='sign'){
     body = `<p class="q-t">${L(q.q)}</p>
-      <div class="opts">${q.opts.map((o,i)=>`<button type="button" class="opt ${optCls(qz,q,i)}" data-ans="${i}" ${qz.answered?'disabled':''}><span class="fr">${T(o[1],o[2])}</span><span class="ar" lang="ar">${o[0]}</span></button>`).join('')}</div>`;
+      <div class="opts">${optOrder(qz,q).map(i=>{ const o=q.opts[i]; return `<button type="button" class="opt ${optCls(qz,q,i)}" data-ans="${i}" ${qz.answered?'disabled':''}><span class="fr">${T(o[1],o[2])}</span><span class="ar" lang="ar">${o[0]}</span></button>`; }).join('')}</div>`;
   } else {
     body = `<p class="q-t">${L(q.q)}</p>
       <div class="tap-words">${q.words.map((w,i)=>`<button type="button" class="${optCls(qz,q,i)}" data-ans="${i}" lang="ar" ${qz.answered?'disabled':''}>${w}</button>`).join('')}</div>`;
@@ -205,20 +254,26 @@ function renderQuiz(Ls){
   let fb = '';
   if (qz.answered){
     const good = isRight(q, qz.picked);
-    fb = `<div class="fb ${good?'ok':'ko'}"><b>${good?T('Bien vu !','أَحْسَنْتَ!'):T('Pas tout à fait.','لَيْسَ تَمَامًا.')}</b>${L(q.why)}</div>
-      <div class="row"><button class="btn" type="button" data-act="qnext">${qz.i<n-1?T('Question suivante','السُّؤَالُ التَّالِي'):T('Voir mon score','النَّتِيجَةُ')}</button></div>`;
+    fb = `<div class="fb ${good?'ok':'ko'}" role="status"><b>${good?T('Bien vu !','أَحْسَنْتَ!'):T('Pas tout à fait.','لَيْسَ تَمَامًا.')}</b>${L(q.why)}</div>
+      <div class="row q-next"><button class="btn" type="button" data-act="qnext">${nextLabel}</button></div>`;
   }
+  return body + fb;
+}
+function renderQuiz(Ls){
+  const qz = Ls.ui.quiz;
+  if (qz.finished) return renderScore(Ls);
+  const q = Ls.Q[qz.order[qz.i]], n = qz.order.length;
   return `
     <p class="kicker">${T('Étape 5 · Exercices','الْخُطْوَةُ ٥ · التَّمَارِينُ')}</p>
     <h1>${T('À toi de jouer','دَوْرُكَ الْآنَ')}</h1>
     <div class="bar"><i style="width:${(qz.i/n)*100}%"></i></div>
     <div class="q-card">
       <div class="q-n"><span>${T(`Question ${qz.i+1} / ${n}`,`السُّؤَالُ ${AN(qz.i+1)} / ${AN(n)}`)} · ${T('score','النَّتِيجَةُ')} ${AN(qz.score)}</span>${refTag(q.ref)}</div>
-      ${body}${fb}
+      ${questionHtml(q, qz, qz.i<n-1?T('Question suivante','السُّؤَالُ التَّالِي'):T('Voir mon score','النَّتِيجَةُ'))}
     </div>`;
 }
 function renderScore(Ls){
-  const qz = Ls.ui.quiz, n = Ls.Q.length, s = qz.score, pct = s/n, C = 2*Math.PI*62, best = saved.best[Ls.id];
+  const qz = Ls.ui.quiz, n = qz.order.length, s = qz.score, pct = s/n, C = 2*Math.PI*62, best = saved.best[Ls.id];
   const msg = pct===1 ? T('Parfait. Leçon maîtrisée.','مُمْتَازٌ! أَتْقَنْتَ الدَّرْسَ.')
     : pct>=.75 ? T('Très bien. Relis la fiche pour les points manqués.','جَيِّدٌ جِدًّا. رَاجِعِ الْخُلَاصَةَ لِمَا فَاتَكَ.')
     : pct>=.5 ? T('Bon début. Repasse par le laboratoire, puis réessaie.','بِدَايَةٌ طَيِّبَةٌ. ارْجِعْ إِلَى الْمُخْتَبَرِ ثُمَّ أَعِدِ الْمُحَاوَلَةَ.')
@@ -233,7 +288,9 @@ function renderScore(Ls){
         <text x="75" y="75">${s}/${n}</text>
       </svg>
       <p style="margin:0 auto 4px">${msg}</p>
-      ${best!=null?`<p class="muted small" style="margin:0 auto">${T('Meilleur score','أَفْضَلُ نَتِيجَةٍ')} : ${best}/${n}</p>`:''}
+      ${best!=null && !qz.partial?`<p class="muted small" style="margin:0 auto">${T('Meilleur score','أَفْضَلُ نَتِيجَةٍ')} : ${best}/${n}</p>`:''}
+      ${qz.wrong.length?`<p class="muted small" style="margin:6px auto 0">${T('Tes erreurs sont gardées : elles reviendront dans « Réviser », sur l’accueil.','أَخْطَاؤُكَ مَحْفُوظَةٌ، وَسَتَعُودُ فِي «الْمُرَاجَعَةِ» فِي الصَّفْحَةِ الرَّئِيسَةِ.')}</p>
+      <div class="row"><button class="btn" type="button" data-act="qerrors">${T(`Refaire mes erreurs (${qz.wrong.length})`,`أَعِدْ أَخْطَائِي (${AN(qz.wrong.length)})`)}</button></div>`:''}
       <div class="row"><button class="btn sec" type="button" data-act="qrestart">${T('Nouvelle série (mélangée)','سِلْسِلَةٌ جَدِيدَةٌ')}</button><button class="btn" type="button" data-act="tofiche">${T('Voir la fiche','الْخُلَاصَةُ')}</button></div>
     </div>`;
 }
@@ -241,6 +298,12 @@ function renderScore(Ls){
 /* ---------- Gabarits communs aux leçons ---------- */
 const K2 = () => `<p class="kicker">${T('Étape 2 · Le prof explique','الْخُطْوَةُ ٢ · الشَّرْحُ')}</p>`;
 const REPLAY = () => `<div class="center" style="margin-top:12px"><button class="ghost" type="button" data-act="replay">${T('Rejouer l’animation','إِعَادَةُ الْحَرَكَةِ')}</button></div>`;
+/* Code visuel des trois familles : bloc (اسم), flèche (فعل), anneau (حرف). Styles : .sg, .sig, .sig-legend (app.css). */
+const SIG_LEGEND = () => `<div class="sig-legend">
+  <div><i class="sg ism" aria-hidden="true"></i>${ar('اِسْمٌ')}<span>${T('bloc plein, immobile : un être, une chose','كُتْلَةٌ ثَابِتَةٌ: ذَاتٌ أَوْ شَيْءٌ')}</span></div>
+  <div><i class="sg fiil" aria-hidden="true"></i>${ar('فِعْلٌ')}<span>${T('flèche qui avance : une action dans le temps','سَهْمٌ يَتَقَدَّمُ: حَدَثٌ فِي زَمَنٍ')}</span></div>
+  <div><i class="sg harf" aria-hidden="true"></i>${ar('حَرْفٌ')}<span>${T('anneau creux qui pulse : il relie','حَلْقَةٌ مُفَرَّغَةٌ: تَرْبِطُ غَيْرَهَا')}</span></div>
+</div>`;
 
 /* ---------- Programme du livre (31 leçons) et registre des leçons construites ---------- */
 const COURSE = [

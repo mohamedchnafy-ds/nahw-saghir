@@ -38,17 +38,13 @@ L1.prof = [
       <p>${T(`Un verset est fait de ${ar('كَلِمَاتٌ')} (des mots). Chaque mot appartient à <b>une seule</b> des trois familles de la carte. Regarde ce verset se colorer.`,
              'الْآيَةُ مُكَوَّنَةٌ مِنْ كَلِمَاتٍ، وَكُلُّ كَلِمَةٍ تَنْتَمِي إِلَى قِسْمٍ <b>وَاحِدٍ فَقَطْ</b>. انْظُرْ إِلَى هَذِهِ الْآيَةِ وَهِيَ تَتَلَوَّنُ.')}</p>
     </div>
-    <div class="sentence" dir="rtl" lang="ar">
+    <div class="sentence sig" dir="rtl" lang="ar">
       ${L1_SENT.map((w,i)=>`<span class="w ${CATS[w.f].col}" style="--i:${i}"><span class="w-ar">${w.t}</span><span class="w-tag">${CATS[w.f].ar}</span></span>`).join('')}
     </div>
     <p class="trans">${refTag('113:1')}${T(' « Dis : je cherche refuge auprès du Seigneur de l’aube naissante. » (sens approché)','')}</p>
     <div class="note">${T(`Regarde ${ar('بِرَبِّ')} : le petit ${ar('بِـ')} est un mot à part entière, collé au suivant. On reviendra sur ces mots collés.`,
                            `انْظُرْ إِلَى ${ar('بِرَبِّ')}: الْبَاءُ كَلِمَةٌ مُسْتَقِلَّةٌ (حَرْفٌ) اتَّصَلَتْ بِمَا بَعْدَهَا.`)}</div>
-    <div class="legend">
-      <span class="chip ism">${ar('اِسْمٌ')}${T(' nom','')}</span>
-      <span class="chip fiil">${ar('فِعْلٌ')}${T(' verbe','')}</span>
-      <span class="chip harf">${ar('حَرْفٌ')}${T(' particule','')}</span>
-    </div>${REPLAY()}`,
+    ${SIG_LEGEND()}${REPLAY()}`,
   () => `${K2()}
     <h1>${T(`${ar('الِاسْمُ')} : le mot qui nomme`,'الِاسْمُ: الْكَلِمَةُ الَّتِي تُسَمِّي')}</h1>
     <div class="prof">${PROF()}
@@ -56,7 +52,7 @@ L1.prof = [
              'الِاسْمُ يَدُلُّ عَلَى شَخْصٍ أَوْ شَيْءٍ أَوْ مَكَانٍ أَوْ مَعْنًى، وَ<b>لَا يَدُلُّ عَلَى زَمَنٍ</b>.')}</p>
     </div>
     <div class="grid2">
-      ${[[['Personne','شَخْصٌ'],'مَرْيَمُ','Maryam','19:16'],[['Chose','شَيْءٌ'],'الْقَلَمِ','le calame','96:4'],[['Nature','مَكَانٌ'],'الْجِبَالُ','les montagnes','81:3'],[['Idée','مَعْنًى'],'الصَّبْرِ','la patience','103:3']]
+      ${[[['Personne','شَخْصٌ'],'مَرْيَمَ','Maryam','19:16'],[['Chose','شَيْءٌ'],'الْقَلَمِ','le calame','96:4'],[['Lieu','مَكَانٌ'],'الْجِبَالُ','les montagnes','81:3'],[['Idée','مَعْنًى'],'الصَّبْرِ','la patience','103:3']]
         .map((x,i)=>`<div class="ex-card" style="--i:${i}"><div class="lab">${L({fr:x[0][0],ar:x[0][1]})}</div>${ar(x[1])}<div class="tr">${T(x[2]+' · ','')}${AN(x[3])}</div></div>`).join('')}
     </div>
     <p style="margin-top:14px">${T(`Tous ces noms viennent du Coran. Remarque le ${ar('أَلْ')} au début de الْقَلَمِ ou الصَّبْرِ : c’est un premier indice du ${ar('اِسْمٌ')}.`,
@@ -98,6 +94,31 @@ L1.prof = [
         ${[['فِي','dans'],['مِنْ','de'],['لَمْ','ne… pas'],['إِنَّ','certes']].map((x,i)=>`<span class="chip harf" style="--i:${i}">${ar(x[0])}${T(' '+x[1],'')}</span>`).join('')}
       </div>
     </div>${REPLAY()}`,
+  () => `${K2()}
+    <h1>${T('Chaque mot à sa place','لِكُلِّ كَلِمَةٍ مَكَانُهَا')}</h1>
+    <div class="prof">${PROF()}
+      <p>${T(`Mettons le verset en scène. Les ${ar('أَفْعَالٌ')} se posent sur la <b>ligne du temps</b>, les ${ar('أَسْمَاءٌ')} tombent <b>au sol</b>, stables, et le ${ar('حَرْفٌ')} jette un <b>pont</b> entre les deux.`,
+             'لِنَضَعِ الْآيَةَ عَلَى الْمَسْرَحِ: الْأَفْعَالُ عَلَى <b>خَطِّ الزَّمَنِ</b>، وَالْأَسْمَاءُ ثَابِتَةٌ <b>عَلَى الْأَرْضِ</b>، وَالْحَرْفُ <b>جِسْرٌ</b> بَيْنَهُمَا.')}</p>
+    </div>
+    <div class="scene" role="img" aria-label="${T('قُلْ et أَعُوذُ sur la ligne du temps, رَبِّ et الْفَلَقِ au sol, بِـ comme pont entre أَعُوذُ et رَبِّ','قُلْ وَأَعُوذُ عَلَى خَطِّ الزَّمَنِ، وَرَبِّ وَالْفَلَقِ عَلَى الْأَرْضِ، وَالْبَاءُ جِسْرٌ بَيْنَ أَعُوذُ وَرَبِّ')}">
+      <span class="sc-tl" style="--x:84%">${T('passé','')} مَاضٍ</span>
+      <span class="sc-tl" style="--x:50%">${T('présent','')} مُضَارِعٌ</span>
+      <span class="sc-tl" style="--x:16%">${T('ordre','')} أَمْرٌ</span>
+      <div class="sc-line"></div>
+      <i class="sc-tick" style="--x:84%"></i><i class="sc-tick on" style="--x:50%;--d:.9s"></i><i class="sc-tick on" style="--x:16%;--d:.4s"></i>
+      <span class="sc-verb" lang="ar" style="--x:16%;--d:.3s">قُلْ</span>
+      <span class="sc-verb" lang="ar" style="--x:50%;--d:.8s">أَعُوذُ</span>
+      <svg class="sc-bridge" style="--d:2.9s" viewBox="0 0 100 312" preserveAspectRatio="none" aria-hidden="true"><path d="M50 118 C 50 165, 64 160, 64 210"/></svg>
+      <span class="sc-ring" lang="ar" style="--d:3.1s">بِـ</span>
+      <span class="sc-noun" lang="ar" style="--x:64%;--d:1.9s">رَبِّ</span>
+      <span class="sc-noun" lang="ar" style="--x:30%;--d:2.15s">الْفَلَقِ</span>
+      <div class="sc-floor"></div>
+      <span class="sc-cap" style="top:280px">${T('Êtres et choses','الذَّوَاتُ وَالْأَشْيَاءُ')}</span>
+    </div>
+    <p class="trans">${refTag('113:1')}</p>
+    <div class="note">${T(`Le ${ar('اِسْمٌ')} ne bouge pas : il n’a pas de temps. Le ${ar('فِعْلٌ')} avance : il en a un. Le ${ar('حَرْفٌ')} n’a de place que <b>entre</b> deux mots.`,
+                           'الِاسْمُ لَا يَتَحَرَّكُ لِأَنَّهُ بِلَا زَمَنٍ، وَالْفِعْلُ يَتَقَدَّمُ لِأَنَّ لَهُ زَمَنًا، وَالْحَرْفُ مَكَانُهُ <b>بَيْنَ</b> كَلِمَتَيْنِ.')}</div>
+    ${REPLAY()}`,
   () => `${K2()}
     <h1>${T('Comment les reconnaître ?','كَيْفَ نُمَيِّزُ بَيْنَهَا؟')}</h1>
     <div class="prof">${PROF()}
@@ -167,11 +188,11 @@ function l1Verdict(w){
   const hits = Object.keys(t).filter(k=>t[k]);
   if (hits.length){
     const m = MARKERS.find(x=>x.id===hits[0]), f = CATS[w.fam];
-    return `<div class="verdict win ${f.col}"><span class="big" lang="ar" dir="rtl">${f.ar}</span><p>${T(`${ar(w.base)} accepte ${ar(m.ar)} (${m.fr}). <b>Verdict : ${f.fr.toLowerCase()}.</b>`,`${ar(w.base)} قَبِلَتْ ${ar(m.a)}، <b>فَهِيَ ${f.ar}</b>.`)}</p></div>`;
+    return `<div class="verdict win ${f.col}"><span class="big" lang="ar" dir="rtl"><i class="sg ${f.col}" aria-hidden="true"></i>${f.ar}</span><p>${T(`${ar(w.base)} accepte ${ar(m.ar)} (${m.fr}). <b>Verdict : ${f.fr.toLowerCase()}.</b>`,`${ar(w.base)} قَبِلَتْ ${ar(m.a)}، <b>فَهِيَ ${f.ar}</b>.`)}</p></div>`;
   }
   const n = Object.keys(t).length;
   if (n === MARKERS.length){
-    return `<div class="verdict win harf"><span class="big" lang="ar" dir="rtl">حَرْفٌ</span><p>${T('Aucun des 7 signes n’est accepté. <b>Verdict : c’est une particule.</b>','لَمْ تَقْبَلْ أَيَّ عَلَامَةٍ مِنَ الْعَلَامَاتِ السَّبْعِ، <b>فَهِيَ حَرْفٌ</b>.')}</p></div>`;
+    return `<div class="verdict win harf"><span class="big" lang="ar" dir="rtl"><i class="sg harf" aria-hidden="true"></i>حَرْفٌ</span><p>${T('Aucun des 7 signes n’est accepté. <b>Verdict : c’est une particule.</b>','لَمْ تَقْبَلْ أَيَّ عَلَامَةٍ مِنَ الْعَلَامَاتِ السَّبْعِ، <b>فَهِيَ حَرْفٌ</b>.')}</p></div>`;
   }
   return `<div class="verdict"><p>${T(`Teste des signes sur ${ar(w.base)} (${w.tr}). Dès qu’un signe est accepté, la famille est trouvée.`,`جَرِّبِ الْعَلَامَاتِ عَلَى ${ar(w.base)}. إِذَا قَبِلَتْ عَلَامَةً عَرَفْتَ قِسْمَهَا.`)}${n?`<br><small>${AN(n)} / ${AN(7)} ${T('testés','')}</small>`:''}</p></div>`;
 }
@@ -205,7 +226,7 @@ function l1Apply(id){
   lab.tested[w.id][id] = ok;
   const tile = $('#tile'), word = $('#labWord'), msg = $('#labMsg');
   word.className = 'lab-word'; void word.offsetWidth;
-  tile.classList.remove('ok','bad');
+  tile.classList.remove('ok','bad','scan'); void tile.offsetWidth; tile.classList.add('scan');
   if (ok){
     word.textContent = w.forms[id];
     word.classList.add('morph'); tile.classList.add('ok');
@@ -334,7 +355,7 @@ L1.Q = [
     why:{fr:'لَمْ n’entre que sur le مُضَارِعٌ.', ar:'لَمْ لَا تَدْخُلُ إِلَّا عَلَى الْمُضَارِعِ.'}}
 ];
 L1.ui.quiz = newQuiz(L1.Q.length);
-L1.labName = {fr:'Laboratoire', ar:'الْمُخْتَبَرُ'};
+L1.labName = {fr:'Labo', ar:'الْمُخْتَبَرُ'};
 if (saved.lab1) L1.ui.lab.tested = saved.lab1;
 
 L1.renderFiche = () => {

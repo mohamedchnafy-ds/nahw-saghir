@@ -14,6 +14,15 @@
 
 Sourates complètes relevées : 1, 94, 97, 103, 108, 110, 112, 113 ; début de 81 (v. 1-6), 96 (v. 1-5), 105 (v. 1-2).
 
+## Leçons 3-4
+Versets ajoutés : 2:71 · 2:216 · 2:228 · 9:36 · 12:4 · 16:125 · 17:23 · 22:77 · 23:36 · 28:27 · 74:30 · 82:8 · 90:5 ·
+99:7 · 102:3 · 104:4 · 106:3 · 107:1 · 112:4. Texte contrôlé par `tools/check_coran.py`.
+
+## Leçon 5
+Versets ajoutés : 2:24 · 2:120 · 2:125 · 2:127 · 4:26 · 7:178 · 9:18 · 9:71 · 9:72 · 12:8 · 17:9 · 18:14 · 18:33 · 19:5 · 19:41 · 19:90 · 20:108 · 23:1 · 28:23 · 28:88 · 29:44 · 30:41 · 33:37 · 48:18 · 48:24 · 55:46 · 59:2 · 64:11 · 67:5 · 68:14 · 75:26 · 81:20 · 82:12 · 84:11 · 87:10 · 89:29 · 89:30 · 90:8 · 90:10 · 92:15 · 93:4 · 96:6 · 96:11 · 96:14 · 105:2 · 107:6 · 107:7 · 109:1 · 111:1 · 113:4.
+Texte contrôlé par `tools/check_coran.py`. **Analyse à comparer au Corpus** (site inaccessible le 25/12/2026) :
+tant que ce n'est pas fait, la leçon garde `corpus:false`, et l'étape 4 ne cite pas le Corpus comme source.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
@@ -23,3 +32,7 @@ Sourates complètes relevées : 1, 94, 97, 103, 108, 110, 112, 113 ; début de 8
 
 Si tu ajoutes une sourate, ajoute aussi son nom dans `SURA` (js/core.js), sinon la référence
 s'affiche mal en mode arabe.
+
+## Polices
+Amiri, Atkinson Hyperlegible, Noto Naskh Arabic et Young Serif, sous licence SIL Open Font License 1.1
+(fichiers des paquets npm `@fontsource/*`), copiées dans `app/fonts/`.
