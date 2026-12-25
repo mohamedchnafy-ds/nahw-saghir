@@ -79,9 +79,13 @@ def citations(src):
 
 def main():
     total, bad = 0, []
+    core = (ROOT / "app" / "js" / "core.js").read_text(encoding="utf-8")
+    named = set(re.findall(r"(\d+):'", re.search(r"const SURA = \{(.*?)\};", core)[1]))
     for f in sorted((ROOT / "app" / "lessons").glob("[0-9]*.js")):
         src = f.read_text(encoding="utf-8")
         n = 0
+        for s in sorted({m.split(":")[0] for m in re.findall(r"'(" + REF + r")'", src)} - named, key=int):
+            bad.append(f"{f.name} : sourate {s} absente de SURA (js/core.js)")
         for ref, text, at in citations(src):
             n += 1
             # « خَلَقَ ← خَلَقَتْ » : un côté de la flèche est la citation, l'autre la transformation.

@@ -66,7 +66,7 @@ Les réponses des questions `sign` sont mélangées à l'affichage : la bonne pe
 
 - Formes des trois familles (leçons 1 et suivantes) : bloc plein = nom, flèche = verbe, anneau pointillé = particule.
 - Couleurs par catégorie : `ism` bleu, `fiil` orange, `harf` vert, `nak` violet, `mar` turquoise,
-  `oth` gris, or (`--gold`) pour le Coran et les mots collés. Une nouvelle catégorie = un jeton
+  `oth` gris, signes de la leçon 5 `zah` vert (apparent), `muq` mauve (supposé), `far` brique (dérivé), or (`--gold`) pour le Coran et les mots collés. Une nouvelle catégorie = un jeton
   dans `:root` **et** dans les deux blocs sombres de `app.css`, plus une classe `.xxx{--c;--cb}`.
 - Polices : Amiri (arabe), Atkinson Hyperlegible (texte), Young Serif (titres), Noto Naskh (UI arabe).
 - Mobile d'abord (390 px), aucun débordement horizontal, `prefers-reduced-motion` respecté.

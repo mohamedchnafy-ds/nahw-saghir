@@ -74,6 +74,9 @@ const CATS = {
   nasb:   {ar:'نَصْبٌ',          fr:'Naṣb',                col:'nasb'},
   jarr:   {ar:'جَرٌّ',           fr:'Jarr',                col:'jarr'},
   jazm:   {ar:'جَزْمٌ',          fr:'Jazm',                col:'jazm'},
+  szah:   {ar:'أَصْلِيَّةٌ ظَاهِرَةٌ',  fr:'Signe originel, apparent', col:'zah'},
+  smuq:   {ar:'أَصْلِيَّةٌ مُقَدَّرَةٌ', fr:'Signe originel, supposé',  col:'muq'},
+  sfar:   {ar:'عَلَامَةٌ فَرْعِيَّةٌ',   fr:'Signe dérivé',             col:'far'},
   none:   {ar:'لَا حُكْمَ لَهُ',  fr:'Aucun حُكْمٌ',         col:'oth'}
 };
 const catLabel = c => LANG==='ar' ? ar(CATS[c].ar) : `${CATS[c].fr.toLowerCase()} (${ar(CATS[c].ar)})`;
@@ -82,17 +85,19 @@ const SETS = {
   nm:['nak','mar'],
   type:['damir','alam','ishara','mawsul','al','mudaf'],
   mm:['murab','mabni'],
-  hukm:['raf','nasb','jarr','jazm','none']
+  hukm:['raf','nasb','jarr','jazm','none'],
+  alama:['szah','smuq','sfar']
 };
 const SET_PROMPT = {
   fam:{fr:'Quelle est la famille du mot souligné ?', ar:'مَا قِسْمُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
   nm:{fr:'Le nom souligné est-il نَكِرَةٌ ou مَعْرِفَةٌ ?', ar:'هَلِ الِاسْمُ الْمُشَارُ إِلَيْهِ نَكِرَةٌ أَمْ مَعْرِفَةٌ؟'},
   type:{fr:'Quel type de مَعْرِفَةٌ est le mot souligné ?', ar:'مَا نَوْعُ الْمَعْرِفَةِ الْمُشَارِ إِلَيْهَا؟'},
   mm:{fr:'Le mot souligné est-il مُعْرَبٌ (sa fin change) ou مَبْنِيٌّ (sa fin est figée) ?', ar:'هَلِ الْكَلِمَةُ الْمُشَارُ إِلَيْهَا مُعْرَبَةٌ أَمْ مَبْنِيَّةٌ؟'},
-  hukm:{fr:'Quel est le حُكْمٌ إِعْرَابِيٌّ du mot souligné ?', ar:'مَا الْحُكْمُ الْإِعْرَابِيُّ لِلْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'}
+  hukm:{fr:'Quel est le حُكْمٌ إِعْرَابِيٌّ du mot souligné ?', ar:'مَا الْحُكْمُ الْإِعْرَابِيُّ لِلْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
+  alama:{fr:'Quelle sorte de signe porte le mot souligné ?', ar:'مَا نَوْعُ عَلَامَةِ الْإِعْرَابِ فِي الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'}
 };
 
-const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',5:'الْمَائِدَة',9:'التَّوْبَة',11:'هُود',12:'يُوسُف',16:'النَّحْل',17:'الْإِسْرَاء',19:'مَرْيَم',20:'طه',22:'الْحَجّ',23:'الْمُؤْمِنُون',28:'الْقَصَص',48:'الْفَتْح',53:'النَّجْم',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',81:'التَّكْوِير',82:'الِانْفِطَار',90:'الْبَلَد',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',99:'الزَّلْزَلَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',110:'النَّصْر',112:'الْإِخْلَاص',113:'الْفَلَق'};
+const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',4:'النِّسَاء',5:'الْمَائِدَة',7:'الْأَعْرَاف',9:'التَّوْبَة',11:'هُود',12:'يُوسُف',16:'النَّحْل',17:'الْإِسْرَاء',18:'الْكَهْف',19:'مَرْيَم',20:'طه',22:'الْحَجّ',23:'الْمُؤْمِنُون',28:'الْقَصَص',29:'الْعَنْكَبُوت',30:'الرُّوم',33:'الْأَحْزَاب',48:'الْفَتْح',53:'النَّجْم',55:'الرَّحْمَٰن',59:'الْحَشْر',64:'التَّغَابُن',67:'الْمُلْك',68:'الْقَلَم',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',75:'الْقِيَامَة',81:'التَّكْوِير',82:'الِانْفِطَار',84:'الِانْشِقَاق',87:'الْأَعْلَى',89:'الْفَجْر',90:'الْبَلَد',92:'اللَّيْل',93:'الضُّحَى',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',99:'الزَّلْزَلَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق'};
 const refTag = r => { const [s,v] = r.split(':'); return `<span class="ref">${T(`Coran ${s}:${v}`, `${SURA[s]} · ${AN(v)}`)}</span>`; };
 
 /* =====================================================================
@@ -211,7 +216,7 @@ function renderExplorer(Ls){
     </div>
     <div class="toolbar"><span class="small muted" id="exCount">${exCount(Ls)}</span><button class="ghost" type="button" data-act="revall">${T('Tout colorer','لَوِّنِ الْكُلَّ')}</button></div>
     ${Ls.exLegend ? Ls.exLegend() : ''}
-    <p class="sources">${T('Sources : texte coranique de','الْمَصَادِرُ: نَصُّ الْقُرْآنِ مِنْ')} <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a> (${T('édition simple via','عَبْرَ')} <a href="https://alquran.cloud" target="_blank" rel="noopener">alquran.cloud</a>) · ${T('nature des mots vérifiée sur le','وَأَقْسَامُ الْكَلِمَاتِ مِنْ')} <a href="https://corpus.quran.com" target="_blank" rel="noopener">Quranic Arabic Corpus</a>.</p>`;
+    <p class="sources">${T('Sources : texte coranique de','الْمَصَادِرُ: نَصُّ الْقُرْآنِ مِنْ')} <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a> (${T('édition simple via','عَبْرَ')} <a href="https://alquran.cloud" target="_blank" rel="noopener">alquran.cloud</a>)${Ls.corpus===false?'':` · ${T('nature des mots vérifiée sur le','وَأَقْسَامُ الْكَلِمَاتِ مِنْ')} <a href="https://corpus.quran.com" target="_blank" rel="noopener">Quranic Arabic Corpus</a>`}.</p>`;
 }
 
 /* --- Exercices --- */

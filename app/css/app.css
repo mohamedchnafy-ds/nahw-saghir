@@ -9,6 +9,8 @@
   --nak-bg:#f1e9f8; --mar-bg:#dcf0ec;
   --mur:#b5651d; --mab:#4f5d73; --raf:#1a5fb4; --nasb:#b23a7a; --jarr:#1f7a8c; --jazm:#5b4bb7;
   --mur-bg:#fbeedf; --mab-bg:#e6eaf0; --raf-bg:#e3ecf8; --nasb-bg:#f8e6ef; --jarr-bg:#dff1f4; --jazm-bg:#ebe8f8;
+  --zah:#46701f; --muq:#6a5591; --far:#a84a12;
+  --zah-bg:#eaf2de; --muq-bg:#eeeaf6; --far-bg:#fbe9dc;
   --f-ar:"Amiri","Scheherazade New","Noto Naskh Arabic","Traditional Arabic",serif;
   --f-ui-ar:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;
   --f-display:"Young Serif",Georgia,"Times New Roman",serif;
@@ -24,6 +26,8 @@
     --nak-bg:#2a1f36; --mar-bg:#142e29;
     --mur:#f0a868; --mab:#a9b6c9; --raf:#8db8f0; --nasb:#ee8fbf; --jarr:#6cc9db; --jazm:#aea2f0;
     --mur-bg:#33261a; --mab-bg:#222a35; --raf-bg:#1b2738; --nasb-bg:#351f2b; --jarr-bg:#15303a; --jazm-bg:#241f3a;
+    --zah:#a5d07f; --muq:#c4b5ea; --far:#f5a67a;
+    --zah-bg:#202c18; --muq-bg:#292339; --far-bg:#38241a;
     color-scheme:dark;
   }
 }
@@ -35,6 +39,8 @@
   --nak-bg:#2a1f36; --mar-bg:#142e29;
   --mur:#f0a868; --mab:#a9b6c9; --raf:#8db8f0; --nasb:#ee8fbf; --jarr:#6cc9db; --jazm:#aea2f0;
   --mur-bg:#33261a; --mab-bg:#222a35; --raf-bg:#1b2738; --nasb-bg:#351f2b; --jarr-bg:#15303a; --jazm-bg:#241f3a;
+  --zah:#a5d07f; --muq:#c4b5ea; --far:#f5a67a;
+  --zah-bg:#202c18; --muq-bg:#292339; --far-bg:#38241a;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -60,6 +66,9 @@ a{color:var(--ism)}
 .nasb{--c:var(--nasb);--cb:var(--nasb-bg)}
 .jarr{--c:var(--jarr);--cb:var(--jarr-bg)}
 .jazm{--c:var(--jazm);--cb:var(--jazm-bg)}
+.zah{--c:var(--zah);--cb:var(--zah-bg)}
+.muq{--c:var(--muq);--cb:var(--muq-bg)}
+.far{--c:var(--far);--cb:var(--far-bg)}
 
 /* ---------- En-tête ---------- */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
@@ -609,3 +618,23 @@ body.l-ar .ops button small{font-family:var(--f-ui-ar);font-size:11px}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ---------- Leçon 5 : l'atelier des signes ---------- */
+.ops.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ops button.ok{border-color:var(--ok);background:var(--ok-bg)}
+.ops button.ok.on{background:var(--ink);border-color:var(--ink)}
+.signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;direction:rtl;margin-top:10px}
+.signs button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 4px;font-family:var(--f-ar);font-size:18px;line-height:1.5}
+.signs button small{display:block;font-family:var(--f-body);font-size:12px;color:var(--muted);line-height:1.25}
+body:not(.l-ar) .signs button small{direction:ltr}
+.word-pick.small5{gap:6px;margin-bottom:8px}
+.word-pick.small5 button{font-size:18px;padding:0 9px}
+.lab-tile.small5{margin-top:8px;padding:8px 12px;min-height:0}
+.lab-tile.small5 .lab-word{font-size:32px;line-height:1.6}
+.signs button.right{border-color:var(--ok);background:var(--ok-bg)}
+.signs button.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.sg5{display:grid;gap:8px}
+.sg5 .fx{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:4px;direction:rtl}
+.sg5 .fx > *{border-radius:8px;padding:2px 4px;text-align:center;font-family:var(--f-ar);font-size:15px;line-height:1.6;display:flex;align-items:center;justify-content:center;min-width:0}
+.sg5 .fx .n{background:var(--soft);font-weight:700}
+.sg5 .fx .s{background:var(--cb);color:var(--c);font-weight:700}
