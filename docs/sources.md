@@ -57,6 +57,20 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 112:4 : `كُفُوًا` est le خَبَرٌ placé devant, `أَحَدٌ` le nom ; `لَهُ` se rattache à `كُفُوًا` ;
 - 30:47 : `حَقًّا` est le خَبَرٌ placé devant, `نَصْرُ` le nom.
 
+## Leçon 11
+Versets ajoutés : 2:32 · 2:102 · 2:197 · 2:235 · 2:254 · 2:256 · 3:160 · 4:101 · 4:145 · 5:81 · 5:103 · 6:27 · 6:37 · 8:17 · 8:46 · 9:40 · 10:62 · 11:75 · 11:114 · 12:92 · 19:38 · 20:15 · 21:30 · 21:94 · 22:2 · 26:50 · 31:7 · 36:26 · 36:40 · 37:47 · 37:49 · 39:30 · 42:17 · 47:19 · 51:15 · 52:23 · 54:7 · 54:46 · 57:16 · 60:10 · 63:4 · 69:7 · 78:17 · 78:31 · 80:3 · 82:13 · 82:14 · 83:18 · 85:12 · 88:25 · 89:14 · 89:24 · 94:6 · 96:3 · 98:7 · 99:5 · 100:6 · 100:8 · 104:3 · 104:8. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Atelier : chaque phrase nominale est reliée à un autre passage où une particule de la famille est entrée, tous deux cités tels quels.
+Hors Coran, un seul exemple, signalé comme tel : « سَافَرَ بِلَا زَادٍ » (لَا après une préposition).
+Choix d'analyse, à montrer au professeur qui relira :
+- le nom de `لَا` النَّافِيَةُ لِلْجِنْسِ est dit مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ ; le livre dit seulement qu'il ne prend pas de tanwîn ;
+- la répétition de `لَا` permet de ne pas la faire agir, sans l'imposer (2:197 comparé à 52:23) : nuance ajoutée au livre ;
+- 47:19 : le خَبَرٌ sous-entendu de `لَا إِلَٰهَ` est « حَقٌّ » ; le nom après `إِلَّا` n'est pas analysé (leçon 20) ;
+- 94:6, 78:31, 88:25, 31:7 : la quasi-phrase placée devant est le خَبَرٌ ;
+- 5:81 : `مِنْهُمْ` est un نَعْتٌ de `كَثِيرًا` ;
+- 36:26 : `يَا` est une particule d'éveil (تَنْبِيهٌ), pas un appel ;
+- 42:17 : `لَعَلَّ` est rangée sous التَّوَقُّعُ, 80:3 sous التَّرَجِّي ;
+- `إِنَّا` vient de « إِنَّنَا », un ن étant tombé ; `إِنَّمَا` et `لَٰكِنْ` sans chadda n'agissent pas (complément au livre).
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.

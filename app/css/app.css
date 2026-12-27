@@ -681,3 +681,7 @@ td.fam small{display:block;font-family:var(--f-body);font-weight:400}
 .enq button.gone{opacity:1;border-style:dashed;color:var(--muted)}
 .enq button.todo{border-style:dashed;color:var(--muted)}
 .vx-down{font-size:22px;line-height:1.2;color:var(--muted)}
+
+/* ---------- Leçon 11 : deux ateliers dans le laboratoire ---------- */
+.lab-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.lab-tabs .on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
