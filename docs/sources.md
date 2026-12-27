@@ -85,6 +85,19 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 6:6 : la phrase `تَجْرِي` est le second complément ; 21:72 : `كُلًّا` est le premier complément placé devant ;
 - 21:32 : `مَحْفُوظًا` est un نَعْتٌ de `سَقْفًا` ; 14:35 : `الْبَلَدَ` est dit بَدَلٌ de `هَٰذَا`.
 
+## Leçon 13
+Versets ajoutés : 2:87 · 3:32 · 3:134 · 4:78 · 6:41 · 9:32 · 11:10 · 12:17 · 12:19 · 12:65 · 12:69 · 16:36 · 17:26 · 17:44 · 17:81 · 26:45 · 26:78 · 26:106 · 27:16 · 35:12 · 36:52 · 54:41 · 55:19 · 59:21 · 67:2 · 74:4 · 74:5 · 74:31 · 76:8 · 93:9 · 94:4 · 104:2 · 105:3 · 106:4 · 109:2. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Atelier 2 : chaque mot au رَفْعٌ est relié à un autre passage où il est complément, tous deux cités tels quels. Aucun exemple hors Coran.
+Choix d'analyse, à montrer au professeur qui relira :
+- la place du complément, le repère du pronom `نَا` (sukûn ou fatḥa avant) et les « sosies » sont ajoutés au livre ;
+- 12:16 : `أَبَاهُمْ` est dit مَفْعُولٌ بِهِ de `جَاءُوا`, comme `آلَ` en 54:41 ; `عِشَاءً` est ظَرْفُ زَمَانٍ ;
+- 39:66 : le nom d'Allah est مَفْعُولٌ بِهِ placé devant ; la formule de respect « مَنْصُوبٌ عَلَى التَّعْظِيمِ » est signalée ;
+- 6:41, 1:5 : `إِيَّاهُ` et `إِيَّاكَ` sont pris en entier comme pronoms figés (d'autres séparent `إِيَّا` de la lettre qui suit) ;
+- 11:114 : `يُذْهِبْنَ` est dit فِي مَحَلِّ رَفْعٍ, figé sur le sukûn ;
+- 109:2 : `مَا` est pris comme relatif, avec un pronom sous-entendu (تَعْبُدُونَهُ) ;
+- 59:21 : `الْقُرْآنَ` est dit بَدَلٌ de `هَٰذَا` ; 90:4, 54:41 : le `لَـ` de `لَقَدْ` répond à un serment sous-entendu ;
+- 17:26 : `ذَا` et `حَقَّهُ` sont les deux compléments de `آتِ`.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
