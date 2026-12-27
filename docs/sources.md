@@ -325,6 +325,23 @@ Choix d'analyse, à montrer au professeur qui relira :
 - `أَنْتَ`, `هُوَ`, `نَحْنُ` sont dits تَوْكِيدٌ sans préciser la sorte ;
 - `أَمْهِلْهُمْ` (86:17) : la phrase renforce la précédente ; certains livres la disent aussi مُسْتَأْنَفَةٌ.
 
+## Leçon 27
+Versets ajoutés : 2:126 · 2:127 · 2:217 · 2:251 · 2:253 · 3:97 · 5:71 · 5:97 · 7:85 · 7:92 · 8:7 · 8:37 · 12:38 · 17:9 · 18:63 · 19:28 · 19:53 · 23:45 · 25:69 · 26:106 · 26:142 · 38:45 · 39:17 · 40:37 · 42:53 · 71:21 · 73:3 · 78:32 · 85:5 · 85:18 · 89:7 · 96:16 · 98:2 · 106:3 (certains déjà cités dans d'autres leçons). Texte contrôlé par `tools/check_coran.py`. Les versets d'avant, seulement résumés en français (1:6, 25:68, 40:36, 42:52, 78:31, 85:4, 85:17, 89:6, 96:15, 98:1), ont été relus dans le même texte.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages :
+- livres d'iʿrâb de quranpedia.net, mot étudié : tous les versets ci-dessus, et 1:7. Déjà comparés : 7:142 (leçon 24), 15:30 (leçon 26) ;
+- Quranic Arabic Corpus : 2:126 (`grammar.jsp`, `مَنْ` : بَدَلٌ de `أَهْلَهُ`) et 2:217 (`wordbyword.jsp`, nature et cas). Les autres versets n'ont pas été comparés au Corpus.
+Seul le mot étudié a été comparé partout ; les autres mots des versets de l'étape 4 l'ont été quand la page les donnait.
+Sorte du بَدَلٌ écrite en toutes lettres par au moins un livre : 1:7, 78:32 (كُلٌّ) ; 2:126, 2:251, 3:97, 8:37 (بَعْضٌ) ; 2:217, 8:7, 18:63, 39:17, 85:5 (اشْتِمَالٌ). Pour les autres, rangés dans « كُلٌّ مِنْ كُلٍّ », les livres disent seulement بَدَلٌ : la sorte est déduite du sens.
+Autres analyses signalées à l'élève : عَطْفُ بَيَانٍ (5:97, 17:9, 23:45, 26:106) ; نَعْتٌ après un اسْمُ إِشَارَةٍ (17:9) ; 3:97 `مَنِ` ; 5:97 `قِيَامًا` (حَالٌ) ; 25:69 (lecture au رَفْعٌ) ; 5:71, 73:3, 98:2, montrés seulement comme versets discutés.
+Non signalées : 12:38 (l'arbre du site dit بَيَانٌ), 38:45 (lecture `عَبْدَنَا`, et عَطْفُ بَيَانٍ), 42:53 (رَفْعٌ et نَصْبٌ permis selon ابن النحاس), 85:18 (`أَعْنِي` sous-entendu, العكبري ; `جُنُودِ` sous-entendu, صافي et الخراط), 89:7 (عَطْفُ بَيَانٍ) ; 8:37 et 2:127, la suite de la phrase.
+Écartés : 80:25 (ابن النحاس refuse le بَدَلٌ), 2:27 (mot remplacé discuté), 26:133 (phrase explicative selon العكبري), 43:33 et 4:11 (préposition répétée), 14:2 (lecture au رَفْعٌ, mot remplacé discuté), 14:35 (نَعْتٌ selon العكبري).
+Hors Coran : les phrases de l'atelier 1, les exemples de بَدَلُ الْغَلَطِ et quatre questions, écrits pour l'app, pas les exemples du livre.
+Choix d'analyse, à montrer au professeur qui relira :
+- le pronom de rappel, le nom après `هَٰذَا`, les groupes avec `أَنْ` et `أَنَّ`, le عَطْفُ بَيَانٍ, la comparaison des suiveurs et les versets discutés sont ajoutés au livre ; le بَدَلٌ entre verbes vient de sa remarque p. 32 ;
+- l'app dit que le بَدَلُ الْغَلَطِ n'existe pas dans le Coran ;
+- `الْبَيْتَ` (5:97) est classé بَدَلٌ dans les exercices, face à نَعْتٌ, مَعْطُوفٌ et تَوْكِيدٌ ;
+- `أَنَّهَا لَكُمْ` (8:7) : la couleur du بَدَلٌ est posée sur `أَنَّ`, mais c'est tout le groupe qui remplace `إِحْدَى`.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
