@@ -342,6 +342,23 @@ Choix d'analyse, à montrer au professeur qui relira :
 - `الْبَيْتَ` (5:97) est classé بَدَلٌ dans les exercices, face à نَعْتٌ, مَعْطُوفٌ et تَوْكِيدٌ ;
 - `أَنَّهَا لَكُمْ` (8:7) : la couleur du بَدَلٌ est posée sur `أَنَّ`, mais c'est tout le groupe qui remplace `إِحْدَى`.
 
+## Leçon 28
+Versets ajoutés : 2:55 · 2:120 · 2:143 · 2:184 · 2:187 · 2:228 · 3:92 · 3:128 · 3:142 · 4:28 · 4:73 · 4:137 · 6:27 · 7:53 · 8:33 · 13:11 · 14:1 · 17:76 · 20:33 · 20:34 · 20:40 · 20:61 · 20:81 · 20:84 · 20:91 · 22:73 · 26:82 · 35:36 · 36:40 · 36:82 · 48:2 · 49:9 · 57:16 · 57:23 · 65:7 · 73:20 · 75:3 · 75:4 · 77:36 · 78:15 · 98:1 · 99:6 (certains déjà cités dans d'autres leçons). Texte contrôlé par `tools/check_coran.py`. Les versets d'avant, seulement résumés en français (3:127, 78:14, 99:4), ne sont pas cités en arabe.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages :
+- livres d'iʿrâb de quranpedia.net, verbe ou particule étudiés : tous les versets ci-dessus sauf 20:34 et 57:16 ;
+- `wordbyword.jsp` du Quranic Arabic Corpus, nature et mode : 20:40, 57:16, 65:7, 64:4 (non retenu). Les autres versets n'ont pas été comparés au Corpus.
+Non comparés : 20:34 (relié à 20:33, déduit) ; 2:24, 18:14 (leçon 5), 5:97 (leçon 27), 97:5 (leçon 22), 106:3 (leçon 4) déjà cités ailleurs. Dans les versets de l'étape 4, les mots autres que le verbe et sa particule ne l'ont été que quand la page les donnait.
+Écart : l'étiquette automatique de quranpedia dit « لام التعليل » pour 4:137 ; trois livres de la même page disent لَامُ الْجُحُودِ.
+Autres analyses signalées à l'élève : 3:142 (جَزْمٌ avec fatḥa de liaison) et 3:128 (sens de `أَوْ`), montrés seulement comme cas discutés ; 6:27 et 36:82 (autres lectures) ; `يَا` devant `لَيْتَ` ; 20:33 `كَثِيرًا` ; 35:36 (remplaçant du sujet) ; 99:6 `يَوْمَئِذٍ`.
+Non signalées : 20:81 (العكبري admet aussi un جَزْمٌ par عَطْفٌ), 4:73 (lecture au رَفْعٌ), 17:76 (autres lectures), 77:36 (le `فَ` relie, ou ouvre une phrase : le رَفْعٌ est le même).
+Pas de verset sans discussion pour `إِذَنْ` et pour `أَوْ` : appris sur des phrases « Hors Coran ». Écartés aussi : 2:35, 6:108, 8:46, 2:42 (نَصْبٌ ou جَزْمٌ).
+Hors Coran : les phrases de l'atelier 1 et cinq questions, écrites pour l'app, pas les exemples du livre ; `لَا تَنْهَ عَنْ خُلُقٍ وَتَأْتِيَ مِثْلَهُ` est un vers ancien, exemple classique du chapitre.
+Choix d'analyse, à montrer au professeur qui relira :
+- le livre compte dix particules ; l'app le suit, et signale que beaucoup de livres supposent `أَنْ` après les six dernières ;
+- le sens et les conditions des particules, les sosies et les cas discutés sont ajoutés au livre ; les signes reprennent la leçon 5 ;
+- `كَيْ` est dite particule du نَصْبٌ (مَصْدَرِيَّةٌ), sans parler de l'avis qui en fait une préposition ;
+- `نَكُونَ` (6:27) est dit relié à `نُكَذِّبَ`.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
