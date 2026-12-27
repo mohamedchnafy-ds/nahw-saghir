@@ -77,6 +77,9 @@ const CATS = {
   szah:   {ar:'أَصْلِيَّةٌ ظَاهِرَةٌ',  fr:'Signe originel, apparent', col:'zah'},
   smuq:   {ar:'أَصْلِيَّةٌ مُقَدَّرَةٌ', fr:'Signe originel, supposé',  col:'muq'},
   sfar:   {ar:'عَلَامَةٌ فَرْعِيَّةٌ',   fr:'Signe dérivé',             col:'far'},
+  kqabl:  {ar:'قَبْلَ الْخَطِّ',        fr:'Avant la ligne : aucun état',    col:'oth'},
+  kmurab: {ar:'بَعْدَ الْخَطِّ · مُعْرَبٌ', fr:'Après la ligne, déclinable', col:'mur'},
+  kmabni: {ar:'بَعْدَ الْخَطِّ · مَبْنِيٌّ', fr:'Après la ligne, figé',       col:'mab'},
   none:   {ar:'لَا حُكْمَ لَهُ',  fr:'Aucun حُكْمٌ',         col:'oth'}
 };
 const catLabel = c => LANG==='ar' ? ar(CATS[c].ar) : `${CATS[c].fr.toLowerCase()} (${ar(CATS[c].ar)})`;
@@ -86,7 +89,8 @@ const SETS = {
   type:['damir','alam','ishara','mawsul','al','mudaf'],
   mm:['murab','mabni'],
   hukm:['raf','nasb','jarr','jazm','none'],
-  alama:['szah','smuq','sfar']
+  alama:['szah','smuq','sfar'],
+  khat:['kqabl','kmurab','kmabni']
 };
 const SET_PROMPT = {
   fam:{fr:'Quelle est la famille du mot souligné ?', ar:'مَا قِسْمُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
@@ -94,10 +98,11 @@ const SET_PROMPT = {
   type:{fr:'Quel type de مَعْرِفَةٌ est le mot souligné ?', ar:'مَا نَوْعُ الْمَعْرِفَةِ الْمُشَارِ إِلَيْهَا؟'},
   mm:{fr:'Le mot souligné est-il مُعْرَبٌ (sa fin change) ou مَبْنِيٌّ (sa fin est figée) ?', ar:'هَلِ الْكَلِمَةُ الْمُشَارُ إِلَيْهَا مُعْرَبَةٌ أَمْ مَبْنِيَّةٌ؟'},
   hukm:{fr:'Quel est le حُكْمٌ إِعْرَابِيٌّ du mot souligné ?', ar:'مَا الْحُكْمُ الْإِعْرَابِيُّ لِلْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
-  alama:{fr:'Quelle sorte de signe porte le mot souligné ?', ar:'مَا نَوْعُ عَلَامَةِ الْإِعْرَابِ فِي الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'}
+  alama:{fr:'Quelle sorte de signe porte le mot souligné ?', ar:'مَا نَوْعُ عَلَامَةِ الْإِعْرَابِ فِي الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
+  khat:{fr:'De quel côté de la ligne de l’iʿrâb se place le mot souligné ?', ar:'أَيْنَ تَقَعُ الْكَلِمَةُ الْمُشَارُ إِلَيْهَا مِنْ خَطِّ الْإِعْرَابِ؟'}
 };
 
-const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',4:'النِّسَاء',5:'الْمَائِدَة',7:'الْأَعْرَاف',9:'التَّوْبَة',11:'هُود',12:'يُوسُف',16:'النَّحْل',17:'الْإِسْرَاء',18:'الْكَهْف',19:'مَرْيَم',20:'طه',22:'الْحَجّ',23:'الْمُؤْمِنُون',28:'الْقَصَص',29:'الْعَنْكَبُوت',30:'الرُّوم',33:'الْأَحْزَاب',48:'الْفَتْح',53:'النَّجْم',55:'الرَّحْمَٰن',59:'الْحَشْر',64:'التَّغَابُن',67:'الْمُلْك',68:'الْقَلَم',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',75:'الْقِيَامَة',81:'التَّكْوِير',82:'الِانْفِطَار',84:'الِانْشِقَاق',87:'الْأَعْلَى',89:'الْفَجْر',90:'الْبَلَد',92:'اللَّيْل',93:'الضُّحَى',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',99:'الزَّلْزَلَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق'};
+const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',4:'النِّسَاء',5:'الْمَائِدَة',7:'الْأَعْرَاف',9:'التَّوْبَة',11:'هُود',12:'يُوسُف',16:'النَّحْل',17:'الْإِسْرَاء',18:'الْكَهْف',19:'مَرْيَم',20:'طه',22:'الْحَجّ',23:'الْمُؤْمِنُون',28:'الْقَصَص',29:'الْعَنْكَبُوت',30:'الرُّوم',33:'الْأَحْزَاب',48:'الْفَتْح',53:'النَّجْم',55:'الرَّحْمَٰن',59:'الْحَشْر',64:'التَّغَابُن',67:'الْمُلْك',68:'الْقَلَم',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',75:'الْقِيَامَة',81:'التَّكْوِير',82:'الِانْفِطَار',84:'الِانْشِقَاق',87:'الْأَعْلَى',89:'الْفَجْر',90:'الْبَلَد',92:'اللَّيْل',93:'الضُّحَى',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',99:'الزَّلْزَلَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق',114:'النَّاس'};
 const refTag = r => { const [s,v] = r.split(':'); return `<span class="ref">${T(`Coran ${s}:${v}`, `${SURA[s]} · ${AN(v)}`)}</span>`; };
 
 /* =====================================================================
@@ -246,7 +251,7 @@ function questionHtml(q, qz, nextLabel){
         return `<button type="button" class="opt ${f.col} ${optCls(qz,q,o)}" data-ans="${o}" ${qz.answered?'disabled':''}>${T(`<span class="fr">${f.sfr||f.fr}</span>`,'')}<span class="ar" lang="ar">${f.sar||f.ar}</span></button>`; }).join('')}</div>`;
   } else if (q.k==='sign'){
     body = `<p class="q-t">${L(q.q)}</p>
-      <div class="opts">${optOrder(qz,q).map(i=>{ const o=q.opts[i]; return `<button type="button" class="opt ${optCls(qz,q,i)}" data-ans="${i}" ${qz.answered?'disabled':''}><span class="fr">${T(o[1],o[2])}</span><span class="ar" lang="ar">${o[0]}</span></button>`; }).join('')}</div>`;
+      <div class="opts">${optOrder(qz,q).map(i=>{ const o=q.opts[i]; return `<button type="button" class="opt ${optCls(qz,q,i)}" data-ans="${i}" ${qz.answered?'disabled':''}>${T(o[1],o[2])?`<span class="fr">${T(o[1],o[2])}</span>`:''}<span class="ar" lang="ar" dir="rtl">${o[0]}</span></button>`; }).join('')}</div>`;
   } else {
     body = `<p class="q-t">${L(q.q)}</p>
       <div class="tap-words">${q.words.map((w,i)=>`<button type="button" class="${optCls(qz,q,i)}" data-ans="${i}" lang="ar" ${qz.answered?'disabled':''}>${w}</button>`).join('')}</div>`;
