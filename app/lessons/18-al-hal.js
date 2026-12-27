@@ -117,7 +117,7 @@ L18.prof = [
             ['nak',['فَخَرَجَ عَلَىٰ قَوْمِهِ فِي زِينَتِهِ','28:79'],'شِبْهُ جُمْلَةٍ',{fr:'« Il sortit alors devant son peuple, dans ses parures. » Coré, au moment où il sort.',ar:'خَرَجَ حَالَةَ كَوْنِهِ فِي زِينَتِهِ.'}],
             ['nak',['وَجَاءُوا أَبَاهُمْ عِشَاءً يَبْكُونَ','12:16'],'جُمْلَةٌ فِعْلِيَّةٌ',{fr:'« Et ils vinrent à leur père, le soir, en pleurant. » Un verbe et son sujet.',ar:'جَاءُوا حَالَةَ كَوْنِهِمْ يَبْكُونَ.'}],
             ['nak',['فَنَادَتْهُ الْمَلَائِكَةُ وَهُوَ قَائِمٌ يُصَلِّي','3:39'],'جُمْلَةٌ اسْمِيَّةٌ',{fr:'« Les anges l’appelèrent alors qu’il priait debout. » Zacharie. Le وَ veut dire « alors que » : c’est le وَاوُ الْحَالِ de la leçon 16.',ar:'سَبَقَتْهَا وَاوُ الْحَالِ، وَصَاحِبُ الْحَالِ الْهَاءُ فِي «نَادَتْهُ».'}],
-            ['nak',['اهْبِطُوا بَعْضُكُمْ لِبَعْضٍ عَدُوٌّ','2:36'],'جُمْلَةٌ اسْمِيَّةٌ',{fr:'« Descendez, ennemis les uns des autres. » Une phrase nominale, cette fois sans وَ.',ar:'جُمْلَةٌ اسْمِيَّةٌ بِلَا وَاوٍ.'}]])}
+            ['nak',['اهْبِطُوا بَعْضُكُمْ لِبَعْضٍ عَدُوٌّ','2:36'],'جُمْلَةٌ اسْمِيَّةٌ',{fr:'« Descendez, ennemis les uns des autres. » Une phrase nominale, cette fois sans وَ. Certains livres y voient aussi une phrase à part.',ar:'جُمْلَةٌ اسْمِيَّةٌ بِلَا وَاوٍ، وَقِيلَ: هِيَ مُسْتَأْنَفَةٌ.'}]])}
     <div class="note">${T(`Une quasi-phrase ou une phrase ne montre pas de fatḥa à la fin : on dit qu’elle est tout entière ${ar('فِي مَحَلِّ نَصْبٍ')}, à une place de ${ar('نَصْبٌ')}. Beaucoup de professeurs rattachent la quasi-phrase à un mot sous-entendu ; l’app suit le livre.`,'وَالْجُمْلَةُ وَشِبْهُهَا فِي مَحَلِّ نَصْبٍ. وَكَثِيرٌ مِنَ الْمُعْرِبِينَ يُعَلِّقُونَ شِبْهَ الْجُمْلَةِ بِحَالٍ مَحْذُوفَةٍ، وَنَحْنُ عَلَى طَرِيقَةِ الْكِتَابِ.')}</div>${REPLAY()}`,
   () => `${K2()}
     <h1>${T('La même phrase, deux rôles','الْجُمْلَةُ: حَالٌ أَمْ نَعْتٌ؟')}</h1>
@@ -358,12 +358,12 @@ L18.verses = [
     M('الْمَلَائِكَةُ', FU('damma')),
     M('وَهُوَ', [['وَ',as('his',Q('harf','fat')),['« Alors que ».','وَهِيَ وَاوُ الْحَالِ.']],['هُوَ',as('his',X('mub','raf','fat'))]]),
     M('قَائِمٌ', as('his',U('khab','raf','damma')), ['Au رَفْعٌ dans sa petite phrase. C’est la phrase entière qui est en position de نَصْبٌ.','وَالْجُمْلَةُ الِاسْمِيَّةُ فِي مَحَلِّ نَصْبٍ حَالٌ.']),
-    M('يُصَلِّي', as('his',U('mud','raf','dammaq')), ['Ce verbe dit une seconde chose de هُوَ : il est debout, il prie.','وَالْجُمْلَةُ خَبَرٌ ثَانٍ.'])]},
+    M('يُصَلِّي', as('his',U('mud','raf','dammaq')), ['Ce verbe dit une seconde chose de هُوَ : il est debout, il prie. Autre analyse possible : un second حَالٌ, « debout, en train de prier ».','وَالْجُمْلَةُ خَبَرٌ ثَانٍ، وَيَجُوزُ أَنْ تَكُونَ حَالًا.'])]},
   {ref:'2:36', tr:'… « Descendez, ennemis les uns des autres »…', words:[
     M('اهْبِطُوا', [['اهْبِطُوا',V(Q('amr','nn'))],WAW]),
     M('بَعْضُكُمْ', [['بَعْضُـ',as('his',U('mub','raf','damma'))],['ـكُمْ',MDX('suk')]]),
     M('لِبَعْضٍ', [['لِـ',as('his',Q('harf','kas'))],['بَعْضٍ',as('his',U('majr','jarr','kasra'))]]),
-    M('عَدُوٌّ', as('his',U('khab','raf','damma')), ['La petite phrase nominale entière décrit l’état, cette fois sans وَ.','وَالْجُمْلَةُ الِاسْمِيَّةُ فِي مَحَلِّ نَصْبٍ حَالٌ.'])]},
+    M('عَدُوٌّ', as('his',U('khab','raf','damma')), ['La petite phrase nominale entière décrit l’état, cette fois sans وَ. Certains livres y voient aussi une phrase à part.','وَالْجُمْلَةُ الِاسْمِيَّةُ فِي مَحَلِّ نَصْبٍ حَالٌ، وَقِيلَ: مُسْتَأْنَفَةٌ.'])]},
   {ref:'80:8', tr:'Quant à celui qui est venu à toi en se hâtant…', words:[
     M('وَأَمَّا', [['وَ',H('fat')],['أَمَّا',H('suk'),['« Quant à ».','وَهِيَ حَرْفُ شَرْطٍ وَتَفْصِيلٍ.']]]),
     M('مَنْ', O(X('mub','raf','suk')), ['« Celui qui ». Ce qu’on en dit vient au verset 80:10.','وَهُوَ اسْمٌ مَوْصُولٌ، وَخَبَرُهُ فِي الْآيَةِ الْعَاشِرَةِ.']),
@@ -425,7 +425,7 @@ L18.Q = [
   C18('hform','4:43','لَا تَقْرَبُوا الصَّلَاةَ ','وَأَنْتُمْ سُكَارَىٰ','','his','« … alors que vous êtes ivres. » وَ, puis un مُبْتَدَأٌ et son خَبَرٌ.','وَاوُ الْحَالِ، ثُمَّ مُبْتَدَأٌ وَخَبَرٌ.'),
   C18('hform','68:30','فَأَقْبَلَ بَعْضُهُمْ عَلَىٰ بَعْضٍ ','يَتَلَاوَمُونَ','','hfi','« Ils se tournèrent les uns vers les autres, en se faisant des reproches. » Un verbe et son sujet و.','فِعْلٌ وَفَاعِلٌ.'),
   C18('hform','11:48','يَا نُوحُ اهْبِطْ ','بِسَلَامٍ',' مِنَّا','hshi','« Ô Noé, débarque en paix, de Notre part. » Une préposition collée à son nom.','جَارٌّ وَمَجْرُورٌ.'),
-  C18('hform','2:36','اهْبِطُوا ','بَعْضُكُمْ لِبَعْضٍ عَدُوٌّ','','his','« Descendez, ennemis les uns des autres. » Un مُبْتَدَأٌ et son خَبَرٌ, sans وَ devant.','جُمْلَةٌ اسْمِيَّةٌ بِلَا وَاوٍ.'),
+  C18('hform','2:36','اهْبِطُوا ','بَعْضُكُمْ لِبَعْضٍ عَدُوٌّ','','his','« Descendez, ennemis les uns des autres. » Un مُبْتَدَأٌ et son خَبَرٌ, sans وَ devant. (Certains livres y voient aussi une phrase à part.)','جُمْلَةٌ اسْمِيَّةٌ بِلَا وَاوٍ، وَقِيلَ: مُسْتَأْنَفَةٌ.'),
   C18('hform','21:16','وَمَا خَلَقْنَا السَّمَاءَ وَالْأَرْضَ وَمَا بَيْنَهُمَا ','لَاعِبِينَ','','hmuf','« Nous n’avons pas créé le ciel, la terre et ce qui est entre eux par jeu. » Un pluriel, mais un seul mot : c’est cela, مُفْرَدٌ, ici.','كَلِمَةٌ وَاحِدَةٌ، وَإِنْ كَانَتْ جَمْعًا.'),
   T18('4:142',['وَإِذَا','قَامُوا','إِلَى','الصَّلَاةِ','قَامُوا','كُسَالَىٰ'],5,...TAPH,'« Et quand ils se lèvent pour la prière, ils se lèvent paresseusement. » La fatḥa est supposée sur l’alif.','«كُسَالَىٰ» حَالٌ مِنَ الْوَاوِ، وَالْفَتْحَةُ مُقَدَّرَةٌ.'),
   T18('12:16',['وَجَاءُوا','أَبَاهُمْ','عِشَاءً','يَبْكُونَ'],3,...TAPH,'« Et ils vinrent à leur père, le soir, en pleurant. » عِشَاءً est au نَصْبٌ, mais il dit <b>quand</b>. L’état est dit par le verbe.','الْحَالُ جُمْلَةُ «يَبْكُونَ»، وَ«عِشَاءً» ظَرْفُ زَمَانٍ.'),
