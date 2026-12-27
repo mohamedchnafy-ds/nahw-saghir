@@ -86,6 +86,13 @@ const CATS = {
   vmus:   {ar:'فِعْلٌ فَاعِلُهُ مُسْتَتِرٌ',  fr:'Verbe au sujet caché',     col:'fiil'},
   fail:   {ar:'فَاعِلٌ',               fr:'Sujet du verbe',           col:'raf'},
   nfail:  {ar:'لَيْسَ فَاعِلًا',          fr:'Pas le sujet',             col:'oth'},
+  vact:   {ar:'مَبْنِيٌّ لِلْمَعْلُومِ',   fr:'Verbe actif',              col:'fiil'},
+  vpas:   {ar:'مَبْنِيٌّ لِلْمَجْهُولِ',   fr:'Verbe passif',             col:'nak'},
+  naib:   {ar:'نَائِبُ فَاعِلٍ',         fr:'Remplaçant du sujet',      col:'raf'},
+  mafb:   {ar:'مَفْعُولٌ بِهِ',          fr:'Complément du verbe',      col:'nasb'},
+  nzah:   {ar:'نَائِبُ فَاعِلٍ · اسْمٌ ظَاهِرٌ',  sar:'اسْمٌ ظَاهِرٌ',  fr:'Remplaçant · nom visible',  sfr:'Un nom visible',        col:'raf'},
+  nmut:   {ar:'نَائِبُ فَاعِلٍ · ضَمِيرٌ مُتَّصِلٌ', sar:'ضَمِيرٌ مُتَّصِلٌ', fr:'Remplaçant · pronom collé', sfr:'Un pronom collé au verbe', col:'mar'},
+  nmus:   {ar:'نَائِبُ فَاعِلٍ · ضَمِيرٌ مُسْتَتِرٌ', sar:'ضَمِيرٌ مُسْتَتِرٌ', fr:'Remplaçant · pronom caché', sfr:'Un pronom caché',       col:'mab'},
   reste:  {ar:'كَلِمَةٌ أُخْرَى',         fr:'Autre mot',                col:'oth'},
   none:   {ar:'لَا حُكْمَ لَهُ',  fr:'Aucun حُكْمٌ',         col:'oth'}
 };
@@ -99,7 +106,10 @@ const SETS = {
   alama:['szah','smuq','sfar'],
   khat:['kqabl','kmurab','kmabni'],
   fail:['fail','nfail'],
-  fsorte:['fzah','fmut','fmus']
+  fsorte:['fzah','fmut','fmus'],
+  voix:['vact','vpas'],
+  role:['fail','naib','mafb'],
+  nsorte:['nzah','nmut','nmus']
 };
 const SET_PROMPT = {
   fam:{fr:'Quelle est la famille du mot souligné ?', ar:'مَا قِسْمُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
@@ -110,10 +120,13 @@ const SET_PROMPT = {
   alama:{fr:'Quelle sorte de signe porte le mot souligné ?', ar:'مَا نَوْعُ عَلَامَةِ الْإِعْرَابِ فِي الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
   khat:{fr:'De quel côté de la ligne de l’iʿrâb se place le mot souligné ?', ar:'أَيْنَ تَقَعُ الْكَلِمَةُ الْمُشَارُ إِلَيْهَا مِنْ خَطِّ الْإِعْرَابِ؟'},
   fail:{fr:'Le mot souligné est-il le الْفَاعِلُ (le sujet du verbe) ?', ar:'هَلِ الْكَلِمَةُ الْمُشَارُ إِلَيْهَا فَاعِلٌ؟'},
-  fsorte:{fr:'Où est le sujet du verbe souligné ?', ar:'مَا نَوْعُ فَاعِلِ الْفِعْلِ الْمُشَارِ إِلَيْهِ؟'}
+  fsorte:{fr:'Où est le sujet du verbe souligné ?', ar:'مَا نَوْعُ فَاعِلِ الْفِعْلِ الْمُشَارِ إِلَيْهِ؟'},
+  voix:{fr:'Le verbe souligné est-il actif ou passif ?', ar:'هَلِ الْفِعْلُ الْمُشَارُ إِلَيْهِ مَبْنِيٌّ لِلْمَعْلُومِ أَمْ لِلْمَجْهُولِ؟'},
+  role:{fr:'Quel est le rôle du mot souligné ?', ar:'مَا مَوْقِعُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
+  nsorte:{fr:'Où est le نَائِبُ الْفَاعِلِ du verbe souligné ?', ar:'مَا نَوْعُ نَائِبِ فَاعِلِ الْفِعْلِ الْمُشَارِ إِلَيْهِ؟'}
 };
 
-const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',4:'النِّسَاء',5:'الْمَائِدَة',7:'الْأَعْرَاف',9:'التَّوْبَة',11:'هُود',12:'يُوسُف',16:'النَّحْل',17:'الْإِسْرَاء',18:'الْكَهْف',19:'مَرْيَم',20:'طه',22:'الْحَجّ',23:'الْمُؤْمِنُون',28:'الْقَصَص',29:'الْعَنْكَبُوت',30:'الرُّوم',33:'الْأَحْزَاب',35:'فَاطِر',48:'الْفَتْح',53:'النَّجْم',54:'الْقَمَر',55:'الرَّحْمَٰن',59:'الْحَشْر',63:'الْمُنَافِقُون',64:'التَّغَابُن',67:'الْمُلْك',68:'الْقَلَم',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',75:'الْقِيَامَة',78:'النَّبَأ',81:'التَّكْوِير',82:'الِانْفِطَار',84:'الِانْشِقَاق',87:'الْأَعْلَى',89:'الْفَجْر',90:'الْبَلَد',92:'اللَّيْل',93:'الضُّحَى',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',98:'الْبَيِّنَة',99:'الزَّلْزَلَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق',114:'النَّاس'};
+const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',3:'آلِ عِمْرَان',4:'النِّسَاء',5:'الْمَائِدَة',6:'الْأَنْعَام',7:'الْأَعْرَاف',8:'الْأَنْفَال',9:'التَّوْبَة',11:'هُود',12:'يُوسُف',13:'الرَّعْد',16:'النَّحْل',17:'الْإِسْرَاء',18:'الْكَهْف',19:'مَرْيَم',20:'طه',21:'الْأَنْبِيَاء',22:'الْحَجّ',23:'الْمُؤْمِنُون',26:'الشُّعَرَاء',28:'الْقَصَص',29:'الْعَنْكَبُوت',30:'الرُّوم',33:'الْأَحْزَاب',35:'فَاطِر',39:'الزُّمَر',42:'الشُّورَى',48:'الْفَتْح',53:'النَّجْم',54:'الْقَمَر',55:'الرَّحْمَٰن',59:'الْحَشْر',63:'الْمُنَافِقُون',64:'التَّغَابُن',67:'الْمُلْك',68:'الْقَلَم',69:'الْحَاقَّة',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',75:'الْقِيَامَة',78:'النَّبَأ',81:'التَّكْوِير',82:'الِانْفِطَار',84:'الِانْشِقَاق',86:'الطَّارِق',87:'الْأَعْلَى',88:'الْغَاشِيَة',89:'الْفَجْر',90:'الْبَلَد',92:'اللَّيْل',93:'الضُّحَى',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',98:'الْبَيِّنَة',99:'الزَّلْزَلَة',100:'الْعَادِيَات',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق',114:'النَّاس'};
 const refTag = r => { const [s,v] = r.split(':'); return `<span class="ref">${T(`Coran ${s}:${v}`, `${SURA[s]} · ${AN(v)}`)}</span>`; };
 
 /* =====================================================================
@@ -325,13 +338,13 @@ const SIG_LEGEND = () => `<div class="sig-legend">
    Chaque analyse a trois piliers. Avant la ligne : Q(type, construction).
    Après la ligne : U(rôle, état, signe) pour un mot déclinable, X(rôle, état, construction) pour un mot figé. */
 const IRAB = (() => {
-  const BIN = {suk:['السُّكُونِ','le sukûn'], fat:['الْفَتْحِ','la fatḥa'], dam:['الضَّمِّ','la ḍamma'], kas:['الْكَسْرِ','la kasra'], fatq:['الْفَتْحِ الْمُقَدَّرِ','la fatḥa supposée'], ill:['حَذْفِ حَرْفِ الْعِلَّةِ','la chute de la lettre faible']};
-  const SGN = {damma:['الضَّمَّةُ','la ḍamma'], dammaq:['الضَّمَّةُ الْمُقَدَّرَةُ','la ḍamma supposée'], fatha:['الْفَتْحَةُ','la fatḥa'], kasra:['الْكَسْرَةُ','la kasra'], sukun:['السُّكُونُ','le sukûn'],
+  const BIN = {suk:['السُّكُونِ','le sukûn'], fat:['الْفَتْحِ','la fatḥa'], dam:['الضَّمِّ','la ḍamma'], kas:['الْكَسْرِ','la kasra'], fatq:['الْفَتْحِ الْمُقَدَّرِ','la fatḥa supposée'], nn:['حَذْفِ النُّونِ','la chute du ن'], ill:['حَذْفِ حَرْفِ الْعِلَّةِ','la chute de la lettre faible']};
+  const SGN = {damma:['الضَّمَّةُ','la ḍamma'], dammaq:['الضَّمَّةُ الْمُقَدَّرَةُ','la ḍamma supposée'], fatha:['الْفَتْحَةُ','la fatḥa'], kasra:['الْكَسْرَةُ','la kasra'], kasraq:['الْكَسْرَةُ الْمُقَدَّرَةُ','la kasra supposée'], sukun:['السُّكُونُ','le sukûn'],
     waw:['الْوَاوُ','le و'], alif:['الْأَلِفُ','l’alif'], ya:['الْيَاءُ','le ي'], nun:['ثُبُوتُ النُّونِ','le ن qui reste'], nonun:['حَذْفُ النُّونِ','le ن qui tombe']};
   const ST = {raf:['مَرْفُوعٌ','رَفْعِهِ','رَفْعٍ'], nasb:['مَنْصُوبٌ','نَصْبِهِ','نَصْبٍ'], jarr:['مَجْرُورٌ','جَرِّهِ','جَرٍّ'], jazm:['مَجْزُومٌ','جَزْمِهِ','جَزْمٍ']};
-  const TYP = {harf:['حَرْفٌ','particule'], madi:['فِعْلٌ مَاضٍ','verbe au passé'], amr:['فِعْلُ أَمْرٍ','verbe à l’impératif']};
-  const ROLE = {mud:['فِعْلٌ مُضَارِعٌ','verbe مُضَارِعٌ'], mub:['مُبْتَدَأٌ','mot qui ouvre la phrase nominale'], fail:['فَاعِلٌ','sujet du verbe'], maf:['مَفْعُولٌ بِهِ','complément du verbe'],
-    majr:['اسْمٌ','nom après une préposition'], pron:['ضَمِيرٌ','pronom après une préposition'], mdf:['مُضَافٌ إِلَيْهِ','complément du nom'], inna:['اسْمُ إِنَّ','nom de إِنَّ'], nat:['نَعْتٌ','qualificatif'], atf:['مَعْطُوفٌ','coordonné'], bad:['بَدَلٌ','mot qui précise le précédent'], zar:['ظَرْفُ زَمَانٍ','indication de temps'], hal:['حَالٌ','état au moment de l’action']};
+  const TYP = {harf:['حَرْفٌ','particule'], madi:['فِعْلٌ مَاضٍ','verbe au passé'], madip:['فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ','verbe au passé, passif'], amr:['فِعْلُ أَمْرٍ','verbe à l’impératif']};
+  const ROLE = {mud:['فِعْلٌ مُضَارِعٌ','verbe مُضَارِعٌ'], mudp:['فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ','verbe مُضَارِعٌ passif'], mub:['مُبْتَدَأٌ','mot qui ouvre la phrase nominale'], fail:['فَاعِلٌ','sujet du verbe'], naib:['نَائِبُ فَاعِلٍ','remplaçant du sujet'], maf:['مَفْعُولٌ بِهِ','complément du verbe'],
+    majr:['اسْمٌ','nom après une préposition'], pron:['ضَمِيرٌ','pronom après une préposition'], mdf:['مُضَافٌ إِلَيْهِ','complément du nom'], inna:['اسْمُ إِنَّ','nom de إِنَّ'], nat:['نَعْتٌ','qualificatif'], atf:['مَعْطُوفٌ','coordonné'], bad:['بَدَلٌ','mot qui précise le précédent'], zar:['ظَرْفُ زَمَانٍ','indication de temps'], mtl:['مَفْعُولٌ مُطْلَقٌ','nom tiré du verbe, qui le renforce'], hal:['حَالٌ','état au moment de l’action']};
   const MAJ = s => s.charAt(0).toUpperCase() + s.slice(1);
   const Q = (t, b) => ({c:'kqabl', p:[TYP[t][0], `مَبْنِيٌّ عَلَى ${BIN[b][0]}`, 'لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ'], fr:`${MAJ(TYP[t][1])}, ${t==='harf'?'figée':'figé'} sur ${BIN[b][1]}, aucun état.`});
   const byPrep = r => r==='majr' || r==='pron' ? ' بِحَرْفِ الْجَرِّ' : '';

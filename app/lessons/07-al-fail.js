@@ -1,9 +1,9 @@
 /* lessons/07-al-fail.js
-   Leçon 7 — الْفَاعِلُ (livre p. 18 · PDF p. 29)
+   Leçon 7 — الْفَاعِلُ (livre p. 18-19 · PDF p. 29-31)
    Chargé après js/core.js et avant js/app.js. Le contenu reste privé à ce bloc ;
    seule la leçon est enregistrée avec registerLesson(). Voir docs/guide-lecon.md.
-   Le livre donne : les deux formes de la phrase verbale, la définition, la question « qui a fait ? » et le رَفْعٌ.
-   Les trois visages du فَاعِلٌ et l'accord du verbe sont des compléments, annoncés comme tels à l'écran 5 et à l'écran 7. */
+   Le livre donne : les deux formes de la phrase verbale, la définition, la question « qui a fait ? », le رَفْعٌ et les trois visages.
+   L'accord du verbe est un complément, annoncé comme tel à l'écran 7. */
 (function(){
 const L7 = { id:'l7', idx:6, title:{fr:'Le sujet du verbe', ar:'الْفَاعِلُ'}, titleAr:'الْفَاعِلُ',
   labName:{fr:'L’enquête', ar:'التَّحْقِيقُ'},
@@ -100,7 +100,7 @@ L7.prof = [
   () => `${K2()}
     <h1>${T('Il a trois visages','لِلْفَاعِلِ ثَلَاثُ صُوَرٍ')}</h1>
     <div class="prof">${PROF()}
-      <p>${T('Un petit complément au livre, indispensable pour lire le Coran : un verbe actif a toujours un sujet, mais tu ne le vois pas toujours. Cherche dans cet ordre.','زِيَادَةٌ عَلَى مَا فِي الْكِتَابِ تَنْفَعُكَ فِي قِرَاءَةِ الْقُرْآنِ: لَا بُدَّ لِلْفِعْلِ مِنْ فَاعِلٍ، وَإِنْ لَمْ تَرَهُ.')}</p>
+      <p>${T('Un verbe actif a toujours un sujet, mais tu ne le vois pas toujours. Cherche dans cet ordre.','لَا بُدَّ لِلْفِعْلِ مِنْ فَاعِلٍ، وَإِنْ لَمْ تَرَهُ. فَابْحَثْ عَنْهُ بِهَذَا التَّرْتِيبِ.')}</p>
     </div>
     <div class="glue">
       ${[['fzah','99:3',['وَقَالَ الْإِنْسَانُ','99:3'],{fr:'Un nom après le verbe : on le lit.',ar:'اسْمٌ يُذْكَرُ بَعْدَ الْفِعْلِ.'}],
@@ -126,8 +126,8 @@ L7.prof = [
   () => `${K2()}
     <h1>${T('Le verbe reste au singulier','الْفِعْلُ يَبْقَى مُفْرَدًا')}</h1>
     <div class="prof">${PROF()}
-      <p>${T('Autre complément utile. Quand le sujet est un <b>nom visible</b>, le verbe ne prend pas la marque du duel ni du pluriel. Regarde deux verbes dans le même verset :',
-             'زِيَادَةٌ أُخْرَى: إِذَا كَانَ الْفَاعِلُ <b>اسْمًا ظَاهِرًا</b> بَقِيَ الْفِعْلُ مُفْرَدًا، وَإِنْ كَانَ الْفَاعِلُ مُثَنًّى أَوْ جَمْعًا.')}</p>
+      <p>${T('Un complément utile au livre. Quand le sujet est un <b>nom visible</b>, le verbe ne prend pas la marque du duel ni du pluriel. Regarde deux verbes dans le même verset :',
+             'زِيَادَةٌ عَلَى مَا فِي الْكِتَابِ: إِذَا كَانَ الْفَاعِلُ <b>اسْمًا ظَاهِرًا</b> بَقِيَ الْفِعْلُ مُفْرَدًا، وَإِنْ كَانَ الْفَاعِلُ مُثَنًّى أَوْ جَمْعًا.')}</p>
     </div>
     ${SENT([['جَاءَكَ','63:1','fiil','مُفْرَدٌ'],['الْمُنَافِقُونَ','63:1','raf',FA],['قَالُوا','63:1','mar','فِعْلٌ + و']],'Quand les hypocrites viennent à toi, ils disent…')}
     <div class="note">${T(`${ar('جَاءَ')} est au singulier, car son sujet pluriel est écrit juste après. ${ar('قَالُوا')} n’a pas de nom après lui : c’est son ${ar('و')} qui est le sujet. Un verbe n’a qu’un seul ${ar('فَاعِلٌ')}.`,

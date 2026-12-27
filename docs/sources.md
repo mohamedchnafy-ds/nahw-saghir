@@ -31,6 +31,13 @@ Versets ajoutés : 2:124 · 2:251 · 4:28 · 5:23 · 12:16 · 12:36 · 12:94 · 
 93:3 · 93:5 · 96:5 · 98:4 · 99:2 · 99:3 · 110:2. Même réserve : analyse à comparer au Corpus (`corpus:false`).
 12:36 : `السِّجْنَ` n'est pas analysé dans l'app (complément du verbe ou de lieu, avis partagés) ; seul le sujet `فَتَيَانِ` est demandé.
 
+## Leçon 8
+Versets ajoutés : 2:183 · 2:210 · 3:3 · 3:65 · 3:90 · 3:169 · 4:48 · 6:14 · 7:204 · 8:2 · 8:31 · 8:38 · 9:111 · 13:35 · 16:20 · 16:98 ·
+16:112 · 19:33 · 21:23 · 21:37 · 22:73 · 26:90 · 28:44 · 28:59 · 28:78 · 30:2 · 39:12 · 39:71 · 42:25 · 54:11 · 55:41 · 69:14 ·
+81:9 · 86:5 · 86:9 · 88:17 · 88:18 · 96:2 · 98:5 · 99:1 · 100:9 · 100:10. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Atelier : chaque passage actif est relié à un passage passif du même verbe, tous deux cités tels quels.
+81:1 et 81:8 (nom entre `إِذَا` et un verbe passif) sont évités ici : l'analyse de ce nom est discutée.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.

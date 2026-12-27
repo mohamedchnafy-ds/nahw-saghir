@@ -668,3 +668,16 @@ body.l-ar .khat small{direction:rtl;font-size:14px}
 .enq button.on{border-color:var(--c);background:var(--cb);color:var(--c);opacity:1}
 .enq button:disabled{cursor:default}
 td.fam small{display:block;font-family:var(--f-body);font-weight:400}
+
+/* ---------- Leçon 8 : de l'actif au passif ---------- */
+.voix{display:grid;gap:8px;margin-top:12px}
+.vx{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:6px;direction:rtl;animation:drop .45s ease backwards;animation-delay:calc(var(--i)*.5s)}
+.vx > div{background:var(--card);border:1px solid var(--line);border-bottom:4px solid var(--c);border-radius:12px;padding:4px 6px 8px;text-align:center;min-width:0}
+.vx > i{font-style:normal;text-align:center;color:var(--muted)}
+.vx span[lang="ar"]{display:block;font-family:var(--f-ar);font-size:30px;line-height:1.7}
+.vx b{color:var(--c);font-weight:inherit}
+.vx small{display:block;font-size:13px;color:var(--muted);direction:ltr}
+/* Jamais barré : ce mot est parfois le nom d'Allah. */
+.enq button.gone{opacity:1;border-style:dashed;color:var(--muted)}
+.enq button.todo{border-style:dashed;color:var(--muted)}
+.vx-down{font-size:22px;line-height:1.2;color:var(--muted)}
