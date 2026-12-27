@@ -51,4 +51,5 @@ Catégories existantes dans `CATS` : `ism`, `fiil`, `madi`, `mudari`, `amr`, `ha
 Analyses en trois piliers (leçon 6 et suivantes) : l'objet `IRAB` de `core.js` fabrique les formules
 (`Q`, `U`, `X`) et leur affichage (`phrase`, `line`, `CARDS`) ; ajouter un rôle dans `ROLE` si besoin.
 Un mot du verset n'est jamais barré à l'écran : ce peut être le nom d'Allah (utiliser un cadre pointillé, `.gone`).
+Phrase d'école, hors Coran : référence `null` à la place de `'S:V'` ; `refTag(null)` affiche « Hors Coran ».
 Jeux de réponses `SETS` : `fam` (5 familles), `nm` (نكرة/معرفة), `type` (6 types de معرفة).

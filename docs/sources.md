@@ -123,6 +123,19 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 2:19 : `مِنَ الصَّوَاعِقِ` est compris comme une cause ; 17:59 : le `بِـ` de `بِالْآيَاتِ` est traité comme une préposition ordinaire ;
 - 76:9 : `إِنَّمَا` est analysé comme un seul mot ; 79:33 : l'action est cherchée dans les versets 79:30 à 79:32.
 
+## Leçon 16
+Versets ajoutés : 10:71 · 12:14 · 34:10 · 59:9 · 67:2 (autre passage) · 73:11 · 75:9 · 78:38 · 92:1 · 93:1 · 95:1. Texte contrôlé par `tools/check_coran.py`.
+Les 12 passages de l'étape 4 ont été comparés au Quranic Arabic Corpus le 27/12/2026 (pages lues avec l'outil WebFetch, qui y accède alors que `curl` est bloqué).
+Écarts avec le Corpus : `مَعَ` y est une préposition (2:43), l'app dit ظَرْفُ مَكَانٍ et signale l'autre avis ; en 59:9, 34:10 et 73:11 il lit وَاوُ الْعَطْفِ,
+en 10:71 وَاوُ الْمَعِيَّةِ ; il donne `تَبَوَّءُوا` (59:9) comme un impératif, l'app comme un verbe au passé.
+Hors Coran : les exemples de la règle sont des phrases d'école écrites pour l'app (pas celles du livre), marquées « Hors Coran » à l'écran, car chaque verset cité pour ce chapitre a plusieurs analyses.
+Choix d'analyse, à montrer au professeur qui relira :
+- 10:71, 59:9, 34:10, 73:11 : مَفْعُولٌ مَعَهُ, avec l'autre lecture donnée à l'élève à chaque fois ; les questions sur ces versets ne demandent jamais de trancher ;
+- les autres `وَ`, la paire `الْجَيْشُ` / `الْجَيْشَ`, les signes et la comparaison avec `مَعَ` sont ajoutés au livre ;
+- « بِلَا قَصْدٍ » (seconde sorte du livre) est illustré par un nourrisson et des animaux ;
+- 20:42 : `أَنْتَ` est تَوْكِيدٌ du sujet caché, `أَخُو` est مَعْطُوفٌ sur ce sujet ;
+- 4:43, 12:14 : la phrase après `وَ` est حَالٌ ; 95:1 : le premier `وَ` jure, le second relie.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.

@@ -123,6 +123,9 @@ body.l-ar .prof .ar{font-size:1.15em}
 .ref{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-bg);border-radius:999px;padding:2px 10px;font-style:normal}
 body.l-ar .ref{font-size:14px}
 .ref::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+/* Phrase d'école, hors Coran : pas de doré, réservé au Coran */
+.ref.hc{color:var(--muted);background:var(--soft)}
+.ref.hc::before{background:var(--muted)}
 
 /* Phrase animée */
 .sentence{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;padding:22px 8px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
