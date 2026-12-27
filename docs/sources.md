@@ -309,6 +309,22 @@ Choix d'analyse, à montrer au professeur qui relira :
 - `ذَٰلِكَ` (25:15) : figé sur le sukûn de `ذَا` ;
 - deux verbes au passé ou à l'impératif : l'app dit que le `وَ` ou le `فَ` relie deux phrases.
 
+## Leçon 26
+Versets ajoutés : 2:29 · 2:31 · 3:28 · 3:119 · 3:154 · 6:149 · 8:39 · 9:33 · 10:99 · 11:119 · 11:123 · 12:93 · 15:39 · 16:35 · 19:95 · 20:56 · 21:54 · 22:27 · 26:37 · 28:39 · 33:51 · 36:36 · 37:134 · 38:73 · 43:12 · 45:28 · 55:26 · 56:10 · 56:26 · 86:17 · 88:21 · 89:21. Texte contrôlé par `tools/check_coran.py`. `أَحَدُهُمَا أَوْ كِلَاهُمَا` (17:23), cité dans une note, a été relu à la main dans le même texte.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages :
+- livres d'iʿrâb de quranpedia.net (pour la sourate 3, l'adresse est `aal-imran`), analyse du mot étudié écrite en toutes lettres : 2:29, 2:31, 2:35, 2:60, 3:28, 3:119, 3:154, 5:24, 6:146, 6:149, 8:39, 9:33, 10:99, 11:119, 11:123, 12:93, 15:30, 15:39, 16:35, 17:23, 18:33, 19:95, 20:56, 21:54, 22:2, 22:27, 23:36, 26:37, 28:39, 33:51, 36:36, 37:134, 43:12, 45:28, 54:42, 55:26, 56:10, 56:26, 86:17, 88:21, 89:21, 94:6 ;
+- `wordbyword.jsp` du Quranic Arabic Corpus, nature et cas : 3:28, 3:154. Les autres versets n'ont pas été comparés au Corpus.
+Non comparé : 38:73, même texte que 15:30. Seul le mot étudié a été comparé partout ; les autres mots des versets de l'étape 4 l'ont été quand la page les donnait.
+Écarts : pour `كُلُّهُمْ` (15:30), la page prête à un livre « مرفوع بالواو », ce qui vaut pour `أَجْمَعُونَ` ; l'app dit la ḍamma. Pour `أَجْمَعِينَ` (11:119), le tableau du site dit « منصوب », les livres « مجرور ».
+Autres analyses signalées à l'élève : 3:154 (`بَدَلٌ`, et la lecture `كُلُّهُ`), 15:39 (حَالٌ admis par un livre), 17:23, 23:36 (`لِـ` et `مَا`), 33:51 (lecture au نَصْبٌ), 56:10, 56:26 (premier `سَلَامًا`), 86:17 (`رُوَيْدًا`), 89:21, 94:6.
+Non signalées, car la question ne porte pas dessus : 8:39 (`يَكُونَ` complet ou incomplet), 37:134 (`أَهْلَهُ`, مَعْطُوفٌ ou مَفْعُولٌ مَعَهُ), 45:28 (`جَاثِيَةً`), 3:28 (mot sous-entendu devant `نَفْسَهُ`, ou préposition retirée).
+Écartés : 21:77 (`أَجْمَعِينَ`, un livre dit d'abord حَالٌ), 26:95 (mot renforcé discuté), 7:27 (de même pour `هُوَ`), 78:5 (les livres consultés disent مَعْطُوفٌ), 89:22 (surtout حَالٌ), 14:34 (`مِنْ` et `كُلِّ` discutés).
+Hors Coran : les phrases de l'atelier 1, celles de `نَفْسٌ`, `كِلْتَا` et du verbe répété, et quatre questions, écrites pour l'app, pas les exemples du livre. Pour `نَفْسٌ`, `عَيْنٌ`, `كِلَا`, `كِلْتَا` et `جَمِيعٌ`, nous n'avons pas trouvé de verset sans discussion.
+Choix d'analyse, à montrer au professeur qui relira :
+- le pronom de rappel, les signes de `كِلَا` et `أَجْمَعُونَ`, le pronom séparé qui renforce, la phrase répétée, les sosies et les répétitions discutées sont ajoutés au livre ; la répétition d'un verbe vient de sa remarque p. 32 ;
+- `أَنْتَ`, `هُوَ`, `نَحْنُ` sont dits تَوْكِيدٌ sans préciser la sorte ;
+- `أَمْهِلْهُمْ` (86:17) : la phrase renforce la précédente ; certains livres la disent aussi مُسْتَأْنَفَةٌ.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
