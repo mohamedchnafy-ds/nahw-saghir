@@ -376,6 +376,20 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 17:7 : les deux verbes au passé sont dits « en position de جَزْمٌ » ; un des livres dit que la phrase de réponse n'a pas de position ;
 - la réponse introduite par `فَ` est dite « en position de جَزْمٌ ».
 
+## Leçon 30
+Versets cités : 1:5 · 2:9 · 2:24 · 2:26 · 2:144 · 2:185 · 2:216 · 2:228 · 2:233 · 2:237 · 3:129 · 9:15 · 9:78 · 10:25 · 10:99 · 11:73 · 12:32 · 12:33 · 13:39 · 16:20 · 17:9 · 17:37 · 19:90 · 20:46 · 20:63 · 21:23 · 22:5 · 22:37 · 22:73 · 24:60 · 27:33 · 28:23 · 28:25 · 33:18 · 33:33 · 35:28 · 39:9 · 39:53 · 48:2 · 48:14 · 49:12 · 55:6 · 55:41 · 55:50 · 56:65 · 56:70 · 61:8 · 67:14 · 72:19 · 78:4 · 80:8 · 82:12 · 83:13 · 83:34 · 87:6 · 89:4 · 90:5 · 92:21 · 93:5 · 96:6 · 96:9 · 96:14 · 96:17 · 96:19 · 104:4 · 107:6 · 109:2 · 113:1 · 114:5 (certains déjà cités dans d'autres leçons). Texte contrôlé par `tools/check_coran.py`.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages :
+- livres d'iʿrâb de quranpedia.net, verbe étudié : 1:5, 2:228, 2:237, 9:15, 9:78, 10:25, 11:73, 12:32, 12:33, 19:90, 22:5, 24:60, 27:33, 48:14, 55:6, 55:41, 78:4, 80:8, 82:12, 87:6, 89:4, 93:5, 96:6, 96:9, 104:4, 109:2 ;
+- `wordbyword.jsp` du Quranic Arabic Corpus, nature et mode : 2:9, 2:26, 2:144, 2:185, 2:216, 2:233, 10:99, 13:39, 17:9, 20:46, 20:63, 21:23, 22:37, 28:23, 28:25, 33:18, 33:33, 35:28, 39:9, 39:53, 49:12, 56:65, 61:8, 67:14, 72:19, 83:13, 83:34, 87:13 (non retenu), 90:5, 92:21, 96:19. Le Corpus ne nomme que le نَصْبٌ et le جَزْمٌ : un verbe sans mention est au رَفْعٌ.
+Non comparés pour cette leçon : 3:129, 16:20, 55:50, 56:70, 96:17, 107:6, 113:1, 114:5 (fin écrite sans ambiguïté, analyse déduite) ; 2:24, 17:37, 22:73, 48:2, 96:14 (leçons 28 et 29). Dans l'étape 4, les mots autres que le verbe ne l'ont été que quand la page les donnait.
+Écarts avec les sites, laissés tels quels : le Corpus dit `يَخْشَى` (35:28) au نَصْبٌ, `امْرَأَتَيْنِ` (28:23) au رَفْعٌ, et prend le `نَ` de `يَرْجُونَ` (24:60) et de `يَدْعُونَنِي` (12:33) pour un masculin ; الجدول y voit un verbe figé avec le pronom نَ. Les étiquettes automatiques de quranpedia disent مَرْفُوعٌ les verbes figés (2:228, 2:237, 104:4, 12:32) ; les livres disent مَبْنِيٌّ.
+Autres analyses signalées à l'élève : 87:6 (`لَا` négation ou interdiction ; rôle du `فَ`) ; 22:5 (lecture au نَصْبٌ) ; 82:12 et 109:2 (`مَا` nom ou particule) ; 55:6 (sens de `النَّجْمُ`) ; 93:5 (nom du `لَ`, rôle du `وَ`) ; 2:228 (rôle du `وَ`) ; 96:9 (second complément de `أَرَأَيْتَ`).
+Non signalées : 9:15 (lecture au نَصْبٌ rapportée par العكبري) ; 82:12 (la phrase est نَعْتٌ ou حَالٌ) ; 55:41 (rattachement de `بِسِيمَاهُمْ`) ; 1:5 (`إِيَّاكَ` en un ou deux morceaux) ; 104:4 (certains livres ne donnent pas de position au verbe figé).
+Hors Coran : les phrases de l'atelier 1 et quatre questions, écrites pour l'app, pas les exemples du livre.
+Choix d'analyse, à montrer au professeur qui relira :
+- le livre donne la règle et trois exemples ; les mots sans effet, `لَوْ` et `إِذَا`, les verbes figés, les pièges et le bilan des trois états sont ajoutés, les signes reprennent la leçon 5 ;
+- le verbe figé par نُونُ التَّوْكِيدِ est dit « en position de رَفْعٌ » (comme الجدول).
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
