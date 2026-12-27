@@ -168,6 +168,24 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 69:14, 4:102 : `وَاحِدَةً` est un نَعْتٌ, et le service retenu est le nombre ;
 - 48:18 : `فَتْحًا` est second complément de `أَثَابَ` ; 11:102 : `أَخْذُ` est مُبْتَدَأٌ placé après son خَبَرٌ.
 
+## Leçon 18
+Versets ajoutés : 2:36 · 2:238 · 3:96 · 3:191 · 4:76 · 4:142 · 6:126 · 7:150 · 11:48 · 12:100 · 14:33 · 15:46 · 19:52 · 20:86 · 21:16 · 21:87 · 25:48 · 27:10 · 27:19 · 28:18 · 28:21 · 28:79 · 33:45 · 36:20 · 36:61 · 39:68 · 40:28 · 50:9 · 62:11 · 66:6 · 68:30 · 78:18 · 80:8 · 80:9 · 83:31 · 84:9 · 84:13 · 89:28 · 99:6 · 111:5. Texte contrôlé par `tools/check_coran.py`.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages :
+- commentaire d'iʿrâb du Quranic Arabic Corpus (`grammar.jsp`), le mot étudié y est nommé, en accord avec l'app : 2:36, 2:238, 3:96, 3:191, 4:28, 4:43, 4:142, 6:126, 11:48, 12:16, 12:100, 14:33, 15:46, 19:52, 20:86, 21:16, 27:10, 27:19, 28:79, 33:45, 36:20, 62:11, 66:6, 68:30, 78:18, 80:8, 80:9, 83:31, 84:9, 89:28, 99:6, 111:5 ;
+- `wordbyword.jsp`, nature et cas seulement : 2:126, 3:39 (وَاوُ الْحَالِ), 4:76, 25:48, 50:9 ;
+- livres d'iʿrâb de quranpedia.net : 6:126, 21:87, 28:18, 28:21.
+Rôle du mot non confirmé par ces sources (page muette, ou non consultée pour cette leçon) : 1:6, 7:150 (même tournure que 20:86), 18:36, 36:61, 39:68, 40:28 (`مُؤْمِنٌ`) ; 32:16 a été vu à la leçon 15 ; 84:13 et 4:76 : `خَبَرُ كَانَ` n'y est pas écrit en toutes lettres.
+Hors Coran : trois phrases d'école écrites pour l'app (atelier 1), pas celles du livre.
+Choix d'analyse, à montrer au professeur qui relira :
+- les signes du نَصْبٌ, le حَالٌ sans verbe de 6:126 (dit مُؤَكِّدَةٌ), les « sosies » (خَبَرُ كَانَ, second complément de ظَنَّ) et le nom d'action (32:16) sont ajoutés au livre ;
+- la quasi-phrase est dite elle-même `حَالٌ` ou `نَعْتٌ`, comme dans le livre ; le Corpus la rattache à un mot sous-entendu (28:79, 15:46, 11:48, 111:5) ;
+- 28:21 : `يَتَرَقَّبُ` est un second حَالٌ ; la citation s'arrête avant, pour n'avoir qu'une réponse ;
+- 27:10 : `مُدْبِرًا` est dit حَالٌ مُؤَكِّدَةٌ par le Corpus ; l'app dit seulement حَالٌ ;
+- 3:39 : le porteur est le pronom de `نَادَتْهُ` ; `يُصَلِّي` est un second خَبَرٌ ;
+- 3:191 : `وَعَلَىٰ جُنُوبِهِمْ` est relié au premier حَالٌ ; le Corpus dit `قُعُودًا` nom verbal, l'app pluriel de `قَاعِد` ;
+- 3:96 : le porteur de `مُبَارَكًا` est un pronom sous-entendu, celui de la Maison ;
+- 32:16 `خَوْفًا` : مَفْعُولٌ لَهُ, حَالٌ ou مَفْعُولٌ مُطْلَقٌ, comme à la leçon 15.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
