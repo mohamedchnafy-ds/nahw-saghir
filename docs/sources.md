@@ -359,6 +359,23 @@ Choix d'analyse, à montrer au professeur qui relira :
 - `كَيْ` est dite particule du نَصْبٌ (مَصْدَرِيَّةٌ), sans parler de l'avis qui en fait une préposition ;
 - `نَكُونَ` (6:27) est dit relié à `نُكَذِّبَ`.
 
+## Leçon 29
+Versets ajoutés : 2:106 · 2:144 · 2:148 · 2:186 · 2:197 · 2:233 · 2:255 · 2:272 · 3:160 · 4:78 · 4:123 · 7:132 · 8:19 · 8:29 · 8:73 · 9:18 · 9:40 · 12:22 · 17:7 · 17:37 · 17:110 · 24:22 · 28:77 · 28:88 · 31:18 · 33:32 · 34:9 · 35:16 · 38:8 · 40:60 · 47:7 · 48:2 · 49:11 · 49:14 · 53:28 · 64:11 · 65:2 · 65:3 · 65:7 · 75:16 · 80:23 · 80:24 · 81:26 · 94:1 · 96:14 · 105:2 · 112:3 (certains déjà cités dans d'autres leçons). Texte contrôlé par `tools/check_coran.py`.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages :
+- livres d'iʿrâb de quranpedia.net, verbe ou outil étudié : 2:106, 2:144, 2:148, 2:186, 2:197, 2:233, 2:272, 3:160, 4:78, 4:123, 7:132, 8:29, 8:73, 9:40, 12:22, 17:7, 17:110, 28:77, 33:32, 35:16, 40:60, 47:7, 49:14, 65:2, 80:23, 112:3 ;
+- `wordbyword.jsp` du Quranic Arabic Corpus, nature et mode : 2:197, 2:233, 2:255, 4:78, 7:132, 8:19, 17:110, 24:22, 31:18, 34:9, 35:16, 38:8, 49:11, 53:28, 64:11, 65:3, 75:16, 80:23, 80:24, 81:26, 94:1.
+Non comparés pour cette leçon : 17:37, 96:14, 105:2 (analyse sans difficulté, déduite) ; 9:18, 28:88 (leçon 5), 48:2, 65:7 (leçon 28). Dans l'étape 4, les mots autres que le verbe et son outil ne l'ont été que quand la page les donnait.
+Écarts avec les sites, laissés tels quels : le Corpus dit `تَدْعُوا` (17:110) au نَصْبٌ et le premier `لَا` de 31:18 simple négation (non cité) ; les étiquettes automatiques de quranpedia disent `وَيَأْتِ` (35:16) au رَفْعٌ et `تَفْعَلُوهُ` (8:73) au نَصْبٌ. Les livres de ces pages disent جَزْمٌ.
+Autres analyses signalées à l'élève : خَبَرٌ de `مَنْ` (65:2, 4:123) ; `لَكُمْ` et `لَهُ` après `يَجْعَلْ` (8:29, 65:2) ; `أَيْنَمَا` en un ou deux mots, `تَكُونُوا` complet ou incomplet (4:78) ; `مِنَ الدُّنْيَا` (28:77) ; `فَ` de 2:186.
+Non signalées : 2:106 (`مَا` dite مَصْدَرِيَّةٌ par certains), 8:73 (الكسائي admet `تَكُنْ فِتْنَةً`), 7:132 (rôle de `مَهْمَا`), 2:197 (rattachement de `مِنْ خَيْرٍ`), 112:3 (rôle de la phrase).
+Écarté : 9:40 `إِلَّا تَنْصُرُوهُ` (la réponse est discutée), remplacé par 8:73.
+Pas de verset trouvé avec deux مُضَارِعٌ au جَزْمٌ pour `مَتَى`, `أَيَّانَ`, `أَنَّى`, `حَيْثُمَا`, `إِذْمَا`, `كَيْفَمَا` : phrases « Hors Coran », écrites pour l'app comme celles de l'atelier 1 et des questions, pas les exemples du livre.
+Choix d'analyse, à montrer au professeur qui relira :
+- le livre compte `كَيْفَمَا` parmi les outils du جَزْمٌ ; l'app le suit, et signale que beaucoup de livres ne l'acceptent pas ;
+- le sens des outils, la réponse avec `فَ`, le verbe au passé, `جَوَابُ الطَّلَبِ` (40:60) et les sosies sont ajoutés au livre ; les signes reprennent la leçon 5 ;
+- 17:7 : les deux verbes au passé sont dits « en position de جَزْمٌ » ; un des livres dit que la phrase de réponse n'a pas de position ;
+- la réponse introduite par `فَ` est dite « en position de جَزْمٌ ».
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
