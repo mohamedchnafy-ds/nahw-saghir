@@ -62,6 +62,9 @@ def citations(src):
     # Questions « touche le mot »
     for m in re.finditer(r"k:'tap', ref:'(" + REF + r")', words:\[(.*?)\]", src):
         yield m[1], " ".join(re.findall(r"'([^']*)'", m[2])), m.start()
+    # Même question écrite T23('S:V', [mots], …)
+    for m in re.finditer(r"\bT\d+\('(" + REF + r")',\s*\[(.*?)\]", src):
+        yield m[1], " ".join(re.findall(r"'([^']*)'", m[2])), m.start()
     # Exemples isolés : ['texte','S:V'] ou ['texte','traduction','S:V']
     for m in re.finditer(r"\[(?:\[[^\]]*\],)?" + AR + r",(?:'[^'\u0600-\u06ff]*',)?'(" + REF + r")'", src):
         yield m[2], m[1], m.start()

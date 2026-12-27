@@ -259,6 +259,21 @@ Choix d'analyse, à montrer au professeur qui relira :
 - le `بِـ` de la basmala est une particule du جَرٌّ simple ; le verbe sous-entendu auquel elle se rattache n'est pas abordé ;
 - `أُولَٰئِكَ` : figé sur la kasra, le `كَ` s'adressant à l'auditeur.
 
+## Leçon 23
+Versets ajoutés : 1:4 · 2:46 · 2:49 · 2:196 · 2:226 · 5:27 · 9:2 · 9:61 · 9:120 · 12:9 · 18:60 · 19:2 · 20:12 · 22:10 · 22:35 · 22:78 · 34:33 · 37:38 · 48:26 · 49:3 · 50:19 · 53:15 · 54:27 · 55:17 · 61:5 · 76:21 · 81:19 · 82:17 · 83:7 · 85:4 · 85:15 · 88:1 · 91:13 · 93:6 · 97:2 · 98:6 · 102:5 · 104:6 · 107:3 · 113:5. Texte contrôlé par `tools/check_coran.py`, qui lit maintenant aussi les questions « touche le mot » écrites `T23(…)`.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages :
+- livres d'iʿrâb de quranpedia.net : 1:4, 1:7, 2:46, 2:196, 2:226, 3:185, 5:27, 9:2, 9:120, 12:9, 12:39, 18:60, 19:2, 19:28, 22:10, 22:35, 22:78, 34:33, 37:38, 48:26, 53:15, 54:27, 55:17, 76:21, 81:19, 83:7, 85:4, 91:13, 93:3, 95:8, 97:3, 102:5, 102:7, 104:6, 105:1, 106:3, 111:1 ;
+- `wordbyword.jsp` du Quranic Arabic Corpus, nature et cas : 2:40, 9:61, 20:12, 29:41, 50:19, 61:5, 88:1, 98:6, 107:3, 110:1, 110:2, 1:2, 2:49, 49:3, 82:17, 85:22, 93:6, 94:4, 96:2, 97:2, 99:2, 113:5, 114:4.
+Non comparé : 85:15 (seulement `ذُو الْعَرْشِ`). 97:5 a été vu à la leçon 22. En 85:22, la question porte sur `لَوْحٍ` ; les deux lectures de `مَحْفُوظٍ` ne la touchent pas.
+Sens de l'annexion : شرح ابن عقيل (règle pour choisir ; 2:226 et 34:33 pour `فِي`), شرح ابن الناظم (2:196, 2:226, 12:39, 34:33 pour `فِي`, avis de « certains savants »), et l'étude de عضيمة sur jamharah.net (76:21 pour `مِنْ`). Le sens `لِـ` de 91:13 est notre application de la règle d'Ibn ʿAqîl.
+Écarts : le Corpus et le tableau de quranpedia étiquettent `الْمَشْرِقَيْنِ` (55:17) « مرفوع » ; les livres et la forme en ـَيْنِ donnent مُضَافٌ إِلَيْهِ مَجْرُورٌ. En 5:27, 9:2 et 2:46, la chute du ن vient de l'annexion (livre collectif) ; Ibn an-Naḥḥâs dit « par allègement » (2:46, 54:27).
+Autres analyses, signalées à l'élève : `رَبِّ` et `مَالِكِ` (نَعْتٌ ou بَدَلٌ), `كَيْفَ` (105:1), `فِتْنَةً` (54:27), 19:2 (`ذِكْرُ`, `عَبْدَهُ`, `زَكَرِيَّا`), le sens `فِي`. Non signalées, car la question ne porte pas dessus : `عِلْمَ` (102:5, مَفْعُولٌ مُطْلَقٌ ou مَفْعُولٌ بِهِ), `مِلَّةَ` (22:78), `رَبُّ` (55:17), `نَارُ` (104:6).
+Hors Coran : toutes les phrases de l'atelier 1 et trois questions, écrites pour l'app, pas les exemples du livre.
+Choix d'analyse, à montrer au professeur qui relira :
+- les signes du جَرٌّ, les chaînes, les trois places du pronom, la chute de `أَلْ`, l'exception de 22:35, les mots presque toujours annexés et le test « de / qui est » sont ajoutés au livre ;
+- la différence entre إِضَافَةٌ مَحْضَةٌ et لَفْظِيَّةٌ (3:185, 54:27…) n'est pas expliquée, seulement effleurée à propos de 22:35 ;
+- `الْعَالَمِينَ` : مُلْحَقٌ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
