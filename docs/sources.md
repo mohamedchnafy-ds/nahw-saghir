@@ -46,6 +46,17 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 9:71, 8:73, 2:257, 4:121, 3:136 : le second nom est un second مُبْتَدَأٌ, et la petite phrase est le خَبَرٌ.
 112:1 et 2:2 sont évités ici : leur analyse est discutée.
 
+## Leçon 10
+Versets ajoutés : 2:143 · 2:187 · 2:213 · 2:284 · 3:36 · 3:103 · 3:113 · 4:17 · 4:94 · 4:135 · 5:1 · 5:96 · 8:54 · 9:119 · 11:118 · 12:85 · 16:58 · 16:71 · 16:97 · 16:113 · 18:79 · 18:80 · 18:82 · 19:4 · 19:28 · 19:31 · 19:55 · 20:91 · 21:69 · 25:64 · 26:4 · 26:71 · 28:10 · 30:47 · 33:27 · 39:60 · 39:66 · 42:53 · 56:7 · 61:14 · 67:30 · 73:14 · 74:45 · 78:3 · 78:19 · 78:20 · 78:21 · 88:6 · 95:8 · 101:4 · 101:5 · 110:3. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Atelier : chaque phrase nominale est reliée à un autre verset où un verbe de la famille est entré, tous deux cités tels quels.
+Choix d'analyse, à montrer au professeur qui relira :
+- le verbe est dit `نَاقِصٌ` (terme absent de ce chapitre du livre) ; son nom et son خَبَرٌ sont rapportés au verbe au passé (« اسْمُ زَالَ » pour `يَزَالُونَ`) ;
+- l'app dit que `أَضْحَى`, `أَمْسَى`, `صَارَ` et `مَا انْفَكَّ` ne sont pas employés ainsi dans le Coran : `تُمْسُونَ` (30:17) et `تَصِيرُ` (42:53) sont pris comme تَامَّةٌ, `مُنْفَكِّينَ` (98:1) n'est pas un verbe ;
+- 25:64 : `يَبِيتُونَ` est pris comme نَاقِصٌ, `سُجَّدًا` étant son خَبَرٌ ;
+- 95:8 : `بِـ` est زَائِدَةٌ لِلتَّوْكِيدِ, `أَحْكَمِ` est مَجْرُورٌ لَفْظًا مَنْصُوبٌ مَحَلًّا ;
+- 112:4 : `كُفُوًا` est le خَبَرٌ placé devant, `أَحَدٌ` le nom ; `لَهُ` se rattache à `كُفُوًا` ;
+- 30:47 : `حَقًّا` est le خَبَرٌ placé devant, `نَصْرُ` le nom.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
