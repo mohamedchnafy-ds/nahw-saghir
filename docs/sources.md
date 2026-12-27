@@ -243,6 +243,22 @@ Choix d'analyse, à montrer au professeur qui relira :
 - `رَبِّ`, `عِبَادِيَ` : نَصْبٌ par une fatḥa supposée, devant le ي de « mon », écrit ou tombé ;
 - `بَنِي`, `أُولِي` : مُلْحَقٌ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ.
 
+## Leçon 22
+Versets ajoutés : 1:1 · 2:5 · 2:22 · 2:30 · 3:138 · 3:164 · 4:7 · 5:19 · 6:23 · 11:113 · 12:21 · 12:63 · 12:81 · 12:91 · 19:42 · 23:22 · 28:4 · 28:82 · 33:43 · 37:109 · 38:82 · 41:9 · 41:17 · 78:1 · 78:2 · 79:17 · 83:1 · 85:1 · 88:10 · 88:20 · 88:22 · 91:1 · 91:9 · 94:8 · 96:8 · 97:5 · 104:9 · 106:2 · 113:3 · 114:4. Texte contrôlé par `tools/check_coran.py`.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages :
+- livres d'iʿrâb de quranpedia.net, en accord avec l'app : 12:91 (serment, `اللَّهُ` sujet), 23:22 (`تُحْمَلُونَ` passif, `وَ` نَائِبُ فَاعِلٍ), 38:82 (`بِـ` du serment), 41:17 (`الْعَمَى` مَفْعُولٌ بِهِ), 55:46 (`لِمَنْ` خَبَرٌ placé en tête), 97:5, 105:5, 106:4 ;
+- commentaire d'iʿrâb du Quranic Arabic Corpus (`grammar.jsp`) : 5:19 (`بَشِيرٍ` فَاعِلٌ, `مِنْ` زَائِدَةٌ), 88:22 (`بِـ` زَائِدَةٌ dans le خَبَرٌ de `لَيْسَ`) ;
+- `wordbyword.jsp`, nature et cas : 2:2, 2:5, 2:30, 2:187, 3:96, 3:138, 6:23, 11:113, 12:21, 12:63, 12:81, 12:91, 17:1, 17:9, 19:42, 28:4, 28:82, 33:43, 37:109, 41:9, 41:17, 55:46, 78:1, 78:2, 79:17, 83:1, 85:1, 85:20, 88:10, 88:20, 91:1, 93:4, 95:1, 96:8, 100:6, 101:4, 101:5, 104:9, 106:2, 106:4, 111:5, 113:1, 113:3.
+Non comparés un par un : 1:1, 1:2, 2:22, 2:284, 3:164 (même verbe qu'en 28:82), 4:7, 62:9, 84:9, 87:14 (vu à la leçon 7), 91:9 (même tour), 92:1, 94:8, 96:1, 97:1, 99:1, 114:1, 114:4, 18:82 (vu à la leçon 10).
+Écarts : `wordbyword.jsp` étiquette `الْعَمَى` (41:17) « مجرور » et `الْأَقْصَى` (17:1) « مرفوع », deux mots en alif dont le cas ne s'entend pas ; l'app dit مَفْعُولٌ بِهِ (livre collectif) et نَعْتٌ مَجْرُورٌ de `الْمَسْجِدِ`.
+Autres analyses, signalées à l'élève : 105:5 `كَـ`, nom et second complément (ابن النحاس, العكبري) ; 106:4 `الَّذِي`, نَعْتٌ ou بَدَلٌ. Non signalées : 97:5, `حَتَّى` rattaché à `سَلَامٌ` ou à `تَنَزَّلُ` (le جَرٌّ ne change pas) ; 106:4, sens de `مِنْ` (cause ou point de départ).
+Écartés : 85:22 `مَحْفُوظٌ` (deux lectures), 114:6 `وَالنَّاسِ` (plusieurs analyses), 3:62 et 35:3 (`مِنْ` زَائِدَةٌ, rôles discutés), `حَتَّى` et `لِـ` devant un verbe (particules du جَرٌّ avec أَنْ sous-entendue pour beaucoup de livres : à voir à la leçon 28).
+Hors Coran : toutes les phrases de l'atelier 1, celles de `رُبَّ`, `مُنْذُ`, `عَدَا`, et deux questions, écrites pour l'app, pas les exemples du livre. Le verset 23:22 est aussi cité par le livre.
+Choix d'analyse, à montrer au professeur qui relira :
+- le sens des particules, les signes du جَرٌّ, les mots figés, les sosies et la particule زَائِدَةٌ sont ajoutés au livre ;
+- le `بِـ` de la basmala est une particule du جَرٌّ simple ; le verbe sous-entendu auquel elle se rattache n'est pas abordé ;
+- `أُولَٰئِكَ` : figé sur la kasra, le `كَ` s'adressant à l'auditeur.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
