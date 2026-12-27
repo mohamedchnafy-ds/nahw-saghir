@@ -38,6 +38,14 @@ Versets ajoutés : 2:183 · 2:210 · 3:3 · 3:65 · 3:90 · 3:169 · 4:48 · 6:1
 Atelier : chaque passage actif est relié à un passage passif du même verbe, tous deux cités tels quels.
 81:1 et 81:8 (nom entre `إِذَا` et un verbe passif) sont évités ici : l'analyse de ce nom est discutée.
 
+## Leçon 9
+Versets ajoutés : 2:25 · 2:115 · 2:173 · 2:218 · 2:229 · 2:257 · 3:18 · 3:136 · 3:185 · 4:96 · 4:121 · 6:59 · 8:42 · 8:66 · 8:73 · 12:90 · 18:36 · 18:46 · 24:35 · 24:45 · 30:11 · 33:6 · 36:38 · 36:63 · 39:23 · 39:67 · 49:10 · 51:22 · 55:5 · 55:6 · 57:4 · 82:19 · 85:20 · 87:17 · 88:12 · 88:13 · 107:2 · 109:6 · 112:2. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Choix d'analyse, à montrer au professeur qui relira :
+- la quasi-phrase est dite elle-même `خَبَرٌ`, en position de رَفْعٌ, comme dans le livre (sans mot sous-entendu) ;
+- `ذَٰلِكَ` est figé sur le sukûn (ذَا seul), `أُولَٰئِكَ` sur la kasra (أُولَاءِ seul) ;
+- 9:71, 8:73, 2:257, 4:121, 3:136 : le second nom est un second مُبْتَدَأٌ, et la petite phrase est le خَبَرٌ.
+112:1 et 2:2 sont évités ici : leur analyse est discutée.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
