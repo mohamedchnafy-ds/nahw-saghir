@@ -42,7 +42,10 @@ Page PDF = 2 × page du livre − 7 (pages PDF paires blanches). Sommaire du liv
 | 28 | 27 | نَصْبُ الْمُضَارِعِ | 33 | 59 | ✅ fait (`28-nasb-al-mudari.js`) |
 | 29 | 28 | جَزْمُ الْمُضَارِعِ | 33-34 | 59-61 | ✅ fait (`29-jazm-al-mudari.js`) |
 | 30 | 29 | رَفْعُ الْمُضَارِعِ | 34 | 61 | ✅ fait (`30-raf-al-mudari.js`) |
-| 31 | 30 | خُلَاصَةُ إِعْرَابِ الِاسْمِ | 32 | 57 | ⏭️ **prochaine** |
+| 31 | 30 | خُلَاصَةُ إِعْرَابِ الِاسْمِ | 32 | 57 | ✅ fait (`31-khulasat-irab-al-ism.js`) |
+
+**Le parcours est complet : les 31 leçons sont faites.** Reste conseillé : la relecture par un professeur de nahw
+(points à lui montrer : `docs/sources.md`).
 
 Notes :
 - Dans le livre, « خَطُّ الْإِعْرَابِ » (p. 13) vient **avant** « عَلَامَاتُ الْإِعْرَابِ » (p. 16) ; l'app le place
@@ -50,4 +53,4 @@ Notes :
 - « خُلَاصَةُ إِعْرَابِ الِاسْمِ » est p. 32 dans le livre mais sert de révision finale dans l'app.
 
 ## Idées notées pour plus tard
-- Un mode « إِعْرَابٌ guidé » mot par mot quand les cas (رفع، نصب، جر، جزم) auront été vus (leçons 4 à 6).
+- Étendre à d'autres versets le « إِعْرَابٌ guidé », nom après nom, de l'atelier 1 de la leçon 31.

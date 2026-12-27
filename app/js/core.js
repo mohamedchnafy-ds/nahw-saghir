@@ -190,6 +190,13 @@ const CATS = {
   anas:   {ar:'يَنْصِبُهُ',              fr:'Il le met au نَصْبٌ',       col:'nasb'},
   ajaz:   {ar:'يَجْزِمُهُ',              fr:'Il le met au جَزْمٌ',       col:'jazm'},
   anul:   {ar:'لَا يَعْمَلُ فِيهِ',       fr:'Il ne change pas sa fin',  col:'oth'},
+  nmr:    {ar:'اِسْمٌ مَرْفُوعٌ',        fr:'Nom au رَفْعٌ',             col:'raf'},
+  nmn:    {ar:'اِسْمٌ مَنْصُوبٌ',        fr:'Nom au نَصْبٌ',             col:'nasb'},
+  nmj:    {ar:'اِسْمٌ مَجْرُورٌ',        fr:'Nom au جَرٌّ',              col:'jarr'},
+  iskk:   {ar:'اسْمُ كَانَ أَوْ إِحْدَى أَخَوَاتِهَا', sar:'اسْمُ كَانَ وَأَخَوَاتِهَا', fr:'Nom de كَانَ ou d’une sœur', col:'raf'},
+  isii:   {ar:'اسْمُ إِنَّ أَوْ إِحْدَى أَخَوَاتِهَا', sar:'اسْمُ إِنَّ وَأَخَوَاتِهَا', fr:'Nom de إِنَّ ou d’une sœur', col:'nasb'},
+  khii:   {ar:'خَبَرُ إِنَّ أَوْ إِحْدَى أَخَوَاتِهَا', sar:'خَبَرُ إِنَّ وَأَخَوَاتِهَا', fr:'Ce qu’on dit du nom de إِنَّ ou d’une sœur', col:'raf'},
+  mffi:   {ar:'مَفْعُولٌ فِيهِ',        fr:'Temps ou lieu de l’action', col:'nak'},
   mdfi:   {ar:'مُضَافٌ إِلَيْهِ',        fr:'Complément du nom',        col:'jarr'},
   klaf:   {ar:'لَمْ يَفْعَلِ الْفِعْلَ',   fr:'Il ne fait pas l’action',  col:'mar'},
   ksaf:   {ar:'فَعَلَهُ بِلَا قَصْدٍ',    fr:'Il la fait sans le vouloir', col:'nak'},
@@ -345,7 +352,11 @@ const SETS = {
   jzrole:['fsh','jsh','matf'],
   rfsign:['rdam','rdmq','rnun','rfm'],
   rfnun:['nraf','nnis','ntaw'],
-  rftool:['anas','ajaz','anul']
+  rftool:['anas','ajaz','anul'],
+  fnetat:['raf','nasb','jarr'],
+  fnpil:['mubt','khab','iskk','khk','isii','khii'],
+  fnmaf:['mafb','mffi','mfl','mfm','mtl'],
+  fnnas:['hal','tmy','mst','mnd']
 };
 const SET_PROMPT = {
   fam:{fr:'Quelle est la famille du mot souligné ?', ar:'مَا قِسْمُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
@@ -429,7 +440,11 @@ const SET_PROMPT = {
   jzrole:{fr:'Quel est le rôle du verbe souligné dans la condition ?', ar:'مَا مَوْقِعُ الْفِعْلِ الْمُشَارِ إِلَيْهِ فِي جُمْلَةِ الشَّرْطِ؟'},
   rfsign:{fr:'Le verbe souligné est au رَفْعٌ, ou à sa place. Quel est son signe ?', ar:'الْفِعْلُ الْمُشَارُ إِلَيْهِ مَرْفُوعٌ أَوْ فِي مَحَلِّ رَفْعٍ، فَمَا عَلَامَتُهُ؟'},
   rfnun:{fr:'Quel est le ن qui termine le verbe souligné ?', ar:'مَا نَوْعُ النُّونِ فِي آخِرِ الْفِعْلِ الْمُشَارِ إِلَيْهِ؟'},
-  rftool:{fr:'Que fait le mot souligné au verbe qui le suit ?', ar:'مَا أَثَرُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا فِي الْفِعْلِ بَعْدَهَا؟'}
+  rftool:{fr:'Que fait le mot souligné au verbe qui le suit ?', ar:'مَا أَثَرُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا فِي الْفِعْلِ بَعْدَهَا؟'},
+  fnetat:{fr:'Quel est l’état du nom souligné ?', ar:'مَا الْحُكْمُ الْإِعْرَابِيُّ لِلِاسْمِ الْمُشَارِ إِلَيْهِ؟'},
+  fnpil:{fr:'Le mot souligné est un pilier de la phrase nominale. Lequel ?', ar:'الْكَلِمَةُ الْمُشَارُ إِلَيْهَا رُكْنٌ فِي الْجُمْلَةِ الِاسْمِيَّةِ، فَمَا هُوَ؟'},
+  fnmaf:{fr:'Lequel des cinq compléments est le mot souligné ?', ar:'أَيُّ الْمَفَاعِيلِ الْخَمْسَةِ هَذِهِ الْكَلِمَةُ؟'},
+  fnnas:{fr:'Le mot souligné est au نَصْبٌ. Quel est son rôle ?', ar:'الْكَلِمَةُ الْمُشَارُ إِلَيْهَا مَنْصُوبَةٌ، فَمَا مَوْقِعُهَا؟'}
 };
 
 const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',3:'آلِ عِمْرَان',4:'النِّسَاء',5:'الْمَائِدَة',6:'الْأَنْعَام',7:'الْأَعْرَاف',8:'الْأَنْفَال',9:'التَّوْبَة',10:'يُونُس',11:'هُود',12:'يُوسُف',13:'الرَّعْد',14:'إِبْرَاهِيم',15:'الْحِجْر',16:'النَّحْل',17:'الْإِسْرَاء',18:'الْكَهْف',19:'مَرْيَم',20:'طه',21:'الْأَنْبِيَاء',22:'الْحَجّ',23:'الْمُؤْمِنُون',24:'النُّور',25:'الْفُرْقَان',26:'الشُّعَرَاء',27:'النَّمْل',28:'الْقَصَص',29:'الْعَنْكَبُوت',30:'الرُّوم',31:'لُقْمَان',32:'السَّجْدَة',33:'الْأَحْزَاب',34:'سَبَإ',35:'فَاطِر',36:'يس',37:'الصَّافَّات',38:'ص',39:'الزُّمَر',40:'غَافِر',41:'فُصِّلَت',42:'الشُّورَى',43:'الزُّخْرُف',45:'الْجَاثِيَة',46:'الْأَحْقَاف',47:'مُحَمَّد',48:'الْفَتْح',49:'الْحُجُرَات',50:'ق',51:'الذَّارِيَات',52:'الطُّور',53:'النَّجْم',54:'الْقَمَر',55:'الرَّحْمَٰن',56:'الْوَاقِعَة',57:'الْحَدِيد',58:'الْمُجَادَلَة',59:'الْحَشْر',60:'الْمُمْتَحِنَة',61:'الصَّفّ',62:'الْجُمُعَة',63:'الْمُنَافِقُون',64:'التَّغَابُن',65:'الطَّلَاق',66:'التَّحْرِيم',67:'الْمُلْك',68:'الْقَلَم',69:'الْحَاقَّة',70:'الْمَعَارِج',71:'نُوح',72:'الْجِنّ',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',75:'الْقِيَامَة',76:'الْإِنْسَان',77:'الْمُرْسَلَات',78:'النَّبَأ',79:'النَّازِعَات',80:'عَبَسَ',81:'التَّكْوِير',82:'الِانْفِطَار',83:'الْمُطَفِّفِينَ',84:'الِانْشِقَاق',85:'الْبُرُوج',86:'الطَّارِق',87:'الْأَعْلَى',88:'الْغَاشِيَة',89:'الْفَجْر',90:'الْبَلَد',91:'الشَّمْس',92:'اللَّيْل',93:'الضُّحَى',94:'الشَّرْح',95:'التِّين',96:'الْعَلَق',97:'الْقَدْر',98:'الْبَيِّنَة',99:'الزَّلْزَلَة',100:'الْعَادِيَات',101:'الْقَارِعَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق',114:'النَّاس'};
@@ -688,7 +703,20 @@ function registerLesson(Ls){ LESSONS.push(Ls); LESSONS.sort((a,b)=>a.idx-b.idx);
 function finishBlock(Ls){
   return `<div class="row" style="margin-top:16px">${saved.done[Ls.id] ? `<span class="done-badge">${T('Leçon terminée','أَتْمَمْتَ الدَّرْسَ')}</span>` : `<button class="btn" type="button" data-act="finish">${T('Marquer la leçon comme terminée','أَتْمَمْتُ الدَّرْسَ')}</button>`}</div>`;
 }
+/* Après la dernière leçon : fin du parcours, et la première leçon encore à terminer s'il y en a une. */
+function endBlock(idx){
+  const left = LESSONS.filter(l => l.idx!==idx && !saved.done[l.id]), all = COURSE_FLAT.length;
+  const fini = !left.length && LESSONS.some(l => l.idx===idx && saved.done[l.id]);
+  return `<div class="next">
+    <div><p class="kicker">${T('Fin du parcours','نِهَايَةُ الدُّرُوسِ')}</p>${fini
+      ? T(`Tu as terminé les ${all} leçons. Pour garder tes acquis, reviens faire tes révisions.`,`أَتْمَمْتَ الدُّرُوسَ كُلَّهَا (${AN(all)}). وَلِتَثْبِيتِهَا عُدْ إِلَى الْمُرَاجَعَةِ.`)
+      : T(`C’est la dernière leçon.${left.length ? ` Il t’en reste ${left.length} autre${left.length>1?'s':''} à terminer.` : ' Marque-la comme terminée pour boucler le parcours.'}`,`هَذَا آخِرُ الدُّرُوسِ.${left.length ? ` وَبَقِيَ عَلَيْكَ مِنْ غَيْرِهِ: ${AN(left.length)}.` : ''}`)}</div>
+    ${left.length ? `<button class="btn" type="button" style="white-space:nowrap" data-act="golesson" data-l="${left[0].idx}">${T(`Leçon ${left[0].idx+1}`,`الدَّرْسُ ${AN(left[0].idx+1)}`)}</button>`
+      : `<button class="btn" type="button" data-act="gohome">${T('Accueil','الرَّئِيسَةُ')}</button>`}
+  </div>`;
+}
 function nextBlock(nextIdx){
+  if (nextIdx >= COURSE_FLAT.length) return endBlock(nextIdx-1);
   const name = COURSE_FLAT[nextIdx] || '';
   const avail = LESSONS.find(l=>l.idx===nextIdx);
   return `<div class="next">
