@@ -291,6 +291,24 @@ Choix d'analyse, à montrer au professeur qui relira :
 - `هَارُونَ` (7:142) est dit بَدَلٌ ; plusieurs livres admettent aussi عَطْفُ بَيَانٍ. `طُوًى` (79:16) : de même ;
 - `الصِّرَاطَ` (1:6) est dit second complément du verbe, sans parler de la préposition retirée.
 
+## Leçon 25
+Versets ajoutés : 1:5 · 2:28 · 2:45 · 2:245 · 2:255 · 3:190 · 4:12 · 5:6 · 6:1 · 8:19 · 9:3 · 9:60 · 10:5 · 12:4 · 12:55 · 12:90 · 14:33 · 16:78 · 16:90 · 18:19 · 25:15 · 26:88 · 28:15 · 29:15 · 33:22 · 33:35 · 35:28 · 37:2 · 37:62 · 41:11 · 54:1 · 55:22 · 57:3 · 71:19 · 76:24 · 78:38 · 79:46 · 80:21 · 80:22 · 80:29 · 98:6 · 108:2. Texte contrôlé par `tools/check_coran.py`, sauf 41:11, cité dans une note et relu à la main dans le même texte.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages :
+- livres d'iʿrâb de quranpedia.net, lien écrit en toutes lettres : 2:28, 2:35, 2:45, 2:245, 2:255, 3:190, 4:12, 5:6, 6:1, 7:122, 9:60, 12:4, 12:39, 12:90, 14:33, 16:78, 16:90, 18:19, 25:15, 26:88, 28:15, 29:15, 33:22, 33:35, 37:2, 37:62, 41:11, 54:1, 55:22, 76:24, 78:38, 79:46, 80:21, 80:29, 98:6, 108:2 ; autres rôles : 4:43 (`وَ` du حَالٌ), 8:19 et 35:28 (فَاعِلٌ), 71:19 (مَفْعُولٌ بِهِ) ;
+- `wordbyword.jsp` du Quranic Arabic Corpus, nature et cas : 3:190, 62:9.
+Lus sans le lien écrit mot pour mot, analyse déduite : 57:3 (phrase dite مُبْتَدَأٌ et خَبَرٌ), 2:196 (`أَوْ` du choix), 1:5 (`وَ` عَاطِفَةٌ entre deux phrases). 80:22 ne sert qu'au sens de `ثُمَّ`.
+Non comparés un par un : 10:5 (vu à la leçon 12), 12:55, 15:30 (vu à la leçon 24), 18:46 (leçon 9), 19:28 et 106:2 (leçons 22 et 23), 20:42 et 75:9 (leçon 16), 95:1 et 97:5 (leçon 22), 110:1.
+Particules rares : l'étude de عضيمة, reprise sur jamharah.net, écrit que `حَتَّى` et `لَكِنْ` عَاطِفَةٌ entre deux noms ne se trouvent pas dans le Coran. Pour `بَلْ` et `لَا`, nous n'avons pas trouvé de verset sans discussion : les quatre sont apprises hors Coran.
+Écart : la page de quranpedia étiquette le premier `فَ` de 28:15 « استئناف » ; les livres disent عَاطِفَةٌ ; la question porte sur le second.
+Autres analyses signalées à l'élève : 9:3 `رَسُولُهُ` (مُبْتَدَأٌ au خَبَرٌ sous-entendu, ou relié au pronom de `بَرِيءٌ`) ; 3:43, l'ordre des mots (plusieurs explications). Non signalées, car la question ne porte pas dessus : 2:35 `زَوْجُكَ` (Ibn Mâlik : sujet d'un verbe sous-entendu), 33:35 (رَفْعٌ admis par les Basriens), 5:6 `إِلَى` (rattaché au verbe ou à un حَالٌ).
+Écartés : 2:6 (`أَمْ` de l'égalité, liée à une phrase), 97:4 `وَالرُّوحُ`, 79:27 `أَمِ السَّمَاءُ` et 21:109 (rôles discutés).
+Hors Coran : les phrases de l'atelier 1, celles des quatre particules rares et deux questions, écrites pour l'app, pas les exemples du livre.
+Choix d'analyse, à montrer au professeur qui relira :
+- le sens des particules, le mot relié de loin, le lien avec un pronom, les sosies du `وَ` et les autres emplois de `حَتَّى` et `بَلْ` sont ajoutés au livre ; le lien entre deux verbes vient de sa remarque p. 32 ;
+- avec `وَ`, les mots d'une chaîne sont tous reliés au premier (57:3) ;
+- `ذَٰلِكَ` (25:15) : figé sur le sukûn de `ذَا` ;
+- deux verbes au passé ou à l'impératif : l'app dit que le `وَ` ou le `فَ` relie deux phrases.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
