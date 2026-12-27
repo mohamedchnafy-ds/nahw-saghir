@@ -6,7 +6,6 @@
 (function(){
 const L5 = { id:'l5', idx:4, title:{fr:'Les signes de l’iʿrâb', ar:'عَلَامَاتُ الْإِعْرَابِ'}, titleAr:'عَلَامَاتُ الْإِعْرَابِ',
   labName:{fr:'Atelier', ar:'الْوَرْشَةُ'},
-  corpus:false, // analyse pas encore comparée au Quranic Arabic Corpus : l'étape 4 ne le cite donc pas
   ui:{ sel:'r', open:{r:true}, ex:{v:0,rev:{},open:{},seen:{0:true}}, lab:{w:0, s:'raf', pick:null, st:{}} } };
 
 /* ---------- 1. Carte ---------- */

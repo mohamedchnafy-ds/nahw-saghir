@@ -3,7 +3,8 @@
 - Texte coranique : [Tanzil](https://tanzil.net), édition « quran-simple », via l'API
   `https://api.alquran.cloud/v1/ayah/S:V/quran-simple`.
 - Nature et fonction des mots : [Quranic Arabic Corpus](https://corpus.quran.com)
-  (`wordbyword.jsp?chapter=S&verse=V`).
+  (`wordbyword.jsp?chapter=S&verse=V` : nature, cas, mode, pronoms ; `grammar.jsp?chapter=S&verse=V` : rôles des mots notables, en arabe).
+- Autres analyses d'un mot : cinq livres d'iʿrâb réunis sur `https://quranpedia.net/e3rab/<sourate>/<verset>`.
 - Traductions françaises : rédigées pour l'app, marquées « sens approché ».
 
 ## Versets déjà vérifiés et utilisés (leçons 1-2)
@@ -18,28 +19,37 @@ Sourates complètes relevées : 1, 94, 97, 103, 108, 110, 112, 113 ; début de 8
 Versets ajoutés : 2:71 · 2:216 · 2:228 · 9:36 · 12:4 · 16:125 · 17:23 · 22:77 · 23:36 · 28:27 · 74:30 · 82:8 · 90:5 ·
 99:7 · 102:3 · 104:4 · 106:3 · 107:1 · 112:4. Texte contrôlé par `tools/check_coran.py`.
 
+## Vérification des leçons 5 à 15 (27/12/2026)
+**Comparé** : les 149 passages de l'étape 4, mot par mot, avec `wordbyword.jsp` (pages lues par l'outil WebFetch, qui les résume : une valeur isolée peut être mal lue) ;
+les rôles discutables, avec `grammar.jsp` ; les mots discutés de la leçon 15, avec les livres d'iʿrâb.
+**Relu sans comparaison systématique au Corpus** : cartes, écrans du prof, ateliers, fiches, et les versets cités seulement dans les exercices.
+**Corrigé** : 19:33 (leçon 8), les deux `وَيَوْمَ` sont مَعْطُوفٌ sur le premier `يَوْمَ`, plus ظَرْفُ زَمَانٍ ; leçon 15, voir plus bas.
+**Écarts avec le Corpus, laissés tels quels** :
+- étiquettes contraires à la fin écrite, ou au rôle, du mot : 28:10 `مُوسَىٰ`, 36:26 `قَوْمِي`, 14:35 `رَبِّ` dits au رَفْعٌ ; 54:41 `فِرْعَوْنَ` dit au نَصْبٌ ; 9:71 `الْمُؤْمِنَاتُ` dit au جَرٌّ ; 35:28 `يَخْشَى` dit au نَصْبٌ ; 79:32, verbe dit مُضَارِعٌ ;
+- pluriels en ـَات au نَصْبٌ par kasra, classés au جَرٌّ d'après leur forme (9:72, 11:114) ;
+- classement différent : 19:31 `مَا` et 86:5 `مِمَّ` dits relatifs (l'app : particule, interrogatif) ; `مَعَ` préposition en 94:6, nom de lieu en 74:45 et 28:88 ; `رَحِيم` adjectif en 2:173 et 4:96 (l'app : second خَبَرٌ) ; 17:100 `إِذًا` ; le nom de `لَا` (2:256, 3:160) dit au نَصْبٌ (l'app : figé sur la fatḥa, à une place de نَصْبٌ).
+
 ## Leçon 5
 Versets ajoutés : 2:24 · 2:120 · 2:125 · 2:127 · 4:26 · 7:178 · 9:18 · 9:71 · 9:72 · 12:8 · 17:9 · 18:14 · 18:33 · 19:5 · 19:41 · 19:90 · 20:108 · 23:1 · 28:23 · 28:88 · 29:44 · 30:41 · 33:37 · 48:18 · 48:24 · 55:46 · 59:2 · 64:11 · 67:5 · 68:14 · 75:26 · 81:20 · 82:12 · 84:11 · 87:10 · 89:29 · 89:30 · 90:8 · 90:10 · 92:15 · 93:4 · 96:6 · 96:11 · 96:14 · 105:2 · 107:6 · 107:7 · 109:1 · 111:1 · 113:4.
-Texte contrôlé par `tools/check_coran.py`. **Analyse à comparer au Corpus** (site inaccessible le 25/12/2026) :
-tant que ce n'est pas fait, la leçon garde `corpus:false`, et l'étape 4 ne cite pas le Corpus comme source.
+Texte contrôlé par `tools/check_coran.py`.
 
 ## Leçon 6
-Versets ajoutés : 33:32 · 114:1. Même réserve que la leçon 5 : analyse à comparer au Corpus (`corpus:false`).
+Versets ajoutés : 33:32 · 114:1.
 
 ## Leçon 7
 Versets ajoutés : 2:124 · 2:251 · 4:28 · 5:23 · 12:16 · 12:36 · 12:94 · 30:4 · 35:28 · 54:1 · 63:1 · 78:40 · 87:14 · 90:4 ·
-93:3 · 93:5 · 96:5 · 98:4 · 99:2 · 99:3 · 110:2. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+93:3 · 93:5 · 96:5 · 98:4 · 99:2 · 99:3 · 110:2.
 12:36 : `السِّجْنَ` n'est pas analysé dans l'app (complément du verbe ou de lieu, avis partagés) ; seul le sujet `فَتَيَانِ` est demandé.
 
 ## Leçon 8
 Versets ajoutés : 2:183 · 2:210 · 3:3 · 3:65 · 3:90 · 3:169 · 4:48 · 6:14 · 7:204 · 8:2 · 8:31 · 8:38 · 9:111 · 13:35 · 16:20 · 16:98 ·
 16:112 · 19:33 · 21:23 · 21:37 · 22:73 · 26:90 · 28:44 · 28:59 · 28:78 · 30:2 · 39:12 · 39:71 · 42:25 · 54:11 · 55:41 · 69:14 ·
-81:9 · 86:5 · 86:9 · 88:17 · 88:18 · 96:2 · 98:5 · 99:1 · 100:9 · 100:10. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+81:9 · 86:5 · 86:9 · 88:17 · 88:18 · 96:2 · 98:5 · 99:1 · 100:9 · 100:10.
 Atelier : chaque passage actif est relié à un passage passif du même verbe, tous deux cités tels quels.
 81:1 et 81:8 (nom entre `إِذَا` et un verbe passif) sont évités ici : l'analyse de ce nom est discutée.
 
 ## Leçon 9
-Versets ajoutés : 2:25 · 2:115 · 2:173 · 2:218 · 2:229 · 2:257 · 3:18 · 3:136 · 3:185 · 4:96 · 4:121 · 6:59 · 8:42 · 8:66 · 8:73 · 12:90 · 18:36 · 18:46 · 24:35 · 24:45 · 30:11 · 33:6 · 36:38 · 36:63 · 39:23 · 39:67 · 49:10 · 51:22 · 55:5 · 55:6 · 57:4 · 82:19 · 85:20 · 87:17 · 88:12 · 88:13 · 107:2 · 109:6 · 112:2. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Versets ajoutés : 2:25 · 2:115 · 2:173 · 2:218 · 2:229 · 2:257 · 3:18 · 3:136 · 3:185 · 4:96 · 4:121 · 6:59 · 8:42 · 8:66 · 8:73 · 12:90 · 18:36 · 18:46 · 24:35 · 24:45 · 30:11 · 33:6 · 36:38 · 36:63 · 39:23 · 39:67 · 49:10 · 51:22 · 55:5 · 55:6 · 57:4 · 82:19 · 85:20 · 87:17 · 88:12 · 88:13 · 107:2 · 109:6 · 112:2.
 Choix d'analyse, à montrer au professeur qui relira :
 - la quasi-phrase est dite elle-même `خَبَرٌ`, en position de رَفْعٌ, comme dans le livre (sans mot sous-entendu) ;
 - `ذَٰلِكَ` est figé sur le sukûn (ذَا seul), `أُولَٰئِكَ` sur la kasra (أُولَاءِ seul) ;
@@ -47,7 +57,7 @@ Choix d'analyse, à montrer au professeur qui relira :
 112:1 et 2:2 sont évités ici : leur analyse est discutée.
 
 ## Leçon 10
-Versets ajoutés : 2:143 · 2:187 · 2:213 · 2:284 · 3:36 · 3:103 · 3:113 · 4:17 · 4:94 · 4:135 · 5:1 · 5:96 · 8:54 · 9:119 · 11:118 · 12:85 · 16:58 · 16:71 · 16:97 · 16:113 · 18:79 · 18:80 · 18:82 · 19:4 · 19:28 · 19:31 · 19:55 · 20:91 · 21:69 · 25:64 · 26:4 · 26:71 · 28:10 · 30:47 · 33:27 · 39:60 · 39:66 · 42:53 · 56:7 · 61:14 · 67:30 · 73:14 · 74:45 · 78:3 · 78:19 · 78:20 · 78:21 · 88:6 · 95:8 · 101:4 · 101:5 · 110:3. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Versets ajoutés : 2:143 · 2:187 · 2:213 · 2:284 · 3:36 · 3:103 · 3:113 · 4:17 · 4:94 · 4:135 · 5:1 · 5:96 · 8:54 · 9:119 · 11:118 · 12:85 · 16:58 · 16:71 · 16:97 · 16:113 · 18:79 · 18:80 · 18:82 · 19:4 · 19:28 · 19:31 · 19:55 · 20:91 · 21:69 · 25:64 · 26:4 · 26:71 · 28:10 · 30:47 · 33:27 · 39:60 · 39:66 · 42:53 · 56:7 · 61:14 · 67:30 · 73:14 · 74:45 · 78:3 · 78:19 · 78:20 · 78:21 · 88:6 · 95:8 · 101:4 · 101:5 · 110:3.
 Atelier : chaque phrase nominale est reliée à un autre verset où un verbe de la famille est entré, tous deux cités tels quels.
 Choix d'analyse, à montrer au professeur qui relira :
 - le verbe est dit `نَاقِصٌ` (terme absent de ce chapitre du livre) ; son nom et son خَبَرٌ sont rapportés au verbe au passé (« اسْمُ زَالَ » pour `يَزَالُونَ`) ;
@@ -58,7 +68,7 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 30:47 : `حَقًّا` est le خَبَرٌ placé devant, `نَصْرُ` le nom.
 
 ## Leçon 11
-Versets ajoutés : 2:32 · 2:102 · 2:197 · 2:235 · 2:254 · 2:256 · 3:160 · 4:101 · 4:145 · 5:81 · 5:103 · 6:27 · 6:37 · 8:17 · 8:46 · 9:40 · 10:62 · 11:75 · 11:114 · 12:92 · 19:38 · 20:15 · 21:30 · 21:94 · 22:2 · 26:50 · 31:7 · 36:26 · 36:40 · 37:47 · 37:49 · 39:30 · 42:17 · 47:19 · 51:15 · 52:23 · 54:7 · 54:46 · 57:16 · 60:10 · 63:4 · 69:7 · 78:17 · 78:31 · 80:3 · 82:13 · 82:14 · 83:18 · 85:12 · 88:25 · 89:14 · 89:24 · 94:6 · 96:3 · 98:7 · 99:5 · 100:6 · 100:8 · 104:3 · 104:8. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Versets ajoutés : 2:32 · 2:102 · 2:197 · 2:235 · 2:254 · 2:256 · 3:160 · 4:101 · 4:145 · 5:81 · 5:103 · 6:27 · 6:37 · 8:17 · 8:46 · 9:40 · 10:62 · 11:75 · 11:114 · 12:92 · 19:38 · 20:15 · 21:30 · 21:94 · 22:2 · 26:50 · 31:7 · 36:26 · 36:40 · 37:47 · 37:49 · 39:30 · 42:17 · 47:19 · 51:15 · 52:23 · 54:7 · 54:46 · 57:16 · 60:10 · 63:4 · 69:7 · 78:17 · 78:31 · 80:3 · 82:13 · 82:14 · 83:18 · 85:12 · 88:25 · 89:14 · 89:24 · 94:6 · 96:3 · 98:7 · 99:5 · 100:6 · 100:8 · 104:3 · 104:8.
 Atelier : chaque phrase nominale est reliée à un autre passage où une particule de la famille est entrée, tous deux cités tels quels.
 Hors Coran, un seul exemple, signalé comme tel : « سَافَرَ بِلَا زَادٍ » (لَا après une préposition).
 Choix d'analyse, à montrer au professeur qui relira :
@@ -72,7 +82,7 @@ Choix d'analyse, à montrer au professeur qui relira :
 - `إِنَّا` vient de « إِنَّنَا », un ن étant tombé ; `إِنَّمَا` et `لَٰكِنْ` sans chadda n'agissent pas (complément au livre).
 
 ## Leçon 12
-Versets ajoutés : 2:60 · 2:126 · 2:128 · 2:133 · 2:273 · 4:110 · 4:125 · 5:13 · 6:1 · 6:6 · 6:76 · 10:5 · 14:35 · 17:12 · 17:101 · 18:18 · 21:32 · 21:72 · 24:11 · 24:15 · 24:39 · 25:23 · 25:45 · 27:44 · 27:88 · 29:41 · 37:69 · 38:62 · 58:16 · 59:14 · 68:35 · 70:6 · 70:7 · 71:16 · 71:19 · 73:9 · 73:18 · 75:28 · 76:19 · 78:6 · 78:9 · 78:10 · 78:11 · 105:5. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Versets ajoutés : 2:60 · 2:126 · 2:128 · 2:133 · 2:273 · 4:110 · 4:125 · 5:13 · 6:1 · 6:6 · 6:76 · 10:5 · 14:35 · 17:12 · 17:101 · 18:18 · 21:32 · 21:72 · 24:11 · 24:15 · 24:39 · 25:23 · 25:45 · 27:44 · 27:88 · 29:41 · 37:69 · 38:62 · 58:16 · 59:14 · 68:35 · 70:6 · 70:7 · 71:16 · 71:19 · 73:9 · 73:18 · 75:28 · 76:19 · 78:6 · 78:9 · 78:10 · 78:11 · 105:5.
 Atelier : chaque phrase nominale est reliée à un passage où un verbe de la famille est entré, tous deux cités tels quels.
 Hors Coran, trois exemples, signalés comme tels : `خَالَ`, `صَيَّرَ`, `تَخِذَ` (absents du texte Tanzil avec ce sens).
 Choix d'analyse, à montrer au professeur qui relira :
@@ -86,7 +96,7 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 21:32 : `مَحْفُوظًا` est un نَعْتٌ de `سَقْفًا` ; 14:35 : `الْبَلَدَ` est dit بَدَلٌ de `هَٰذَا`.
 
 ## Leçon 13
-Versets ajoutés : 2:87 · 3:32 · 3:134 · 4:78 · 6:41 · 9:32 · 11:10 · 12:17 · 12:19 · 12:65 · 12:69 · 16:36 · 17:26 · 17:44 · 17:81 · 26:45 · 26:78 · 26:106 · 27:16 · 35:12 · 36:52 · 54:41 · 55:19 · 59:21 · 67:2 · 74:4 · 74:5 · 74:31 · 76:8 · 93:9 · 94:4 · 104:2 · 105:3 · 106:4 · 109:2. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Versets ajoutés : 2:87 · 3:32 · 3:134 · 4:78 · 6:41 · 9:32 · 11:10 · 12:17 · 12:19 · 12:65 · 12:69 · 16:36 · 17:26 · 17:44 · 17:81 · 26:45 · 26:78 · 26:106 · 27:16 · 35:12 · 36:52 · 54:41 · 55:19 · 59:21 · 67:2 · 74:4 · 74:5 · 74:31 · 76:8 · 93:9 · 94:4 · 104:2 · 105:3 · 106:4 · 109:2.
 Atelier 2 : chaque mot au رَفْعٌ est relié à un autre passage où il est complément, tous deux cités tels quels. Aucun exemple hors Coran.
 Choix d'analyse, à montrer au professeur qui relira :
 - la place du complément, le repère du pronom `نَا` (sukûn ou fatḥa avant) et les « sosies » sont ajoutés au livre ;
@@ -99,7 +109,7 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 17:26 : `ذَا` et `حَقَّهُ` sont les deux compléments de `آتِ`.
 
 ## Leçon 14
-Versets ajoutés : 2:48 · 2:186 · 2:233 · 3:37 · 3:39 · 5:3 · 7:130 · 8:63 · 10:92 · 12:12 · 12:42 · 12:51 · 14:26 · 17:1 · 18:19 · 19:68 · 20:69 · 24:37 · 26:18 · 37:21 · 50:39 · 59:18 · 62:9 · 71:5 · 76:25 · 76:27 · 78:12 · 79:30 · 81:26 · 84:10 · 86:7. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Versets ajoutés : 2:48 · 2:186 · 2:233 · 3:37 · 3:39 · 5:3 · 7:130 · 8:63 · 10:92 · 12:12 · 12:42 · 12:51 · 14:26 · 17:1 · 18:19 · 19:68 · 20:69 · 24:37 · 26:18 · 37:21 · 50:39 · 59:18 · 62:9 · 71:5 · 76:25 · 76:27 · 78:12 · 79:30 · 81:26 · 84:10 · 86:7.
 Atelier 2 : le même mot dans deux passages, une fois ظَرْفٌ, une fois non, tous deux cités tels quels. Hors Coran, seulement des mots isolés (`صَبَاحًا`, `أَمْسِ`, `خَلْفَ`…) dans les deux grilles, sans phrase.
 Choix d'analyse, à montrer au professeur qui relira :
 - l'app dit « ظَرْفُ زَمَانٍ » ou « ظَرْفُ مَكَانٍ » dans les formules, et présente ces mots comme synonymes de « مَفْعُولٌ فِيهِ » ;
@@ -113,11 +123,17 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 2:35 : `رَغَدًا` n'est pas analysé (avis partagés).
 
 ## Leçon 15
-Versets ajoutés : 2:19 · 2:74 · 2:109 · 2:207 · 2:243 · 2:264 · 2:265 · 2:272 · 3:7 · 3:8 · 3:19 · 4:38 · 4:114 · 4:160 · 4:164 · 6:151 · 8:25 · 9:82 · 9:92 · 10:90 · 13:22 · 17:31 · 17:59 · 17:100 · 21:35 · 21:107 · 27:14 · 32:16 · 33:19 · 35:34 · 40:39 · 76:9 · 79:33. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Versets ajoutés : 2:19 · 2:74 · 2:109 · 2:207 · 2:243 · 2:264 · 2:265 · 2:272 · 3:7 · 3:8 · 3:19 · 4:38 · 4:114 · 4:160 · 4:164 · 6:146 · 6:151 · 8:25 · 9:82 · 9:92 · 10:90 · 13:22 · 17:31 · 17:59 · 17:100 · 21:35 · 21:107 · 32:16 · 33:19 · 35:34 · 40:39 · 76:9 · 79:33.
 Atelier 2 : le même mot dans deux passages, une fois مَفْعُولٌ لَهُ, une fois non, tous deux cités tels quels. Hors Coran, seulement les neuf noms isolés de la grille, sans phrase.
 Choix d'analyse, à montrer au professeur qui relira :
 - le nom `مَفْعُولٌ لِأَجْلِهِ`, le partage motif / but (دَافِعٌ / غَايَةٌ), le مَصْدَرٌ, le tanwîn, la préposition et les « sosies » sont ajoutés au livre ;
-- d'autres analyses existent, surtout حَالٌ (ou مَفْعُولٌ مُطْلَقٌ), pour : 2:264 et 4:38 `رِئَاءَ`, 9:82 `جَزَاءً`, 9:92 `حَزَنًا`, 10:90 `بَغْيًا`, 17:59 `تَخْوِيفًا`, 21:35 `فِتْنَةً`, 21:107 `رَحْمَةً`, 27:14 `ظُلْمًا`, 32:16 `خَوْفًا`, 79:33 `مَتَاعًا` ; l'app retient مَفْعُولٌ لَهُ sans signaler ces avis à l'élève ;
+- mots à plusieurs analyses (livres d'iʿrâb lus le 27/12/2026) ; l'app garde مَفْعُولٌ لَهُ et signale l'autre avis (`AUTRE` dans le fichier, un écran du prof, la fiche) :
+  - حَالٌ ou مَفْعُولٌ مُطْلَقٌ aussi : 32:16 `خَوْفًا`, 21:35 `فِتْنَةً`, 9:92 `حَزَنًا` ;
+  - حَالٌ aussi : 21:107 `رَحْمَةً`, 10:90 `بَغْيًا`, 2:264 `رِئَاءَ`, 17:59 `تَخْوِيفًا` ;
+  - مَفْعُولٌ مُطْلَقٌ aussi : 9:82 `جَزَاءً`, 79:33 `مَتَاعًا` (premier choix de محمود صافي) ;
+  - 4:38 `رِئَاءَ` : avis partagés, حَالٌ d'abord chez صافي et الخراط ; gardé avec cet avertissement, mais plus dans l'atelier ni les exercices ;
+  - 27:14 `ظُلْمًا` : retiré (remplacé par 3:19 et 6:146), la plupart y voient d'abord un حَالٌ ;
+  - 13:22 `ابْتِغَاءَ` et 17:100 `خَشْيَةَ` : حَالٌ n'est qu'un avis secondaire, non signalé à l'élève ;
 - le partage motif / but est une lecture du sens, sans effet sur l’analyse ;
 - 2:265 : `تَثْبِيتًا` est dit مَعْطُوفٌ sur `ابْتِغَاءَ` ; 32:16 : `طَمَعًا` sur `خَوْفًا` ;
 - 2:19 : `مِنَ الصَّوَاعِقِ` est compris comme une cause ; 17:59 : le `بِـ` de `بِالْآيَاتِ` est traité comme une préposition ordinaire ;

@@ -7,7 +7,6 @@
 (function(){
 const L8 = { id:'l8', idx:7, title:{fr:'Le remplaçant du sujet', ar:'نَائِبُ الْفَاعِلِ'}, titleAr:'نَائِبُ الْفَاعِلِ',
   labName:{fr:'L’atelier', ar:'الْوَرْشَةُ'},
-  corpus:false, // analyse pas encore comparée au Quranic Arabic Corpus
   ui:{ sel:'r', open:{r:true}, ex:{v:0,rev:{},open:{},seen:{0:true}}, lab:{w:0, n:0, bad:null, st:{}} } };
 const {Q, U, X, phrase, line, CARDS} = IRAB;
 
@@ -324,9 +323,9 @@ L8.verses = [
     M('عَلَيَّ', [['عَلَيْـ',H('suk')],['ـيَ',O(X('pron','jarr','fat'))]]),
     M('يَوْمَ', O(U('zar','nasb','fatha'))),
     M('وُلِدْتُ', [['وُلِدْ',VP('suk')],['تُ',NP('dam'),['« Je » : celui qui est né.','وَهِيَ ضَمِيرُ الْمُتَكَلِّمِ.']]]),
-    M('وَيَوْمَ', [['وَ',H('fat')],['يَوْمَ',O(U('zar','nasb','fatha'))]]),
+    M('وَيَوْمَ', [['وَ',H('fat')],['يَوْمَ',O(U('atf','nasb','fatha')),['Relié au premier يَوْمَ, il en prend l’état. Lui aussi dit quand.','عَلَى «يَوْمَ» الْأَوَّلِ.']]]),
     M('أَمُوتُ', PA('damma'), hidF('أَنَا','moi')),
-    M('وَيَوْمَ', [['وَ',H('fat')],['يَوْمَ',O(U('zar','nasb','fatha'))]]),
+    M('وَيَوْمَ', [['وَ',H('fat')],['يَوْمَ',O(U('atf','nasb','fatha')),['Relié lui aussi au premier يَوْمَ.','عَلَى «يَوْمَ» الْأَوَّلِ أَيْضًا.']]]),
     M('أُبْعَثُ', PP('damma'), hidN('أَنَا','moi')),
     M('حَيًّا', O(U('hal','nasb','fatha')))]},
   {ref:'88:17', tr:'Ne regardent-ils donc pas les chameaux, comment ils ont été créés ?', words:[

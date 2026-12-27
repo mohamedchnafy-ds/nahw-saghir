@@ -7,7 +7,6 @@
 (function(){
 const L6 = { id:'l6', idx:5, title:{fr:'La ligne de l’iʿrâb', ar:'خَطُّ الْإِعْرَابِ'}, titleAr:'خَطُّ الْإِعْرَابِ',
   labName:{fr:'Atelier', ar:'الْوَرْشَةُ'},
-  corpus:false, // analyse pas encore comparée au Quranic Arabic Corpus
   ui:{ sel:'r', open:{r:true}, ex:{v:0,rev:{},open:{},seen:{0:true}}, lab:{w:0, p:[], bad:null, st:{}} } };
 
 /* Fabrique d'analyses en trois piliers : IRAB, dans core.js */

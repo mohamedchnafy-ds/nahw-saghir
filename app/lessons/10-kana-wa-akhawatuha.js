@@ -7,7 +7,6 @@
 (function(){
 const L10 = { id:'l10', idx:9, title:{fr:'Kâna et ses sœurs', ar:'كَانَ وَأَخَوَاتُهَا'}, titleAr:'كَانَ وَأَخَوَاتُهَا',
   labName:{fr:'Avec kâna', ar:'دُخُولُ كَانَ'},
-  corpus:false, // analyse pas encore comparée au Quranic Arabic Corpus
   ui:{ sel:'r', open:{r:true}, ex:{v:0,rev:{},open:{},seen:{0:true}}, lab:{w:0, n:0, bad:null, st:{}} } };
 const {Q, U, X, phrase, line, CARDS} = IRAB;
 

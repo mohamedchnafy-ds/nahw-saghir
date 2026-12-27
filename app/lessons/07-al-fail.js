@@ -7,7 +7,6 @@
 (function(){
 const L7 = { id:'l7', idx:6, title:{fr:'Le sujet du verbe', ar:'الْفَاعِلُ'}, titleAr:'الْفَاعِلُ',
   labName:{fr:'L’enquête', ar:'التَّحْقِيقُ'},
-  corpus:false, // analyse pas encore comparée au Quranic Arabic Corpus
   ui:{ sel:'r', open:{r:true}, ex:{v:0,rev:{},open:{},seen:{0:true}}, lab:{w:0, n:0, bad:null, st:{}} } };
 const {Q, U, X, phrase, line, CARDS} = IRAB;
 
