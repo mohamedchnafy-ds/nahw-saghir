@@ -26,6 +26,11 @@ tant que ce n'est pas fait, la leçon garde `corpus:false`, et l'étape 4 ne cit
 ## Leçon 6
 Versets ajoutés : 33:32 · 114:1. Même réserve que la leçon 5 : analyse à comparer au Corpus (`corpus:false`).
 
+## Leçon 7
+Versets ajoutés : 2:124 · 2:251 · 4:28 · 5:23 · 12:16 · 12:36 · 12:94 · 30:4 · 35:28 · 54:1 · 63:1 · 78:40 · 87:14 · 90:4 ·
+93:3 · 93:5 · 96:5 · 98:4 · 99:2 · 99:3 · 110:2. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+12:36 : `السِّجْنَ` n'est pas analysé dans l'app (complément du verbe ou de lieu, avis partagés) ; seul le sujet `فَتَيَانِ` est demandé.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.

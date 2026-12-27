@@ -48,4 +48,6 @@ Compter une conversation par leçon. Ordre de travail :
 
 Catégories existantes dans `CATS` : `ism`, `fiil`, `madi`, `mudari`, `amr`, `harf`, `nak`, `mar`,
 `damir`, `alam`, `ishara`, `mawsul`, `al`, `mudaf`, `xfiil`, `xharf`, `other`.
+Analyses en trois piliers (leçon 6 et suivantes) : l'objet `IRAB` de `core.js` fabrique les formules
+(`Q`, `U`, `X`) et leur affichage (`phrase`, `line`, `CARDS`) ; ajouter un rôle dans `ROLE` si besoin.
 Jeux de réponses `SETS` : `fam` (5 familles), `nm` (نكرة/معرفة), `type` (6 types de معرفة).

@@ -662,3 +662,9 @@ body.l-ar .khat small{direction:rtl;font-size:14px}
 .signs.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .signs.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .signs.c4 button{font-size:16px;padding:6px 2px}
+
+/* ---------- Leçon 7 : l'enquête sur le sujet ---------- */
+.enq{background:transparent;padding:4px 0}
+.enq button.on{border-color:var(--c);background:var(--cb);color:var(--c);opacity:1}
+.enq button:disabled{cursor:default}
+td.fam small{display:block;font-family:var(--f-body);font-weight:400}

@@ -10,22 +10,8 @@ const L6 = { id:'l6', idx:5, title:{fr:'La ligne de l’iʿrâb', ar:'خَطُّ
   corpus:false, // analyse pas encore comparée au Quranic Arabic Corpus
   ui:{ sel:'r', open:{r:true}, ex:{v:0,rev:{},open:{},seen:{0:true}}, lab:{w:0, p:[], bad:null, st:{}} } };
 
-/* ---------- Fabrique d'analyses ----------
-   Chaque analyse a trois piliers. Avant la ligne : Q(type, construction).
-   Après la ligne : U(rôle, état, signe) pour un mot déclinable, X(rôle, état, construction) pour un mot figé. */
-const BIN = {suk:['السُّكُونِ','le sukûn'], fat:['الْفَتْحِ','la fatḥa'], dam:['الضَّمِّ','la ḍamma'], kas:['الْكَسْرِ','la kasra'], ill:['حَذْفِ حَرْفِ الْعِلَّةِ','la chute de la lettre faible']};
-const SGN = {damma:['الضَّمَّةُ','la ḍamma'], dammaq:['الضَّمَّةُ الْمُقَدَّرَةُ','la ḍamma supposée'], fatha:['الْفَتْحَةُ','la fatḥa'], kasra:['الْكَسْرَةُ','la kasra'], sukun:['السُّكُونُ','le sukûn'],
-  waw:['الْوَاوُ','le و'], alif:['الْأَلِفُ','l’alif'], ya:['الْيَاءُ','le ي'], nun:['ثُبُوتُ النُّونِ','le ن qui reste'], nonun:['حَذْفُ النُّونِ','le ن qui tombe']};
-const ST = {raf:['مَرْفُوعٌ','رَفْعِهِ','رَفْعٍ'], nasb:['مَنْصُوبٌ','نَصْبِهِ','نَصْبٍ'], jarr:['مَجْرُورٌ','جَرِّهِ','جَرٍّ'], jazm:['مَجْزُومٌ','جَزْمِهِ','جَزْمٍ']};
-const TYP = {harf:['حَرْفٌ','particule'], madi:['فِعْلٌ مَاضٍ','verbe au passé'], amr:['فِعْلُ أَمْرٍ','verbe à l’impératif']};
-const ROLE = {mud:['فِعْلٌ مُضَارِعٌ','verbe مُضَارِعٌ'], mub:['مُبْتَدَأٌ','mot qui ouvre la phrase nominale'], fail:['فَاعِلٌ','sujet du verbe'], maf:['مَفْعُولٌ بِهِ','complément du verbe'],
-  majr:['اسْمٌ','nom après une préposition'], pron:['ضَمِيرٌ','pronom après une préposition'], mdf:['مُضَافٌ إِلَيْهِ','complément du nom'], inna:['اسْمُ إِنَّ','nom de إِنَّ'], nat:['نَعْتٌ','qualificatif'], atf:['مَعْطُوفٌ','coordonné'], bad:['بَدَلٌ','mot qui précise le précédent'], zar:['ظَرْفُ زَمَانٍ','indication de temps']};
-const MAJ = s => s.charAt(0).toUpperCase() + s.slice(1);
-const Q = (t, b) => ({c:'kqabl', p:[TYP[t][0], `مَبْنِيٌّ عَلَى ${BIN[b][0]}`, 'لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ'], fr:`${MAJ(TYP[t][1])}, ${t==='harf'?'figée':'figé'} sur ${BIN[b][1]}, aucun état.`});
-const byPrep = r => r==='majr' || r==='pron' ? ' بِحَرْفِ الْجَرِّ' : '';
-const U = (r, s, g) => ({c:'kmurab', p:[ROLE[r][0], ST[s][0] + byPrep(r), `وَعَلَامَةُ ${ST[s][1]} ${SGN[g][0]}`], fr:`${MAJ(ROLE[r][1])}, au ${CATS[s].ar}, signe : ${SGN[g][1]}.`});
-const X = (r, s, b) => ({c:'kmabni', p:[ROLE[r][0], `فِي مَحَلِّ ${ST[s][2]}` + byPrep(r), `مَبْنِيٌّ عَلَى ${BIN[b][0]}`], fr:`${MAJ(ROLE[r][1])}, en position de ${CATS[s].ar}, figé sur ${BIN[b][1]}.`});
-const phrase = o => o.p.join('، ').replace(/^اسْمٌ، /, 'اسْمٌ ') + '.';
+/* Fabrique d'analyses en trois piliers : IRAB, dans core.js */
+const {BIN, SGN, ST, TYP, Q, U, X, phrase, line, CARDS} = IRAB;
 
 /* ---------- 1. Carte ---------- */
 L6.schema = {
@@ -69,10 +55,6 @@ const LINE = (before, after) => `<div class="khat" role="img" aria-label="${T('A
   <i class="kline" aria-hidden="true"></i>
   <div class="side"><small>${T('après · un état','بَعْدَ الْخَطِّ')}</small>${after.map((w,i)=>`<span class="kw ${w[1]}" lang="ar" style="--i:${before.length+i}">${w[0]}</span>`).join('')}</div>
 </div>`;
-/* Une analyse en trois piliers : [mot, 'S:V', analyse] */
-const CARD = (r, i) => `<div class="irab ${CATS[r[2].c].col}" style="--i:${i}"><div class="iw"><span lang="ar">${r[0]}</span>${refTag(r[1])}</div>
-  <div class="pil">${r[2].p.map((x,j)=>`<span lang="ar"><i>${AN(j+1)}</i>${x}</span>`).join('')}</div>${T(`<p>${r[2].fr}</p>`,'')}</div>`;
-const CARDS = rows => `<div class="irabs">${rows.map(CARD).join('')}</div>`;
 L6.prof = [
   () => `${K2()}
     <h1>${T('Une ligne entre les mots','خَطٌّ بَيْنَ الْكَلِمَاتِ')}</h1>
@@ -238,7 +220,6 @@ L6.exTitle = {fr:'Dis la formule de chaque mot', ar:'أَعْرِبْ كُلَّ
 L6.exProf = {fr:'Pour chaque mot : avant ou après la ligne ? Essaie de dire les trois piliers à voix haute, puis touche le mot pour lire la formule complète. Les mots collés ont une formule par morceau.',
              ar:'لِكُلِّ كَلِمَةٍ: أَقَبْلَ الْخَطِّ هِيَ أَمْ بَعْدَهُ؟ قُلْ أَرْكَانَهَا الثَّلَاثَةَ ثُمَّ الْمِسْهَا.'};
 L6.exLegend = () => `<div class="legend">${['kqabl','kmurab','kmabni'].map(k=>`<span class="chip ${CATS[k].col}">${T(CATS[k].fr, ar(CATS[k].ar))}</span>`).join('')}</div>`;
-const line = (o, w, note) => ({fr:`${w?`<b lang="ar" class="ar">${w}</b> : `:''}${o.fr}${note?' '+note[0]:''}<span class="formule" lang="ar" dir="rtl">${phrase(o)}</span>`, ar:`${w?`<b>${w}</b>: `:''}${phrase(o)}${note?' '+note[1]:''}`});
 /* Mot simple : M('texte', analyse, [note fr, note ar]). Mot collé : M('texte', [['morceau', analyse, note], …]). */
 const M = (t, o, note) => {
   if (!Array.isArray(o)){ const l = line(o, '', note); return W(t, o.c, l.fr, l.ar); }
