@@ -41,8 +41,8 @@ Page PDF = 2 × page du livre − 7 (pages PDF paires blanches). Sommaire du liv
 | **Module 7 — إِعْرَابُ الْمُضَارِعِ** | | | | | |
 | 28 | 27 | نَصْبُ الْمُضَارِعِ | 33 | 59 | ✅ fait (`28-nasb-al-mudari.js`) |
 | 29 | 28 | جَزْمُ الْمُضَارِعِ | 33-34 | 59-61 | ✅ fait (`29-jazm-al-mudari.js`) |
-| 30 | 29 | رَفْعُ الْمُضَارِعِ | 34 | 61 | ⏭️ **prochaine** |
-| 31 | 30 | خُلَاصَةُ إِعْرَابِ الِاسْمِ | 32 | 57 | à faire |
+| 30 | 29 | رَفْعُ الْمُضَارِعِ | 34 | 61 | ✅ fait (`30-raf-al-mudari.js`) |
+| 31 | 30 | خُلَاصَةُ إِعْرَابِ الِاسْمِ | 32 | 57 | ⏭️ **prochaine** |
 
 Notes :
 - Dans le livre, « خَطُّ الْإِعْرَابِ » (p. 13) vient **avant** « عَلَامَاتُ الْإِعْرَابِ » (p. 16) ; l'app le place
