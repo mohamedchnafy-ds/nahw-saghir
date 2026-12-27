@@ -8,7 +8,6 @@
 (function(){
 const L13 = { id:'l13', idx:12, title:{fr:'Le complément du verbe', ar:'الْمَفْعُولُ بِهِ'}, titleAr:'الْمَفْعُولُ بِهِ',
   labName:{fr:'Enquête', ar:'الْبَحْثُ عَنْهُ'},
-  corpus:false, // analyse pas encore comparée au Quranic Arabic Corpus
   ui:{ sel:'r', open:{r:true}, ex:{v:0,rev:{},open:{},seen:{0:true}}, lab:{m:0, w:0, n:0, bad:null, st:{}, x:0, la:{}} } };
 const {Q, U, X, phrase, line, CARDS} = IRAB;
 

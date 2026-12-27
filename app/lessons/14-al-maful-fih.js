@@ -8,7 +8,6 @@
 (function(){
 const L14 = { id:'l14', idx:13, title:{fr:'Quand ? Où ?', ar:'الْمَفْعُولُ فِيهِ'}, titleAr:'الْمَفْعُولُ فِيهِ',
   labName:{fr:'Repérage', ar:'مَتَى؟ أَيْنَ؟'},
-  corpus:false, // analyse pas encore comparée au Quranic Arabic Corpus
   ui:{ sel:'r', open:{r:true}, ex:{v:0,rev:{},open:{},seen:{0:true}}, lab:{m:0, w:0, n:0, bad:null, st:{}, x:0, la:{}} } };
 const {Q, U, X, phrase, line, CARDS} = IRAB;
 

@@ -8,7 +8,6 @@
 (function(){
 const L11 = { id:'l11', idx:10, title:{fr:'Inna et ses sœurs', ar:'إِنَّ وَأَخَوَاتُهَا'}, titleAr:'إِنَّ وَأَخَوَاتُهَا',
   labName:{fr:'Avec inna', ar:'دُخُولُ إِنَّ'},
-  corpus:false, // analyse pas encore comparée au Quranic Arabic Corpus
   ui:{ sel:'r', open:{r:true}, ex:{v:0,rev:{},open:{},seen:{0:true}}, lab:{m:0, w:0, n:0, bad:null, st:{}, x:0, ok:false, la:{}} } };
 const {Q, U, X, phrase, line, CARDS} = IRAB;
 

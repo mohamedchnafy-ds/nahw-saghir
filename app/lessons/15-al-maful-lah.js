@@ -3,11 +3,11 @@
    Chargé après js/core.js et avant js/app.js. Le contenu reste privé à ce bloc ;
    seule la leçon est enregistrée avec registerLesson(). Voir docs/guide-lecon.md.
    Le livre donne : la définition (le nom qui dit la cause de l'action), la question qui le trouve, et trois exemples.
-   Le partage motif / but, la nature du mot (مَصْدَرٌ), ses deux allures, la préposition et les sosies sont des ajouts. */
+   Le partage motif / but, la nature du mot (مَصْدَرٌ), ses deux allures, la préposition, les sosies
+   et les mots à deux analyses sont des ajouts. */
 (function(){
 const L15 = { id:'l15', idx:14, title:{fr:'Pourquoi ?', ar:'الْمَفْعُولُ لَهُ'}, titleAr:'الْمَفْعُولُ لَهُ',
   labName:{fr:'La raison', ar:'لِمَاذَا؟'},
-  corpus:false, // analyse pas encore comparée au Quranic Arabic Corpus
   ui:{ sel:'r', open:{r:true}, ex:{v:0,rev:{},open:{},seen:{0:true}}, lab:{m:0, w:0, n:0, bad:null, st:{}, x:0, la:{}} } };
 const {Q, U, X, phrase, line, CARDS} = IRAB;
 
@@ -21,6 +21,15 @@ const PU = g => as('mfl', U('mfl','nasb',g));
 const O = o => as('reste', o), H = b => O(Q('harf', b));
 const MJ = g => O(U('majr','jarr',g)), PR = b => O(X('pron','jarr',b));
 const MDF = g => O(U('mdf','jarr',g)), MDX = b => O(X('mdf','jarr',b));
+
+/* Autres analyses, relevées dans les livres d'iʿrâb (voir docs/sources.md, leçon 15) : [fr, ar], à ajouter à une note avec avec(). */
+const AUTRE = {
+  hal:['Autre analyse possible : حَالٌ, l’état (leçon 18).','وَيَجُوزُ أَنْ يُعْرَبَ حَالًا.'],
+  mut:['Autre analyse possible : مَفْعُولٌ مُطْلَقٌ (leçon 17).','وَيَجُوزُ أَنْ يُعْرَبَ مَفْعُولًا مُطْلَقًا.'],
+  deux:['Autres analyses possibles : حَالٌ, l’état (leçon 18), ou مَفْعُولٌ مُطْلَقٌ (leçon 17).','وَيَجُوزُ أَنْ يُعْرَبَ حَالًا أَوْ مَفْعُولًا مُطْلَقًا.'],
+  dhal:['Ici, les livres d’analyse se partagent : plusieurs y voient d’abord un حَالٌ, l’état (leçon 18).','وَقَدِ اخْتَلَفَ الْمُعْرِبُونَ فِيهِ، فَمِنْهُمْ مَنْ يُقَدِّمُ إِعْرَابَهُ حَالًا.']
+};
+const avec = (note, k) => [`${note[0]} ${AUTRE[k][0]}`, `${note[1]} ${AUTRE[k][1]}`];
 
 /* ---------- 1. Carte ---------- */
 L15.schema = {
@@ -36,7 +45,7 @@ L15.tree = N('الْمَفْعُولُ لَهُ','pourquoi ?','nasb',I('Le nom q
   ]),
   N('حُكْمُهُ: النَّصْبُ','son état : le نَصْبٌ','nasb',I('Comme les autres مَفَاعِيلُ. Dans tous les exemples de la leçon, le signe est la fatḥa.','كَسَائِرِ الْمَفَاعِيلِ، وَعَلَامَتُهُ الْفَتْحَةُ فِي أَمْثِلَةِ هَذَا الدَّرْسِ.'),null,[
     N('مُنَوَّنٌ','seul, avec tanwîn',null,I('Le mot n’a pas besoin de suite.','غَيْرُ مُضَافٍ.'),[['حَسَدًا','2:109'],['بَغْيًا','10:90']]),
-    N('مُضَافٌ','avec une suite, sans tanwîn',null,I('« Par crainte »… de quoi ? Le mot suivant le complète, au جَرٌّ.','وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.'),[['خَشْيَةَ إِمْلَاقٍ','17:31'],['رِئَاءَ النَّاسِ','4:38']])
+    N('مُضَافٌ','avec une suite, sans tanwîn',null,I('« Par crainte »… de quoi ? Le mot suivant le complète, au جَرٌّ.','وَمَا بَعْدَهُ مُضَافٌ إِلَيْهِ.'),[['خَشْيَةَ إِمْلَاقٍ','17:31'],['ابْتِغَاءَ الْفِتْنَةِ','3:7']])
   ]),
   N('مَعَ حَرْفِ الْجَرِّ','avec une préposition','jarr',I('La raison peut aussi suivre لِـ, مِنْ ou بِـ. Le nom est alors au جَرٌّ : ce n’est plus un مَفْعُولٌ لَهُ. Complément au livre.','قَدْ يُذْكَرُ السَّبَبُ بَعْدَ اللَّامِ أَوْ «مِنْ» أَوِ الْبَاءِ، فَيَكُونُ مَجْرُورًا. وَهَذَا زِيَادَةٌ عَلَى الْكِتَابِ.'),null,[
     N('مِنْ','à cause de',null,null,[['أَوْلَادَكُمْ مِنْ إِمْلَاقٍ','6:151']]),
@@ -75,7 +84,7 @@ L15.prof = [
     ${ROWS([['zah',['لَأَمْسَكْتُمْ خَشْيَةَ الْإِنْفَاقِ','17:100'],'خَشْيَةَ',{fr:'« … vous (les) retiendriez, par crainte de dépenser. » Retenir pourquoi ? Par crainte.',ar:'لِمَاذَا يُمْسِكُونَ؟ خَشْيَةَ الْإِنْفَاقِ.'}],
             ['zah',['وَالَّذِينَ صَبَرُوا ابْتِغَاءَ وَجْهِ رَبِّهِمْ','13:22'],'ابْتِغَاءَ',{fr:'« Et ceux qui ont patienté en recherchant la Face de leur Seigneur. » Patienter pourquoi ?',ar:'لِمَاذَا صَبَرُوا؟ ابْتِغَاءَ وَجْهِ رَبِّهِمْ.'}],
             ['zah',['وَأَعْيُنُهُمْ تَفِيضُ مِنَ الدَّمْعِ حَزَنًا','9:92'],'حَزَنًا',{fr:'« … les yeux débordant de larmes, de tristesse… » Pourquoi ces larmes ? La tristesse.',ar:'لِمَاذَا تَفِيضُ أَعْيُنُهُمْ؟ حَزَنًا.'}],
-            ['zah',['يُنْفِقُونَ أَمْوَالَهُمْ رِئَاءَ النَّاسِ','4:38'],'رِئَاءَ',{fr:'« … ils dépensent leurs biens pour être vus des gens. » La même action que tout à l’heure, mais une autre raison.',ar:'لِمَاذَا يُنْفِقُونَ؟ رِئَاءَ النَّاسِ. الْفِعْلُ وَاحِدٌ وَالسَّبَبُ مُخْتَلِفٌ.'}]])}
+            ['zah',['يُنْفِقُونَ أَمْوَالَهُمْ رِئَاءَ النَّاسِ','4:38'],'رِئَاءَ',{fr:`« … ils dépensent leurs biens pour être vus des gens. » La même action que tout à l’heure, mais une autre raison. ${AUTRE.dhal[0]}`,ar:`لِمَاذَا يُنْفِقُونَ؟ رِئَاءَ النَّاسِ. الْفِعْلُ وَاحِدٌ وَالسَّبَبُ مُخْتَلِفٌ. ${AUTRE.dhal[1]}`}]])}
     <div class="note">${T('Compare le premier écran et ce dernier exemple : même verbe, même complément. Un seul mot change, et tout le sens de l’acte avec lui.','قَارِنْ هَذَا الْمِثَالَ بِآيَةِ «ابْتِغَاءَ مَرْضَاتِ اللَّهِ»: كَلِمَةٌ وَاحِدَةٌ غَيَّرَتْ مَعْنَى الْعَمَلِ.')}</div>${REPLAY()}`,
   () => `${K2()}
     <h1>${T('Ce qui pousse, ce qu’on vise','الدَّافِعُ وَالْغَايَةُ')}</h1>
@@ -125,6 +134,15 @@ L15.prof = [
             ['oth',['وَكَلَّمَ اللَّهُ مُوسَىٰ تَكْلِيمًا','4:164'],'مَفْعُولٌ مُطْلَقٌ',{fr:'« Et Allah parla à Moïse, de vive parole. » Le nom reprend le verbe lui-même : كَلَّمَ, تَكْلِيمًا. Il renforce, il n’explique pas. C’est la leçon 17.',ar:'مَصْدَرُ الْفِعْلِ نَفْسِهِ، فَهُوَ يُؤَكِّدُهُ وَلَا يُبَيِّنُ سَبَبَهُ. وَسَيَأْتِي فِي الدَّرْسِ السَّابِعَ عَشَرَ.'}]])}
     <div class="note">${T('Le test : traduis avec « par » ou « pour » devant le mot. « Ils invoquent <b>par</b> crainte » : le sens tient. « Nous ne voulons <b>par</b> récompense » : il s’écroule. Cherche alors un autre rôle.','وَالِاخْتِبَارُ: ضَعْ قَبْلَ الِاسْمِ «بِسَبَبِ» أَوْ «مِنْ أَجْلِ». فَإِنِ اسْتَقَامَ الْمَعْنَى فَهُوَ مَفْعُولٌ لَهُ، وَإِلَّا فَابْحَثْ عَنْ مَوْقِعٍ آخَرَ.')}</div>${REPLAY()}`,
   () => `${K2()}
+    <h1>${T('Deux analyses possibles','إِعْرَابَانِ جَائِزَانِ')}</h1>
+    <div class="prof">${PROF()}
+      <p>${T('Il arrive que deux professeurs analysent le même mot de deux façons, et que tous deux aient raison. Tout dépend de la question qu’on pose.','قَدْ يُعْرَبُ الِاسْمُ الْوَاحِدُ إِعْرَابَيْنِ، وَكِلَاهُمَا صَحِيحٌ. وَالْفَرْقُ فِي السُّؤَالِ.')}</p>
+    </div>
+    ${ROWS([['zah',['يَدْعُونَ رَبَّهُمْ خَوْفًا وَطَمَعًا','32:16'],'مَفْعُولٌ لَهُ',{fr:'<b>Pourquoi</b> invoquent-ils ? Par crainte et par espoir.',ar:'<b>لِمَاذَا</b> يَدْعُونَ؟ مِنْ أَجْلِ الْخَوْفِ وَالطَّمَعِ.'}],
+            ['nak',['يَدْعُونَ رَبَّهُمْ خَوْفًا وَطَمَعًا','32:16'],'حَالٌ',{fr:'<b>Dans quel état</b> invoquent-ils ? Craignant et espérant. C’est la leçon 18.',ar:'<b>كَيْفَ</b> يَدْعُونَ؟ خَائِفِينَ طَامِعِينَ. وَهُوَ الدَّرْسُ الثَّامِنَ عَشَرَ.'}]])}
+    <div class="card" style="margin-top:12px"><p style="margin:0">${T(`Regarde les deux fins : elles sont pareilles. Dans les deux cas, le mot est au ${ar('نَصْبٌ')}. Seul le nom de son rôle change. Pour certains mots, on propose aussi ${ar('مَفْعُولٌ مُطْلَقٌ')} (leçon 17).`,'الْكَلِمَةُ <b>مَنْصُوبَةٌ</b> فِي الْحَالَيْنِ، وَلَا يَتَغَيَّرُ إِلَّا اسْمُ مَوْقِعِهَا. وَيُعْرَبُ بَعْضُ هَذِهِ الْأَسْمَاءِ <b>مَفْعُولًا مُطْلَقًا</b> أَيْضًا.')}</p></div>
+    <div class="note">${T('Dans cette leçon, on répond toujours à « pourquoi ? ». Quand un mot admet une autre analyse courante, l’app te le dit. Si ton professeur choisit l’autre, tu ne t’es pas trompé. Cet écran complète le livre.','وَنَحْنُ فِي هَذَا الدَّرْسِ نَخْتَارُ الْمَفْعُولَ لَهُ، وَنُنَبِّهُ عَلَى الْإِعْرَابِ الْآخَرِ إِذَا كَانَ مَشْهُورًا. وَهَذَا زِيَادَةٌ عَلَى الْكِتَابِ.')}</div>${REPLAY()}`,
+  () => `${K2()}
     <h1>${T('La méthode : trois questions','الطَّرِيقَةُ: ثَلَاثَةُ أَسْئِلَةٍ')}</h1>
     <div class="prof">${PROF()}
       <p>${T('Tu as maintenant trois des cinq مَفَاعِيلُ. Tous sont au نَصْبٌ : c’est la question qui les distingue.','عَرَفْتَ الْآنَ ثَلَاثَةً مِنَ الْمَفَاعِيلِ الْخَمْسَةِ. وَحُكْمُهَا وَاحِدٌ، وَالسُّؤَالُ يُمَيِّزُهَا.')}</p>
@@ -142,27 +160,28 @@ L15.prof = [
 
 /* ---------- 3. Laboratoire ----------
    Atelier 1, trois touches : v = place du verbe ; z = place du مَفْعُولٌ لَهُ ; s = motif ou but.
-   Atelier 2 (duoOrder place le مَفْعُولٌ لَهُ en bas une fois sur deux) : le même mot dans deux passages. z = passage où il dit pourquoi, o = l'autre passage (n : place du mot), r = son rôle dans l'autre. */
+   Atelier 2 (duoOrder place le مَفْعُولٌ لَهُ en bas une fois sur deux) : le même mot dans deux passages. z = passage où il dit pourquoi, o = l'autre passage (n : place du mot), r = son rôle dans l'autre.
+   alt (les deux ateliers) = clé de AUTRE, si le مَفْعُولٌ لَهُ admet une autre analyse courante. */
 const LAB = [
   {k:'tap', ref:'2:265', words:['يُنْفِقُونَ','أَمْوَالَهُمُ','ابْتِغَاءَ','مَرْضَاتِ','اللَّهِ'], v:0, z:2, s:'lbut', fr:'« Ils dépensent leurs biens, en recherchant l’agrément d’Allah. » أَمْوَالَهُمُ répond à « quoi ? », ابْتِغَاءَ à « pourquoi ? ».', arr:'أَنْفَقُوا مَاذَا؟ أَمْوَالَهُمْ. وَلِمَاذَا؟ ابْتِغَاءَ مَرْضَاتِ اللَّهِ.'},
   {k:'tap', ref:'17:100', words:['لَأَمْسَكْتُمْ','خَشْيَةَ','الْإِنْفَاقِ'], v:0, z:1, s:'lpou', fr:'« Vous (les) retiendriez, par crainte de dépenser. » La crainte est là d’abord. الْإِنْفَاقِ la complète : crainte de quoi ?', arr:'الْخَشْيَةُ دَفَعَتْهُمْ إِلَى الْإِمْسَاكِ، وَ«الْإِنْفَاقِ» مُضَافٌ إِلَيْهِ.'},
   {k:'tap', ref:'13:22', words:['صَبَرُوا','ابْتِغَاءَ','وَجْهِ','رَبِّهِمْ'], v:0, z:1, s:'lbut', fr:'« Ils ont patienté en recherchant la Face de leur Seigneur. » C’est ce qu’ils visent.', arr:'لِمَاذَا صَبَرُوا؟ ابْتِغَاءَ وَجْهِ رَبِّهِمْ.'},
-  {k:'tap', ref:'9:92', words:['وَأَعْيُنُهُمْ','تَفِيضُ','مِنَ','الدَّمْعِ','حَزَنًا'], v:1, z:4, s:'lpou', fr:'« Leurs yeux débordent de larmes, de tristesse. » On ne pleure pas pour être triste : la tristesse vient avant.', arr:'الْحَزَنُ سَبَبُ الدَّمْعِ.'},
+  {k:'tap', ref:'9:92', words:['وَأَعْيُنُهُمْ','تَفِيضُ','مِنَ','الدَّمْعِ','حَزَنًا'], v:1, z:4, s:'lpou', fr:'« Leurs yeux débordent de larmes, de tristesse. » On ne pleure pas pour être triste : la tristesse vient avant.', arr:'الْحَزَنُ سَبَبُ الدَّمْعِ.', alt:'deux'},
   {k:'tap', ref:'17:59', words:['وَمَا','نُرْسِلُ','بِالْآيَاتِ','إِلَّا','تَخْوِيفًا'], v:1, z:4, s:'lbut', fr:'« Nous n’envoyons les signes que pour avertir par la crainte. » إِلَّا, « sauf », ne change rien : le mot répond toujours à « pourquoi ? ».', arr:'التَّخْوِيفُ هُوَ الْمَقْصُودُ بِالْإِرْسَالِ.'},
   {k:'tap', ref:'17:31', words:['وَلَا','تَقْتُلُوا','أَوْلَادَكُمْ','خَشْيَةَ','إِمْلَاقٍ'], v:1, z:3, s:'lpou', fr:'« Et ne tuez pas vos enfants par crainte de la pauvreté. » Le verset interdit l’acte et nomme ce qui y poussait.', arr:'«خَشْيَةَ» مَفْعُولٌ لَهُ، وَ«أَوْلَادَكُمْ» مَفْعُولٌ بِهِ.'},
-  {k:'tap', ref:'4:38', words:['يُنْفِقُونَ','أَمْوَالَهُمْ','رِئَاءَ','النَّاسِ'], v:0, z:2, s:'lbut', fr:'« Ils dépensent leurs biens pour être vus des gens. » Être vus : voilà ce qu’ils cherchent.', arr:'يُرِيدُونَ أَنْ يَرَاهُمُ النَّاسُ.'},
+  {k:'tap', ref:'2:272', words:['وَمَا','تُنْفِقُونَ','إِلَّا','ابْتِغَاءَ','وَجْهِ','اللَّهِ'], v:1, z:3, s:'lbut', fr:'« Et vous ne dépensez qu’en recherchant la Face d’Allah. » C’est ce qu’on vise en dépensant.', arr:'لِمَاذَا يُنْفِقُونَ؟ ابْتِغَاءَ وَجْهِ اللَّهِ.'},
   {k:'tap', ref:'2:19', words:['يَجْعَلُونَ','أَصَابِعَهُمْ','فِي','آذَانِهِمْ','مِنَ','الصَّوَاعِقِ','حَذَرَ','الْمَوْتِ'], v:0, z:6, s:'lpou', fr:'« Ils mettent leurs doigts dans leurs oreilles, à cause de la foudre, par crainte de la mort. » الصَّوَاعِقِ dit aussi pourquoi, mais après مِنْ : elle est au جَرٌّ.', arr:'«الصَّوَاعِقِ» مَجْرُورٌ بِـ«مِنْ»، وَ«حَذَرَ» مَفْعُولٌ لَهُ.'},
   {k:'tap', ref:'2:243', words:['خَرَجُوا','مِنْ','دِيَارِهِمْ','وَهُمْ','أُلُوفٌ','حَذَرَ','الْمَوْتِ'], v:0, z:5, s:'lpou', fr:'« Ils sortirent de leurs demeures, par milliers, par crainte de la mort. » Le mot peut être loin du verbe.', arr:'لِمَاذَا خَرَجُوا؟ حَذَرَ الْمَوْتِ.'}
 ];
 const DUO = [
   {z:{k:'tap', ref:'17:100', words:['لَأَمْسَكْتُمْ','خَشْيَةَ','الْإِنْفَاقِ'], n:1}, o:{k:'tap', ref:'59:21', words:['خَاشِعًا','مُتَصَدِّعًا','مِنْ','خَشْيَةِ','اللَّهِ'], n:3}, r:'zmaj', fr:'« Par crainte de dépenser », puis « humble et fendu par crainte d’Allah ». Le sens est proche, mais مِنْ met le second au جَرٌّ : regarde sa kasra.', arr:'سَبَقَهُ فِي الثَّانِي حَرْفُ الْجَرِّ «مِنْ» فَجَرَّهُ.'},
-  {z:{k:'tap', ref:'9:82', words:['وَلْيَبْكُوا','كَثِيرًا','جَزَاءً'], n:2}, o:{k:'tap', ref:'76:9', words:['لَا','نُرِيدُ','مِنْكُمْ','جَزَاءً'], n:3}, r:'mafb', fr:'« Nous ne voulons de vous aucune récompense » : vouloir quoi ? « Qu’ils pleurent beaucoup, en rétribution… » : pourquoi pleurer ? Les deux fins sont pourtant identiques.', arr:'هُوَ جَوَابُ «مَاذَا؟» مَعَ «نُرِيدُ»، وَجَوَابُ «لِمَاذَا؟» مَعَ «لْيَبْكُوا».'},
-  {z:{k:'tap', ref:'32:16', words:['يَدْعُونَ','رَبَّهُمْ','خَوْفًا','وَطَمَعًا'], n:2}, o:{k:'tap', ref:'33:19', words:['فَإِذَا','جَاءَ','الْخَوْفُ'], n:2}, r:'fail', fr:'« Ils invoquent leur Seigneur par crainte et par espoir. » Puis « quand vient la peur » : c’est elle qui vient, elle est au رَفْعٌ.', arr:'الْخَوْفُ فِي الثَّانِي هُوَ الَّذِي جَاءَ.'},
-  {z:{k:'tap', ref:'21:107', words:['وَمَا','أَرْسَلْنَاكَ','إِلَّا','رَحْمَةً','لِلْعَالَمِينَ'], n:3}, o:{k:'tap', ref:'3:8', words:['وَهَبْ','لَنَا','مِنْ','لَدُنْكَ','رَحْمَةً'], n:4}, r:'mafb', fr:'« Et accorde-nous, de Ta part, une miséricorde » : accorder quoi ? « Nous ne t’avons envoyé que par miséricorde pour les mondes » : envoyer pourquoi ?', arr:'الرَّحْمَةُ فِي «هَبْ لَنَا» هِيَ الشَّيْءُ الْمَوْهُوبُ.'},
-  {z:{k:'tap', ref:'21:35', words:['وَنَبْلُوكُمْ','بِالشَّرِّ','وَالْخَيْرِ','فِتْنَةً'], n:3}, o:{k:'tap', ref:'8:25', words:['وَاتَّقُوا','فِتْنَةً'], n:1}, r:'mafb', fr:'« Nous vous éprouvons par le mal et par le bien, pour vous tester » : pourquoi ? « Et craignez une épreuve » : craindre quoi ?', arr:'التَّقْوَى وَقَعَتْ عَلَى الْفِتْنَةِ فِي الثَّانِي.'},
-  {z:{k:'tap', ref:'79:33', words:['مَتَاعًا','لَكُمْ','وَلِأَنْعَامِكُمْ'], n:0}, o:{k:'tap', ref:'40:39', words:['هَٰذِهِ','الْحَيَاةُ','الدُّنْيَا','مَتَاعٌ'], n:3}, r:'khab', fr:'« Cette vie d’ici-bas n’est qu’une jouissance » : c’est ce qu’on en dit. « Pour votre jouissance et celle de vos bêtes » : l’action est dans les versets d’avant, où Allah étend la terre et ancre les montagnes. Pourquoi ? Pour vous.', arr:'«مَتَاعٌ» خَبَرٌ مَرْفُوعٌ. وَأَمَّا «مَتَاعًا» فَسَبَبُ مَا ذُكِرَ فِي الْآيَاتِ قَبْلَهُ.'},
-  {z:{k:'tap', ref:'9:92', words:['تَفِيضُ','مِنَ','الدَّمْعِ','حَزَنًا'], n:3}, o:{k:'tap', ref:'35:34', words:['أَذْهَبَ','عَنَّا','الْحَزَنَ'], n:2}, r:'mafb', fr:'« (Leurs yeux) débordent de larmes, de tristesse » : pourquoi ? « (Louange à Allah qui) a éloigné de nous la tristesse » : éloigner quoi ?', arr:'الْحَزَنُ فِي الثَّانِي هُوَ الَّذِي أُذْهِبَ.'},
-  {z:{k:'tap', ref:'27:14', words:['وَجَحَدُوا','بِهَا','وَاسْتَيْقَنَتْهَا','أَنْفُسُهُمْ','ظُلْمًا','وَعُلُوًّا'], n:4}, o:{k:'tap', ref:'4:160', words:['فَبِظُلْمٍ','مِنَ','الَّذِينَ','هَادُوا'], n:0}, r:'zmaj', fr:'« C’est à cause d’une injustice de ceux qui… » : la préposition بِـ, collée au mot, le met au جَرٌّ. « Ils les nièrent, alors qu’au fond d’eux ils en étaient sûrs, par injustice et par orgueil » : pourquoi nier ?', arr:'الْبَاءُ حَرْفُ جَرٍّ، وَهِيَ تُبَيِّنُ السَّبَبَ أَيْضًا.'}
+  {z:{k:'tap', ref:'9:82', words:['وَلْيَبْكُوا','كَثِيرًا','جَزَاءً'], n:2}, o:{k:'tap', ref:'76:9', words:['لَا','نُرِيدُ','مِنْكُمْ','جَزَاءً'], n:3}, r:'mafb', fr:'« Nous ne voulons de vous aucune récompense » : vouloir quoi ? « Qu’ils pleurent beaucoup, en rétribution… » : pourquoi pleurer ? Les deux fins sont pourtant identiques.', arr:'هُوَ جَوَابُ «مَاذَا؟» مَعَ «نُرِيدُ»، وَجَوَابُ «لِمَاذَا؟» مَعَ «لْيَبْكُوا».', alt:'mut'},
+  {z:{k:'tap', ref:'32:16', words:['يَدْعُونَ','رَبَّهُمْ','خَوْفًا','وَطَمَعًا'], n:2}, o:{k:'tap', ref:'33:19', words:['فَإِذَا','جَاءَ','الْخَوْفُ'], n:2}, r:'fail', fr:'« Ils invoquent leur Seigneur par crainte et par espoir. » Puis « quand vient la peur » : c’est elle qui vient, elle est au رَفْعٌ.', arr:'الْخَوْفُ فِي الثَّانِي هُوَ الَّذِي جَاءَ.', alt:'deux'},
+  {z:{k:'tap', ref:'21:107', words:['وَمَا','أَرْسَلْنَاكَ','إِلَّا','رَحْمَةً','لِلْعَالَمِينَ'], n:3}, o:{k:'tap', ref:'3:8', words:['وَهَبْ','لَنَا','مِنْ','لَدُنْكَ','رَحْمَةً'], n:4}, r:'mafb', fr:'« Et accorde-nous, de Ta part, une miséricorde » : accorder quoi ? « Nous ne t’avons envoyé que par miséricorde pour les mondes » : envoyer pourquoi ?', arr:'الرَّحْمَةُ فِي «هَبْ لَنَا» هِيَ الشَّيْءُ الْمَوْهُوبُ.', alt:'hal'},
+  {z:{k:'tap', ref:'21:35', words:['وَنَبْلُوكُمْ','بِالشَّرِّ','وَالْخَيْرِ','فِتْنَةً'], n:3}, o:{k:'tap', ref:'8:25', words:['وَاتَّقُوا','فِتْنَةً'], n:1}, r:'mafb', fr:'« Nous vous éprouvons par le mal et par le bien, pour vous tester » : pourquoi ? « Et craignez une épreuve » : craindre quoi ?', arr:'التَّقْوَى وَقَعَتْ عَلَى الْفِتْنَةِ فِي الثَّانِي.', alt:'deux'},
+  {z:{k:'tap', ref:'79:33', words:['مَتَاعًا','لَكُمْ','وَلِأَنْعَامِكُمْ'], n:0}, o:{k:'tap', ref:'40:39', words:['هَٰذِهِ','الْحَيَاةُ','الدُّنْيَا','مَتَاعٌ'], n:3}, r:'khab', fr:'« Cette vie d’ici-bas n’est qu’une jouissance » : c’est ce qu’on en dit. « Pour votre jouissance et celle de vos bêtes » : l’action est dans les versets d’avant, où Allah étend la terre et ancre les montagnes. Pourquoi ? Pour vous.', arr:'«مَتَاعٌ» خَبَرٌ مَرْفُوعٌ. وَأَمَّا «مَتَاعًا» فَسَبَبُ مَا ذُكِرَ فِي الْآيَاتِ قَبْلَهُ.', alt:'mut'},
+  {z:{k:'tap', ref:'9:92', words:['تَفِيضُ','مِنَ','الدَّمْعِ','حَزَنًا'], n:3}, o:{k:'tap', ref:'35:34', words:['أَذْهَبَ','عَنَّا','الْحَزَنَ'], n:2}, r:'mafb', fr:'« (Leurs yeux) débordent de larmes, de tristesse » : pourquoi ? « (Louange à Allah qui) a éloigné de nous la tristesse » : éloigner quoi ?', arr:'الْحَزَنُ فِي الثَّانِي هُوَ الَّذِي أُذْهِبَ.', alt:'deux'},
+  {z:{k:'tap', ref:'3:19', words:['جَاءَهُمُ','الْعِلْمُ','بَغْيًا','بَيْنَهُمْ'], n:2}, o:{k:'tap', ref:'6:146', words:['ذَٰلِكَ','جَزَيْنَاهُمْ','بِبَغْيِهِمْ'], n:2}, r:'zmaj', fr:'« Ainsi les avons-Nous rétribués pour leur injustice » : la préposition بِـ, collée au mot, le met au جَرٌّ. « (Ils ne se sont divisés) qu’après que la science leur fut venue, par agressivité entre eux » : pourquoi se diviser ?', arr:'الْبَاءُ حَرْفُ جَرٍّ، وَهِيَ تُبَيِّنُ السَّبَبَ أَيْضًا.'}
 ];
 const ROLES = ['fail','mafb','khab','zmaj'];
 const ASK = [
@@ -186,7 +205,7 @@ const count = (o, n) => `<p class="step-label">${T(`${Object.keys(o).length} / $
 const nextBtn = () => `<div class="center" style="margin-top:12px"><button class="btn" type="button" data-l15next="1">${T('Passage suivant','الْمَقْطَعُ التَّالِي')}</button></div>`;
 const optBtn = (id, a, fr, d) => `<button type="button" data-l15a="${id}" class="${d.bad===id?'wrong':''}"><span lang="ar">${a}</span>${fr?T(`<small>${fr}</small>`,''):''}</button>`;
 const ask = (d, hint, q) => `<p class="step-label" role="status">${d.bad!==null ? `<span style="color:var(--bad)">${T('Pas encore.','لَيْسَ كَذَلِكَ.')}</span> ${L(hint)}` : L(q)}</p>`;
-const msg = w => `<div class="lab-msg">${T(w.fr, w.arr)}</div>`;
+const msg = w => `<div class="lab-msg">${T(w.fr, w.arr)}${w.alt ? `<br><small>${T(...AUTRE[w.alt])}</small>` : ''}</div>`;
 const catBtns = (ks, d) => `<div class="signs c2" role="group">${ks.map(k=>optBtn(k, CATS[k].ar, CATS[k].fr, d)).join('')}</div>`;
 const catChip = k => `<div style="margin-top:6px"><span class="chip ${CATS[k].col}">${T(CATS[k].fr, CATS[k].ar)}</span></div>`;
 const labFind = d => {
@@ -277,7 +296,7 @@ L15.verses = [
   {ref:'32:16', tr:'… ils invoquent leur Seigneur, par crainte et par espoir…', words:[
     M('يَدْعُونَ', [['يَدْعُونَ',RAF5],WAW]),
     M('رَبَّهُمْ', [['رَبَّ',MU('fatha'),['Invoquer qui ? Leur Seigneur.','وَهُوَ جَوَابُ «مَنْ؟».']],['هُمْ',MDX('suk')]]),
-    M('خَوْفًا', PU('fatha'), ['Invoquer pourquoi ? Par crainte.','وَهُوَ جَوَابُ «لِمَاذَا؟».']),
+    M('خَوْفًا', PU('fatha'), avec(['Invoquer pourquoi ? Par crainte.','وَهُوَ جَوَابُ «لِمَاذَا؟».'],'deux')),
     M('وَطَمَعًا', [['وَ',H('fat')],['طَمَعًا',O(U('atf','nasb','fatha')),['Une seconde raison, l’espoir, reliée à خَوْفًا par « et ».','عَلَى «خَوْفًا».']]])]},
   {ref:'17:100', tr:'… alors vous (les) retiendriez, par crainte de dépenser…', words:[
     M('إِذًا', H('suk'), ['« Alors ».','وَهِيَ حَرْفُ جَوَابٍ.']),
@@ -298,31 +317,31 @@ L15.verses = [
     M('تَفِيضُ', V(U('mud','raf','damma')), CACHE('هِيَ')),
     M('مِنَ', H('suk'), LIAISON),
     M('الدَّمْعِ', MJ('kasra')),
-    M('حَزَنًا', PU('fatha'), ['Pourquoi ces larmes ? De tristesse.','وَهُوَ جَوَابُ «لِمَاذَا؟».'])]},
+    M('حَزَنًا', PU('fatha'), avec(['Pourquoi ces larmes ? De tristesse.','وَهُوَ جَوَابُ «لِمَاذَا؟».'],'deux'))]},
   {ref:'4:38', tr:'… ils dépensent leurs biens pour être vus des gens…', words:[
     M('يُنْفِقُونَ', [['يُنْفِقُونَ',RAF5],WAW]),
     M('أَمْوَالَهُمْ', [['أَمْوَالَ',MU('fatha'),['Dépenser quoi ? Leurs biens.','وَهُوَ جَوَابُ «مَاذَا؟».']],['هُمْ',MDX('suk')]]),
-    M('رِئَاءَ', PU('fatha'), ['Dépenser pourquoi ? Pour se montrer.','وَهُوَ جَوَابُ «لِمَاذَا؟»، وَهُوَ مُضَافٌ.']),
+    M('رِئَاءَ', PU('fatha'), avec(['Dépenser pourquoi ? Pour se montrer.','وَهُوَ جَوَابُ «لِمَاذَا؟»، وَهُوَ مُضَافٌ.'],'dhal')),
     M('النَّاسِ', MDF('kasra'))]},
   {ref:'17:59', tr:'… et Nous n’envoyons les signes que pour avertir par la crainte.', words:[
     M('وَمَا', [['وَ',H('fat')],['مَا',H('suk'),['Il nie.','وَهِيَ نَافِيَةٌ.']]]),
     M('نُرْسِلُ', V(U('mud','raf','damma')), CACHE('نَحْنُ')),
     M('بِالْآيَاتِ', [['بِـ',H('kas')],['الْآيَاتِ',MJ('kasra')]]),
     M('إِلَّا', H('suk'), ['Avec مَا, il donne « ne… que ».','وَهِيَ مَعَ «مَا» لِلْحَصْرِ.']),
-    M('تَخْوِيفًا', PU('fatha'), ['Envoyer pourquoi ? Pour avertir par la crainte.','وَهُوَ جَوَابُ «لِمَاذَا؟».'])]},
+    M('تَخْوِيفًا', PU('fatha'), avec(['Envoyer pourquoi ? Pour avertir par la crainte.','وَهُوَ جَوَابُ «لِمَاذَا؟».'],'hal'))]},
   {ref:'21:107', tr:'Et Nous ne t’avons envoyé que par miséricorde pour les mondes.', words:[
     M('وَمَا', [['وَ',H('fat')],['مَا',H('suk'),['Il nie.','وَهِيَ نَافِيَةٌ.']]]),
     M('أَرْسَلْنَاكَ', [['أَرْسَلْـ',V(Q('madi','suk'))],['ـنَا',FX('suk')],['كَ',MX('fat'),['Envoyer qui ? Toi, le Prophète.','وَهُوَ الْمُرْسَلُ.']]]),
     M('إِلَّا', H('suk'), ['Avec مَا, il donne « ne… que ».','وَهِيَ مَعَ «مَا» لِلْحَصْرِ.']),
-    M('رَحْمَةً', PU('fatha'), ['Envoyer pourquoi ? Par miséricorde.','وَهُوَ جَوَابُ «لِمَاذَا؟».']),
+    M('رَحْمَةً', PU('fatha'), avec(['Envoyer pourquoi ? Par miséricorde.','وَهُوَ جَوَابُ «لِمَاذَا؟».'],'hal')),
     M('لِلْعَالَمِينَ', [['لِـ',H('kas')],['الْعَالَمِينَ',MJ('ya')]])]},
   {ref:'21:35', tr:'… et Nous vous éprouvons par le mal et par le bien, pour vous tester…', words:[
     M('وَنَبْلُوكُمْ', [['وَ',H('fat')],['نَبْلُو',V(U('mud','raf','dammaq')),CACHE('نَحْنُ')],['كُمْ',MX('suk'),['Éprouver qui ? Vous.','وَهُوَ جَوَابُ «مَنْ؟».']]]),
     M('بِالشَّرِّ', [['بِـ',H('kas')],['الشَّرِّ',MJ('kasra')]]),
     M('وَالْخَيْرِ', [['وَ',H('fat')],['الْخَيْرِ',O(U('atf','jarr','kasra')),['Il est relié à الشَّرِّ.','عَلَى «الشَّرِّ».']]]),
-    M('فِتْنَةً', PU('fatha'), ['Éprouver pourquoi ? Pour vous mettre à l’épreuve.','وَهُوَ جَوَابُ «لِمَاذَا؟».'])]},
+    M('فِتْنَةً', PU('fatha'), avec(['Éprouver pourquoi ? Pour vous mettre à l’épreuve.','وَهُوَ جَوَابُ «لِمَاذَا؟».'],'deux'))]},
   {ref:'79:33', tr:'… pour votre jouissance et celle de vos bêtes.', words:[
-    M('مَتَاعًا', PU('fatha'), ['L’action est dans les versets d’avant : Allah a étendu la terre et ancré les montagnes. Pourquoi ? Pour que vous en profitiez.','وَالْفِعْلُ فِي الْآيَاتِ قَبْلَهُ.']),
+    M('مَتَاعًا', PU('fatha'), avec(['L’action est dans les versets d’avant : Allah a étendu la terre et ancré les montagnes. Pourquoi ? Pour que vous en profitiez.','وَالْفِعْلُ فِي الْآيَاتِ قَبْلَهُ.'],'mut')),
     M('لَكُمْ', [['لَـ',H('fat')],['كُمْ',PR('suk')]]),
     M('وَلِأَنْعَامِكُمْ', [['وَ',H('fat')],['لِـ',H('kas')],['أَنْعَامِ',MJ('kasra')],['كُمْ',MDX('suk')]])]},
   {ref:'17:31', tr:'Et ne tuez pas vos enfants par crainte de la pauvreté…', words:[
@@ -369,22 +388,22 @@ L15.Q = [
   C15('lrole','2:74','وَإِنَّ مِنْهَا لَمَا يَهْبِطُ مِنْ ','خَشْيَةِ',' اللَّهِ','zmaj','« Et il en est (des pierres) qui s’effondrent par crainte d’Allah. » La kasra le montre : une préposition commande.','اسْمٌ مَجْرُورٌ بِـ«مِنْ».'),
   C15('lrole','3:8','وَهَبْ لَنَا مِنْ لَدُنْكَ ','رَحْمَةً','','mafb','« Et accorde-nous, de Ta part, une miséricorde. » Accorder quoi ? Une miséricorde.','جَوَابُ «مَاذَا؟»: مَفْعُولٌ بِهِ.'),
   C15('lrole','71:5','دَعَوْتُ قَوْمِي ','لَيْلًا',' وَنَهَارًا','zzam','« J’ai appelé mon peuple, de nuit et de jour. » Quand ?','جَوَابُ «مَتَى؟»: ظَرْفُ زَمَانٍ.'),
-  C15('lrole','10:90','فَأَتْبَعَهُمْ فِرْعَوْنُ وَجُنُودُهُ ','بَغْيًا',' وَعَدْوًا','mfl','« Pharaon et ses armées les poursuivirent, par injustice et par hostilité. » Pourquoi ? Par injustice.','جَوَابُ «لِمَاذَا؟».'),
+  C15('lrole','10:90','فَأَتْبَعَهُمْ فِرْعَوْنُ وَجُنُودُهُ ','بَغْيًا',' وَعَدْوًا','mfl',...avec(['« Pharaon et ses armées les poursuivirent, par injustice et par hostilité. » Pourquoi ? Par injustice.','جَوَابُ «لِمَاذَا؟».'],'hal')),
   C15('lrole','4:160','فَبِ','ظُلْمٍ',' مِنَ الَّذِينَ هَادُوا','zmaj','« C’est à cause d’une injustice de ceux qui… » Le بِـ est une préposition collée au nom.','اسْمٌ مَجْرُورٌ بِالْبَاءِ.'),
   C15('lsens','17:100','لَأَمْسَكْتُمْ ','خَشْيَةَ',' الْإِنْفَاقِ','lpou','« … par crainte de dépenser. » La crainte est là avant le geste.','الْخَشْيَةُ قَبْلَ الْإِمْسَاكِ.'),
   C15('lsens','2:272','وَمَا تُنْفِقُونَ إِلَّا ','ابْتِغَاءَ',' وَجْهِ اللَّهِ','lbut','« Et vous ne dépensez qu’en recherchant la Face d’Allah. » C’est ce qu’on vise.','وَجْهُ اللَّهِ هُوَ الْمَقْصُودُ.'),
   C15('lsens','2:243','خَرَجُوا مِنْ دِيَارِهِمْ وَهُمْ أُلُوفٌ ','حَذَرَ',' الْمَوْتِ','lpou','« Ils sortirent de leurs demeures, par milliers, par crainte de la mort. » La peur les a poussés dehors.','الْخَوْفُ دَفَعَهُمْ إِلَى الْخُرُوجِ.'),
   C15('lsens','17:59','وَمَا نُرْسِلُ بِالْآيَاتِ إِلَّا ','تَخْوِيفًا','','lbut','« … que pour avertir par la crainte. » C’est l’effet voulu.','التَّخْوِيفُ مَقْصُودٌ بِالْإِرْسَالِ.'),
   C15('lsens','3:19','إِلَّا مِنْ بَعْدِ مَا جَاءَهُمُ الْعِلْمُ ','بَغْيًا',' بَيْنَهُمْ','lpou','« (Ils ne se sont divisés) qu’après que la science leur fut venue, par agressivité entre eux. » L’injustice a causé la division.','الْبَغْيُ سَبَبُ الِاخْتِلَافِ.'),
-  C15('lsens','2:264','كَالَّذِي يُنْفِقُ مَالَهُ ','رِئَاءَ',' النَّاسِ','lbut','« Comme celui qui dépense son bien pour être vu des gens. » Il cherche leur regard.','يُرِيدُ أَنْ يَرَاهُ النَّاسُ.'),
-  C15('lsens','9:92','وَأَعْيُنُهُمْ تَفِيضُ مِنَ الدَّمْعِ ','حَزَنًا','','lpou','« Leurs yeux débordant de larmes, de tristesse. » La tristesse fait couler les larmes.','الْحَزَنُ سَبَبُ الدَّمْعِ.'),
+  C15('lsens','2:264','كَالَّذِي يُنْفِقُ مَالَهُ ','رِئَاءَ',' النَّاسِ','lbut',...avec(['« Comme celui qui dépense son bien pour être vu des gens. » Il cherche leur regard.','يُرِيدُ أَنْ يَرَاهُ النَّاسُ.'],'hal')),
+  C15('lsens','9:92','وَأَعْيُنُهُمْ تَفِيضُ مِنَ الدَّمْعِ ','حَزَنًا','','lpou',...avec(['« Leurs yeux débordant de larmes, de tristesse. » La tristesse fait couler les larmes.','الْحَزَنُ سَبَبُ الدَّمْعِ.'],'deux')),
   C15('lsens','3:7','فَيَتَّبِعُونَ مَا تَشَابَهَ مِنْهُ ','ابْتِغَاءَ',' الْفِتْنَةِ','lbut','« Ils suivent ce qui en est équivoque, en recherchant le trouble. » ابْتِغَاء, « recherche », annonce toujours un but.','الِابْتِغَاءُ طَلَبٌ لِغَايَةٍ.'),
   T15('2:19',['يَجْعَلُونَ','أَصَابِعَهُمْ','فِي','آذَانِهِمْ','مِنَ','الصَّوَاعِقِ','حَذَرَ','الْمَوْتِ'],6,...TAPL,'« … par crainte de la mort. » الصَّوَاعِقِ, « la foudre », suit une préposition ; الْمَوْتِ complète حَذَرَ.','«حَذَرَ» مَفْعُولٌ لَهُ، وَ«الصَّوَاعِقِ» مَجْرُورٌ بِـ«مِنْ».'),
   T15('13:22',['وَالَّذِينَ','صَبَرُوا','ابْتِغَاءَ','وَجْهِ','رَبِّهِمْ'],2,...TAPL,'« Et ceux qui ont patienté en recherchant la Face de leur Seigneur. » Patienter pourquoi ?','«ابْتِغَاءَ» مَفْعُولٌ لَهُ، وَ«وَجْهِ» مُضَافٌ إِلَيْهِ.'),
   T15('4:114',['وَمَنْ','يَفْعَلْ','ذَٰلِكَ','ابْتِغَاءَ','مَرْضَاتِ','اللَّهِ'],3,...TAPL,'« Et quiconque fait cela en recherchant l’agrément d’Allah… » ذَٰلِكَ répond à « quoi ? » : c’est le مَفْعُولٌ بِهِ.','«ذَٰلِكَ» مَفْعُولٌ بِهِ، وَ«ابْتِغَاءَ» مَفْعُولٌ لَهُ.'),
-  T15('21:35',['وَنَبْلُوكُمْ','بِالشَّرِّ','وَالْخَيْرِ','فِتْنَةً'],3,...TAPL,'« Et Nous vous éprouvons par le mal et par le bien, pour vous tester. » Les deux mots du milieu disent par quoi, au جَرٌّ.','«فِتْنَةً» مَفْعُولٌ لَهُ مَنْصُوبٌ.'),
-  T15('4:38',['يُنْفِقُونَ','أَمْوَالَهُمْ','رِئَاءَ','النَّاسِ'],2,...TAPL,'« Ils dépensent leurs biens pour être vus des gens. » Quoi ? Leurs biens. Pourquoi ? Pour se montrer.','«أَمْوَالَ» مَفْعُولٌ بِهِ، وَ«رِئَاءَ» مَفْعُولٌ لَهُ.'),
-  T15('9:82',['فَلْيَضْحَكُوا','قَلِيلًا','وَلْيَبْكُوا','كَثِيرًا','جَزَاءً'],4,...TAPL,'« Qu’ils rient un peu, et qu’ils pleurent beaucoup, en rétribution… » قَلِيلًا et كَثِيرًا disent combien, جَزَاءً dit pourquoi.','«جَزَاءً» جَوَابُ «لِمَاذَا؟».'),
+  T15('21:35',['وَنَبْلُوكُمْ','بِالشَّرِّ','وَالْخَيْرِ','فِتْنَةً'],3,...TAPL,...avec(['« Et Nous vous éprouvons par le mal et par le bien, pour vous tester. » Les deux mots du milieu disent par quoi, au جَرٌّ.','«فِتْنَةً» مَفْعُولٌ لَهُ مَنْصُوبٌ.'],'deux')),
+  T15('2:265',['يُنْفِقُونَ','أَمْوَالَهُمُ','ابْتِغَاءَ','مَرْضَاتِ','اللَّهِ'],2,...TAPL,'« Ils dépensent leurs biens, en recherchant l’agrément d’Allah. » Quoi ? Leurs biens. Pourquoi ? Par recherche.','«أَمْوَالَ» مَفْعُولٌ بِهِ، وَ«ابْتِغَاءَ» مَفْعُولٌ لَهُ.'),
+  T15('9:82',['فَلْيَضْحَكُوا','قَلِيلًا','وَلْيَبْكُوا','كَثِيرًا','جَزَاءً'],4,...TAPL,...avec(['« Qu’ils rient un peu, et qu’ils pleurent beaucoup, en rétribution… » قَلِيلًا et كَثِيرًا disent combien, جَزَاءً dit pourquoi.','«جَزَاءً» جَوَابُ «لِمَاذَا؟».'],'mut')),
   S15('2:207',`Dans ${w15('يَشْرِي نَفْسَهُ ابْتِغَاءَ مَرْضَاتِ اللَّهِ')}, quelle question fait trouver ${w15('ابْتِغَاءَ')} ?`,'أَيُّ سُؤَالٍ جَوَابُهُ «ابْتِغَاءَ» فِي «يَشْرِي نَفْسَهُ ابْتِغَاءَ مَرْضَاتِ اللَّهِ»؟',
     [['لِمَاذَا فُعِلَ الْفِعْلُ؟','pourquoi l’action a-t-elle été faite ?',''],['عَلَى مَاذَا وَقَعَ الْفِعْلُ؟','sur quoi l’action est-elle tombée ?',''],['مَتَى وَقَعَ الْفِعْلُ؟','quand l’action a-t-elle eu lieu ?','']],'« Sur quoi ? » mène à نَفْسَهُ, le مَفْعُولٌ بِهِ. « Quand ? » mène au ظَرْفُ زَمَانٍ.','«عَلَى مَاذَا؟» لِلْمَفْعُولِ بِهِ، وَ«مَتَى؟» لِظَرْفِ الزَّمَانِ.'),
   S15('17:100',`Quelle est la formule de ${w15('خَشْيَةَ')} dans ${w15('لَأَمْسَكْتُمْ خَشْيَةَ الْإِنْفَاقِ')} ?`,'مَا إِعْرَابُ «خَشْيَةَ» فِي «لَأَمْسَكْتُمْ خَشْيَةَ الْإِنْفَاقِ»؟',
@@ -418,6 +437,8 @@ L15.renderFiche = () => `
           ['jarr',['مِنْ إِمْلَاقٍ','6:151'],'مَجْرُورٌ',{fr:'Une préposition précède : ce n’est plus un مَفْعُولٌ لَهُ.',ar:'سَبَقَهُ حَرْفُ جَرٍّ، فَلَيْسَ مَفْعُولًا لَهُ.'}]])}
   <div class="note">${T(`Trois pièges. <b>1.</b> Le même nom peut répondre à « quoi ? » : dans ${ar('لَا نُرِيدُ مِنْكُمْ جَزَاءً')} (76:9), il est ${ar('مَفْعُولٌ بِهِ')}. <b>2.</b> Après ${ar('لِـ')}, ${ar('مِنْ')} ou ${ar('بِـ')}, le nom est au ${ar('جَرٌّ')}. <b>3.</b> Un nom tiré du verbe lui-même, comme ${ar('تَكْلِيمًا')} après ${ar('كَلَّمَ')} (4:164), n’explique rien : il renforce.`,
                          'اِنْتَبِهْ: <b>١.</b> قَدْ يَكُونُ الْمَصْدَرُ مَفْعُولًا بِهِ، كَـ«جَزَاءً» فِي «لَا نُرِيدُ مِنْكُمْ جَزَاءً». <b>٢.</b> إِذَا سَبَقَتْهُ اللَّامُ أَوْ «مِنْ» أَوِ الْبَاءُ فَهُوَ مَجْرُورٌ. <b>٣.</b> مَصْدَرُ الْفِعْلِ نَفْسِهِ، كَـ«تَكْلِيمًا» بَعْدَ «كَلَّمَ»، يُؤَكِّدُ وَلَا يُبَيِّنُ السَّبَبَ.')}</div>
+  <div class="note">${T(`<b>Deux analyses possibles.</b> Certains de ces mots se lisent aussi ${ar('حَالٌ')} (« dans quel état ? », leçon 18), comme ${ar('خَوْفًا')} (32:16), ou ${ar('مَفْعُولٌ مُطْلَقٌ')} (leçon 17), comme ${ar('جَزَاءً')} (9:82). Le mot reste au ${ar('نَصْبٌ')}.`,
+                         '<b>إِعْرَابَانِ جَائِزَانِ:</b> يُعْرَبُ بَعْضُ هَذِهِ الْأَسْمَاءِ حَالًا أَيْضًا، كَـ«خَوْفًا»، أَوْ مَفْعُولًا مُطْلَقًا، كَـ«جَزَاءً» فِي «وَلْيَبْكُوا كَثِيرًا جَزَاءً». وَهُوَ مَنْصُوبٌ عَلَى كُلِّ حَالٍ.')}</div>
   <div class="memo"><b>${T('La méthode en une phrase','الطَّرِيقَةُ فِي سَطْرٍ')}</b>
     ${T('Trouve l’action, puis demande pourquoi : le nom d’action au نَصْبٌ qui répond sans préposition est le مَفْعُولٌ لَهُ.',
         'اِبْحَثْ عَنِ الْفِعْلِ، ثُمَّ اسْأَلْ: لِمَاذَا فُعِلَ؟ فَالْمَصْدَرُ الْمَنْصُوبُ الَّذِي يُجِيبُ بِلَا حَرْفِ جَرٍّ مَفْعُولٌ لَهُ.')}
