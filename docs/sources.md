@@ -23,6 +23,9 @@ Versets ajoutés : 2:24 · 2:120 · 2:125 · 2:127 · 4:26 · 7:178 · 9:18 · 9
 Texte contrôlé par `tools/check_coran.py`. **Analyse à comparer au Corpus** (site inaccessible le 25/12/2026) :
 tant que ce n'est pas fait, la leçon garde `corpus:false`, et l'étape 4 ne cite pas le Corpus comme source.
 
+## Leçon 6
+Versets ajoutés : 33:32 · 114:1. Même réserve que la leçon 5 : analyse à comparer au Corpus (`corpus:false`).
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
