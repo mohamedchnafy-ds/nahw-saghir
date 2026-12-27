@@ -80,6 +80,13 @@ const CATS = {
   kqabl:  {ar:'قَبْلَ الْخَطِّ',        fr:'Avant la ligne : aucun état',    col:'oth'},
   kmurab: {ar:'بَعْدَ الْخَطِّ · مُعْرَبٌ', fr:'Après la ligne, déclinable', col:'mur'},
   kmabni: {ar:'بَعْدَ الْخَطِّ · مَبْنِيٌّ', fr:'Après la ligne, figé',       col:'mab'},
+  fzah:   {ar:'فَاعِلٌ · اسْمٌ ظَاهِرٌ',  sar:'اسْمٌ ظَاهِرٌ',  fr:'Sujet · nom visible',  sfr:'Un nom visible',        col:'raf'},
+  fmut:   {ar:'فَاعِلٌ · ضَمِيرٌ مُتَّصِلٌ', sar:'ضَمِيرٌ مُتَّصِلٌ', fr:'Sujet · pronom collé', sfr:'Un pronom collé au verbe', col:'mar'},
+  fmus:   {ar:'فَاعِلٌ · ضَمِيرٌ مُسْتَتِرٌ', sar:'ضَمِيرٌ مُسْتَتِرٌ', fr:'Sujet · pronom caché', sfr:'Un pronom caché',       col:'mab'},
+  vmus:   {ar:'فِعْلٌ فَاعِلُهُ مُسْتَتِرٌ',  fr:'Verbe au sujet caché',     col:'fiil'},
+  fail:   {ar:'فَاعِلٌ',               fr:'Sujet du verbe',           col:'raf'},
+  nfail:  {ar:'لَيْسَ فَاعِلًا',          fr:'Pas le sujet',             col:'oth'},
+  reste:  {ar:'كَلِمَةٌ أُخْرَى',         fr:'Autre mot',                col:'oth'},
   none:   {ar:'لَا حُكْمَ لَهُ',  fr:'Aucun حُكْمٌ',         col:'oth'}
 };
 const catLabel = c => LANG==='ar' ? ar(CATS[c].ar) : `${CATS[c].fr.toLowerCase()} (${ar(CATS[c].ar)})`;
@@ -90,7 +97,9 @@ const SETS = {
   mm:['murab','mabni'],
   hukm:['raf','nasb','jarr','jazm','none'],
   alama:['szah','smuq','sfar'],
-  khat:['kqabl','kmurab','kmabni']
+  khat:['kqabl','kmurab','kmabni'],
+  fail:['fail','nfail'],
+  fsorte:['fzah','fmut','fmus']
 };
 const SET_PROMPT = {
   fam:{fr:'Quelle est la famille du mot souligné ?', ar:'مَا قِسْمُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
@@ -99,10 +108,12 @@ const SET_PROMPT = {
   mm:{fr:'Le mot souligné est-il مُعْرَبٌ (sa fin change) ou مَبْنِيٌّ (sa fin est figée) ?', ar:'هَلِ الْكَلِمَةُ الْمُشَارُ إِلَيْهَا مُعْرَبَةٌ أَمْ مَبْنِيَّةٌ؟'},
   hukm:{fr:'Quel est le حُكْمٌ إِعْرَابِيٌّ du mot souligné ?', ar:'مَا الْحُكْمُ الْإِعْرَابِيُّ لِلْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
   alama:{fr:'Quelle sorte de signe porte le mot souligné ?', ar:'مَا نَوْعُ عَلَامَةِ الْإِعْرَابِ فِي الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
-  khat:{fr:'De quel côté de la ligne de l’iʿrâb se place le mot souligné ?', ar:'أَيْنَ تَقَعُ الْكَلِمَةُ الْمُشَارُ إِلَيْهَا مِنْ خَطِّ الْإِعْرَابِ؟'}
+  khat:{fr:'De quel côté de la ligne de l’iʿrâb se place le mot souligné ?', ar:'أَيْنَ تَقَعُ الْكَلِمَةُ الْمُشَارُ إِلَيْهَا مِنْ خَطِّ الْإِعْرَابِ؟'},
+  fail:{fr:'Le mot souligné est-il le الْفَاعِلُ (le sujet du verbe) ?', ar:'هَلِ الْكَلِمَةُ الْمُشَارُ إِلَيْهَا فَاعِلٌ؟'},
+  fsorte:{fr:'Où est le sujet du verbe souligné ?', ar:'مَا نَوْعُ فَاعِلِ الْفِعْلِ الْمُشَارِ إِلَيْهِ؟'}
 };
 
-const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',4:'النِّسَاء',5:'الْمَائِدَة',7:'الْأَعْرَاف',9:'التَّوْبَة',11:'هُود',12:'يُوسُف',16:'النَّحْل',17:'الْإِسْرَاء',18:'الْكَهْف',19:'مَرْيَم',20:'طه',22:'الْحَجّ',23:'الْمُؤْمِنُون',28:'الْقَصَص',29:'الْعَنْكَبُوت',30:'الرُّوم',33:'الْأَحْزَاب',48:'الْفَتْح',53:'النَّجْم',55:'الرَّحْمَٰن',59:'الْحَشْر',64:'التَّغَابُن',67:'الْمُلْك',68:'الْقَلَم',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',75:'الْقِيَامَة',81:'التَّكْوِير',82:'الِانْفِطَار',84:'الِانْشِقَاق',87:'الْأَعْلَى',89:'الْفَجْر',90:'الْبَلَد',92:'اللَّيْل',93:'الضُّحَى',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',99:'الزَّلْزَلَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق',114:'النَّاس'};
+const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',4:'النِّسَاء',5:'الْمَائِدَة',7:'الْأَعْرَاف',9:'التَّوْبَة',11:'هُود',12:'يُوسُف',16:'النَّحْل',17:'الْإِسْرَاء',18:'الْكَهْف',19:'مَرْيَم',20:'طه',22:'الْحَجّ',23:'الْمُؤْمِنُون',28:'الْقَصَص',29:'الْعَنْكَبُوت',30:'الرُّوم',33:'الْأَحْزَاب',35:'فَاطِر',48:'الْفَتْح',53:'النَّجْم',54:'الْقَمَر',55:'الرَّحْمَٰن',59:'الْحَشْر',63:'الْمُنَافِقُون',64:'التَّغَابُن',67:'الْمُلْك',68:'الْقَلَم',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',75:'الْقِيَامَة',78:'النَّبَأ',81:'التَّكْوِير',82:'الِانْفِطَار',84:'الِانْشِقَاق',87:'الْأَعْلَى',89:'الْفَجْر',90:'الْبَلَد',92:'اللَّيْل',93:'الضُّحَى',94:'الشَّرْح',96:'الْعَلَق',97:'الْقَدْر',98:'الْبَيِّنَة',99:'الزَّلْزَلَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق',114:'النَّاس'};
 const refTag = r => { const [s,v] = r.split(':'); return `<span class="ref">${T(`Coran ${s}:${v}`, `${SURA[s]} · ${AN(v)}`)}</span>`; };
 
 /* =====================================================================
@@ -309,6 +320,32 @@ const SIG_LEGEND = () => `<div class="sig-legend">
   <div><i class="sg fiil" aria-hidden="true"></i>${ar('فِعْلٌ')}<span>${T('flèche qui avance : une action dans le temps','سَهْمٌ يَتَقَدَّمُ: حَدَثٌ فِي زَمَنٍ')}</span></div>
   <div><i class="sg harf" aria-hidden="true"></i>${ar('حَرْفٌ')}<span>${T('anneau creux qui pulse : il relie','حَلْقَةٌ مُفَرَّغَةٌ: تَرْبِطُ غَيْرَهَا')}</span></div>
 </div>`;
+
+/* ---------- Fabrique d'analyses (leçon 6 et suivantes) ----------
+   Chaque analyse a trois piliers. Avant la ligne : Q(type, construction).
+   Après la ligne : U(rôle, état, signe) pour un mot déclinable, X(rôle, état, construction) pour un mot figé. */
+const IRAB = (() => {
+  const BIN = {suk:['السُّكُونِ','le sukûn'], fat:['الْفَتْحِ','la fatḥa'], dam:['الضَّمِّ','la ḍamma'], kas:['الْكَسْرِ','la kasra'], fatq:['الْفَتْحِ الْمُقَدَّرِ','la fatḥa supposée'], ill:['حَذْفِ حَرْفِ الْعِلَّةِ','la chute de la lettre faible']};
+  const SGN = {damma:['الضَّمَّةُ','la ḍamma'], dammaq:['الضَّمَّةُ الْمُقَدَّرَةُ','la ḍamma supposée'], fatha:['الْفَتْحَةُ','la fatḥa'], kasra:['الْكَسْرَةُ','la kasra'], sukun:['السُّكُونُ','le sukûn'],
+    waw:['الْوَاوُ','le و'], alif:['الْأَلِفُ','l’alif'], ya:['الْيَاءُ','le ي'], nun:['ثُبُوتُ النُّونِ','le ن qui reste'], nonun:['حَذْفُ النُّونِ','le ن qui tombe']};
+  const ST = {raf:['مَرْفُوعٌ','رَفْعِهِ','رَفْعٍ'], nasb:['مَنْصُوبٌ','نَصْبِهِ','نَصْبٍ'], jarr:['مَجْرُورٌ','جَرِّهِ','جَرٍّ'], jazm:['مَجْزُومٌ','جَزْمِهِ','جَزْمٍ']};
+  const TYP = {harf:['حَرْفٌ','particule'], madi:['فِعْلٌ مَاضٍ','verbe au passé'], amr:['فِعْلُ أَمْرٍ','verbe à l’impératif']};
+  const ROLE = {mud:['فِعْلٌ مُضَارِعٌ','verbe مُضَارِعٌ'], mub:['مُبْتَدَأٌ','mot qui ouvre la phrase nominale'], fail:['فَاعِلٌ','sujet du verbe'], maf:['مَفْعُولٌ بِهِ','complément du verbe'],
+    majr:['اسْمٌ','nom après une préposition'], pron:['ضَمِيرٌ','pronom après une préposition'], mdf:['مُضَافٌ إِلَيْهِ','complément du nom'], inna:['اسْمُ إِنَّ','nom de إِنَّ'], nat:['نَعْتٌ','qualificatif'], atf:['مَعْطُوفٌ','coordonné'], bad:['بَدَلٌ','mot qui précise le précédent'], zar:['ظَرْفُ زَمَانٍ','indication de temps'], hal:['حَالٌ','état au moment de l’action']};
+  const MAJ = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const Q = (t, b) => ({c:'kqabl', p:[TYP[t][0], `مَبْنِيٌّ عَلَى ${BIN[b][0]}`, 'لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ'], fr:`${MAJ(TYP[t][1])}, ${t==='harf'?'figée':'figé'} sur ${BIN[b][1]}, aucun état.`});
+  const byPrep = r => r==='majr' || r==='pron' ? ' بِحَرْفِ الْجَرِّ' : '';
+  const U = (r, s, g) => ({c:'kmurab', p:[ROLE[r][0], ST[s][0] + byPrep(r), `وَعَلَامَةُ ${ST[s][1]} ${SGN[g][0]}`], fr:`${MAJ(ROLE[r][1])}, au ${CATS[s].ar}, signe : ${SGN[g][1]}.`});
+  const X = (r, s, b) => ({c:'kmabni', p:[ROLE[r][0], `فِي مَحَلِّ ${ST[s][2]}` + byPrep(r), `مَبْنِيٌّ عَلَى ${BIN[b][0]}`], fr:`${MAJ(ROLE[r][1])}, en position de ${CATS[s].ar}, figé sur ${BIN[b][1]}.`});
+  const phrase = o => o.p.join('، ').replace(/^اسْمٌ، /, 'اسْمٌ ') + '.';
+  /* Explication d'un mot : phrase française, puis formule arabe */
+  const line = (o, w, note) => ({fr:`${w?`<b lang="ar" class="ar">${w}</b> : `:''}${o.fr}${note?' '+note[0]:''}<span class="formule" lang="ar" dir="rtl">${phrase(o)}</span>`, ar:`${w?`<b>${w}</b>: `:''}${phrase(o)}${note?' '+note[1]:''}`});
+  /* Une analyse en trois piliers : [mot, 'S:V', analyse] */
+  const CARD = (r, i) => `<div class="irab ${CATS[r[2].c].col}" style="--i:${i}"><div class="iw"><span lang="ar">${r[0]}</span>${refTag(r[1])}</div>
+    <div class="pil">${r[2].p.map((x,j)=>`<span lang="ar"><i>${AN(j+1)}</i>${x}</span>`).join('')}</div>${T(`<p>${r[2].fr}</p>`,'')}</div>`;
+  const CARDS = rows => `<div class="irabs">${rows.map(CARD).join('')}</div>`;
+  return {BIN, SGN, ST, TYP, ROLE, Q, U, X, phrase, line, CARDS};
+})();
 
 /* ---------- Programme du livre (31 leçons) et registre des leçons construites ---------- */
 const COURSE = [
