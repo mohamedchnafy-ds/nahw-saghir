@@ -112,6 +112,17 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 26:18 : `سِنِينَ` est ظَرْفُ زَمَانٍ, avec le ي (مُلْحَقٌ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ) ; 12:42 : le ظَرْفٌ est `بِضْعَ` ;
 - 2:35 : `رَغَدًا` n'est pas analysé (avis partagés).
 
+## Leçon 15
+Versets ajoutés : 2:19 · 2:74 · 2:109 · 2:207 · 2:243 · 2:264 · 2:265 · 2:272 · 3:7 · 3:8 · 3:19 · 4:38 · 4:114 · 4:160 · 4:164 · 6:151 · 8:25 · 9:82 · 9:92 · 10:90 · 13:22 · 17:31 · 17:59 · 17:100 · 21:35 · 21:107 · 27:14 · 32:16 · 33:19 · 35:34 · 40:39 · 76:9 · 79:33. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Atelier 2 : le même mot dans deux passages, une fois مَفْعُولٌ لَهُ, une fois non, tous deux cités tels quels. Hors Coran, seulement les neuf noms isolés de la grille, sans phrase.
+Choix d'analyse, à montrer au professeur qui relira :
+- le nom `مَفْعُولٌ لِأَجْلِهِ`, le partage motif / but (دَافِعٌ / غَايَةٌ), le مَصْدَرٌ, le tanwîn, la préposition et les « sosies » sont ajoutés au livre ;
+- d'autres analyses existent, surtout حَالٌ (ou مَفْعُولٌ مُطْلَقٌ), pour : 2:264 et 4:38 `رِئَاءَ`, 9:82 `جَزَاءً`, 9:92 `حَزَنًا`, 10:90 `بَغْيًا`, 17:59 `تَخْوِيفًا`, 21:35 `فِتْنَةً`, 21:107 `رَحْمَةً`, 27:14 `ظُلْمًا`, 32:16 `خَوْفًا`, 79:33 `مَتَاعًا` ; l'app retient مَفْعُولٌ لَهُ sans signaler ces avis à l'élève ;
+- le partage motif / but est une lecture du sens, sans effet sur l’analyse ;
+- 2:265 : `تَثْبِيتًا` est dit مَعْطُوفٌ sur `ابْتِغَاءَ` ; 32:16 : `طَمَعًا` sur `خَوْفًا` ;
+- 2:19 : `مِنَ الصَّوَاعِقِ` est compris comme une cause ; 17:59 : le `بِـ` de `بِالْآيَاتِ` est traité comme une préposition ordinaire ;
+- 76:9 : `إِنَّمَا` est analysé comme un seul mot ; 79:33 : l'action est cherchée dans les versets 79:30 à 79:32.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
