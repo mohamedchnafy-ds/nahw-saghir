@@ -189,6 +189,24 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 3:96 : le porteur de `مُبَارَكًا` est un pronom sous-entendu, celui de la Maison ;
 - 32:16 `خَوْفًا` : مَفْعُولٌ لَهُ, حَالٌ ou مَفْعُولٌ مُطْلَقٌ, comme à la leçon 15.
 
+## Leçon 19
+Versets ajoutés : 2:165 · 2:259 · 2:261 · 3:41 · 3:91 · 4:4 · 4:69 · 5:12 · 5:50 · 5:95 · 7:142 · 7:155 · 11:77 · 12:46 · 18:31 · 18:34 · 18:74 · 18:103 · 20:98 · 25:24 · 27:15 · 29:14 · 33:70 · 38:23 · 40:7 · 41:15 · 41:33 · 46:15 · 54:12 · 58:4 · 69:32 · 73:6 · 79:27. Texte contrôlé par `tools/check_coran.py`.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages ; le rôle du mot étudié y est écrit en toutes lettres, en accord avec l'app :
+- commentaire d'iʿrâb du Quranic Arabic Corpus (`grammar.jsp`) : 2:165, 3:91, 5:12, 5:50, 5:95, 7:142, 7:155, 9:36, 18:31, 18:103, 25:24, 27:15, 33:70, 41:15, 41:33, 58:4, 67:2, 69:32, 73:6, 79:27 ;
+- livres d'iʿrâb de quranpedia.net : 2:60, 2:259, 4:4, 4:69, 5:95, 6:76, 11:77, 12:4, 18:34, 18:103, 19:4, 20:98, 25:24, 29:14, 38:23, 40:7, 41:33, 46:15, 54:12, 73:6, 76:8, 79:27, 97:3, 99:7 ;
+- `wordbyword.jsp`, nature et cas : 3:91, 4:4, 7:142, 9:36, 18:34, 38:23, 40:7, 99:7.
+Non trouvés dans ces livres, analyse déduite de la règle : 2:261 et 12:46 (nom compté au جَرٌّ), 3:41, 18:74, 104:2 (complément du verbe).
+Autres analyses trouvées, signalées à l'élève : 99:7 `خَيْرًا`, بَدَلٌ de `مِثْقَالَ` ; 19:4 `شَيْبًا`, مَصْدَرٌ (الأخفش) ou حَالٌ (cités par العكبري) ; 4:69 `رَفِيقًا`, حَالٌ ; 79:27 `السَّمَاءُ`, مُبْتَدَأٌ au خَبَرٌ sous-entendu.
+Écartés parce que discutés : 12:30 `حُبًّا` (aussi حَالٌ), 18:109 `مَدَدًا` (un livre dit مَفْعُولٌ بِهِ), 20:114 `عِلْمًا` (second complément), 2:138 `صِبْغَةَ` (plusieurs analyses du premier mot).
+Hors Coran : `عِنْدِي … كِتَابًا` (atelier 1) et `قَرَأْتُ خَمْسَ عَشْرَةَ صَفْحَةً` (une question), écrits pour l'app.
+Choix d'analyse, à montrer au professeur qui relira :
+- la règle des nombres, le mot déplacé (مُحَوَّلٌ) et les « sosies » sont ajoutés au livre ; les phrases « de sens simple » sont signalées comme des explications, pas des versets ;
+- le nom compté au جَرٌّ (après 3 à 10, 100, 1000) est dit مُضَافٌ إِلَيْهِ ; l'app signale que certains livres disent « تَمْيِيزٌ au جَرٌّ » ;
+- la comparaison (`أَكْثَرُ مِنْكَ مَالًا`) est rangée sous تَمْيِيزُ نِسْبَةٍ, comme l'exemple du livre ;
+- 5:95 : `صِيَامًا` est rangé sous تَمْيِيزُ مُفْرَدٍ, car il précise `عَدْلُ` ;
+- 2:259 : `مِائَةَ` est ظَرْفُ زَمَانٍ (le verbe étant compris comme « le laissa mort ») ;
+- 40:7 : `عِلْمًا` est مَعْطُوفٌ sur `رَحْمَةً`.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
