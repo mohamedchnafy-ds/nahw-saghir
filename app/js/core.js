@@ -115,6 +115,14 @@ const CATS = {
   ptar:   {ar:'التَّرَجِّي وَالتَّوَقُّعُ', fr:'Espérer, s’attendre à',    col:'harf'},
   lact:   {ar:'تَعْمَلُ',               fr:'Elle agit',                col:'nasb'},
   lnac:   {ar:'لَا تَعْمَلُ',            fr:'Elle n’agit pas',          col:'oth'},
+  znr:    {ar:'ظَنَّ أَوْ إِحْدَى أَخَوَاتِهَا', fr:'Verbe de la famille',    col:'fiil'},
+  zm1:    {ar:'الْمَفْعُولُ بِهِ الْأَوَّلُ', fr:'1er complément, celui dont on parle', col:'nasb'},
+  zm2:    {ar:'الْمَفْعُولُ بِهِ الثَّانِي', fr:'2e complément, ce qu’on en dit', col:'mar'},
+  sdh:    {ar:'بِمَعْنَى «ظَنَّ»',       fr:'Penser, croire',           col:'fiil'},
+  sil:    {ar:'بِمَعْنَى «عَلِمَ»',      fr:'Savoir, constater',        col:'raf'},
+  ssy:    {ar:'بِمَعْنَى «صَيَّرَ»',     fr:'Transformer en',           col:'nak'},
+  zoui:   {ar:'أَصْلُهُمَا مُبْتَدَأٌ وَخَبَرٌ', fr:'Oui, deux piliers',   col:'nasb'},
+  znon:   {ar:'لَيْسَ مِنْ هَذَا الْبَابِ',  fr:'Non, hors de la famille',  col:'oth'},
   reste:  {ar:'كَلِمَةٌ أُخْرَى',         fr:'Autre mot',                col:'oth'},
   none:   {ar:'لَا حُكْمَ لَهُ',  fr:'Aucun حُكْمٌ',         col:'oth'}
 };
@@ -139,7 +147,10 @@ const SETS = {
   ksorte:['kzah','kmut','kmus'],
   inrole:['isin','khin','reste'],
   insens:['ptaw','ptas','pist','ptam','ptar'],
-  lamal:['lact','lnac']
+  lamal:['lact','lnac'],
+  zrole:['fail','zm1','zm2','reste'],
+  zsens:['sdh','sil','ssy'],
+  zfam:['zoui','znon']
 };
 const SET_PROMPT = {
   fam:{fr:'Quelle est la famille du mot souligné ?', ar:'مَا قِسْمُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
@@ -161,10 +172,13 @@ const SET_PROMPT = {
   ksorte:{fr:'Le verbe souligné est de la famille de كَانَ. Où est son nom, اسْمُهَا ?', ar:'مَا نَوْعُ اسْمِ الْفِعْلِ النَّاسِخِ الْمُشَارِ إِلَيْهِ؟'},
   inrole:{fr:'Dans cette phrase où entre إِنَّ ou l’une de ses sœurs, quel est le rôle du mot souligné ?', ar:'دَخَلَتْ إِنَّ أَوْ إِحْدَى أَخَوَاتِهَا، فَمَا مَوْقِعُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
   insens:{fr:'Qu’ajoute au sens la particule soulignée ?', ar:'مَا مَعْنَى الْحَرْفِ النَّاسِخِ الْمُشَارِ إِلَيْهِ؟'},
-  lamal:{fr:'La particule لَا soulignée agit-elle comme إِنَّ, en niant toute une catégorie ?', ar:'هَلْ تَعْمَلُ «لَا» الْمُشَارُ إِلَيْهَا عَمَلَ «إِنَّ»؟'}
+  lamal:{fr:'La particule لَا soulignée agit-elle comme إِنَّ, en niant toute une catégorie ?', ar:'هَلْ تَعْمَلُ «لَا» الْمُشَارُ إِلَيْهَا عَمَلَ «إِنَّ»؟'},
+  zrole:{fr:'Dans cette phrase où entre ظَنَّ ou l’une de ses sœurs, quel est le rôle du mot souligné ?', ar:'دَخَلَتْ ظَنَّ أَوْ إِحْدَى أَخَوَاتِهَا، فَمَا مَوْقِعُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
+  zsens:{fr:'Quel est ici le sens du verbe souligné ?', ar:'مَا مَعْنَى الْفِعْلِ الْمُشَارِ إِلَيْهِ هُنَا؟'},
+  zfam:{fr:'Enlève le verbe souligné et son sujet. Reste-t-il une phrase nominale, avec ses deux piliers ?', ar:'اِحْذِفِ الْفِعْلَ الْمُشَارَ إِلَيْهِ وَفَاعِلَهُ: هَلْ يَبْقَى مُبْتَدَأٌ وَخَبَرٌ؟'}
 };
 
-const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',3:'آلِ عِمْرَان',4:'النِّسَاء',5:'الْمَائِدَة',6:'الْأَنْعَام',7:'الْأَعْرَاف',8:'الْأَنْفَال',9:'التَّوْبَة',10:'يُونُس',11:'هُود',12:'يُوسُف',13:'الرَّعْد',16:'النَّحْل',17:'الْإِسْرَاء',18:'الْكَهْف',19:'مَرْيَم',20:'طه',21:'الْأَنْبِيَاء',22:'الْحَجّ',23:'الْمُؤْمِنُون',24:'النُّور',25:'الْفُرْقَان',26:'الشُّعَرَاء',28:'الْقَصَص',29:'الْعَنْكَبُوت',30:'الرُّوم',31:'لُقْمَان',33:'الْأَحْزَاب',35:'فَاطِر',36:'يس',37:'الصَّافَّات',39:'الزُّمَر',40:'غَافِر',42:'الشُّورَى',47:'مُحَمَّد',48:'الْفَتْح',49:'الْحُجُرَات',51:'الذَّارِيَات',52:'الطُّور',53:'النَّجْم',54:'الْقَمَر',55:'الرَّحْمَٰن',56:'الْوَاقِعَة',57:'الْحَدِيد',59:'الْحَشْر',60:'الْمُمْتَحِنَة',61:'الصَّفّ',63:'الْمُنَافِقُون',64:'التَّغَابُن',67:'الْمُلْك',68:'الْقَلَم',69:'الْحَاقَّة',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',75:'الْقِيَامَة',78:'النَّبَأ',80:'عَبَسَ',81:'التَّكْوِير',82:'الِانْفِطَار',83:'الْمُطَفِّفِينَ',84:'الِانْشِقَاق',85:'الْبُرُوج',86:'الطَّارِق',87:'الْأَعْلَى',88:'الْغَاشِيَة',89:'الْفَجْر',90:'الْبَلَد',92:'اللَّيْل',93:'الضُّحَى',94:'الشَّرْح',95:'التِّين',96:'الْعَلَق',97:'الْقَدْر',98:'الْبَيِّنَة',99:'الزَّلْزَلَة',100:'الْعَادِيَات',101:'الْقَارِعَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق',114:'النَّاس'};
+const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',3:'آلِ عِمْرَان',4:'النِّسَاء',5:'الْمَائِدَة',6:'الْأَنْعَام',7:'الْأَعْرَاف',8:'الْأَنْفَال',9:'التَّوْبَة',10:'يُونُس',11:'هُود',12:'يُوسُف',13:'الرَّعْد',14:'إِبْرَاهِيم',16:'النَّحْل',17:'الْإِسْرَاء',18:'الْكَهْف',19:'مَرْيَم',20:'طه',21:'الْأَنْبِيَاء',22:'الْحَجّ',23:'الْمُؤْمِنُون',24:'النُّور',25:'الْفُرْقَان',26:'الشُّعَرَاء',27:'النَّمْل',28:'الْقَصَص',29:'الْعَنْكَبُوت',30:'الرُّوم',31:'لُقْمَان',33:'الْأَحْزَاب',35:'فَاطِر',36:'يس',37:'الصَّافَّات',38:'ص',39:'الزُّمَر',40:'غَافِر',42:'الشُّورَى',43:'الزُّخْرُف',47:'مُحَمَّد',48:'الْفَتْح',49:'الْحُجُرَات',51:'الذَّارِيَات',52:'الطُّور',53:'النَّجْم',54:'الْقَمَر',55:'الرَّحْمَٰن',56:'الْوَاقِعَة',57:'الْحَدِيد',58:'الْمُجَادَلَة',59:'الْحَشْر',60:'الْمُمْتَحِنَة',61:'الصَّفّ',63:'الْمُنَافِقُون',64:'التَّغَابُن',67:'الْمُلْك',68:'الْقَلَم',69:'الْحَاقَّة',70:'الْمَعَارِج',71:'نُوح',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',75:'الْقِيَامَة',76:'الْإِنْسَان',78:'النَّبَأ',80:'عَبَسَ',81:'التَّكْوِير',82:'الِانْفِطَار',83:'الْمُطَفِّفِينَ',84:'الِانْشِقَاق',85:'الْبُرُوج',86:'الطَّارِق',87:'الْأَعْلَى',88:'الْغَاشِيَة',89:'الْفَجْر',90:'الْبَلَد',92:'اللَّيْل',93:'الضُّحَى',94:'الشَّرْح',95:'التِّين',96:'الْعَلَق',97:'الْقَدْر',98:'الْبَيِّنَة',99:'الزَّلْزَلَة',100:'الْعَادِيَات',101:'الْقَارِعَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق',114:'النَّاس'};
 const refTag = r => { const [s,v] = r.split(':'); return `<span class="ref">${T(`Coran ${s}:${v}`, `${SURA[s]} · ${AN(v)}`)}</span>`; };
 
 /* =====================================================================
@@ -242,7 +256,11 @@ const W = (t,c,fr,a,parts) => ({t,c,why:{fr,ar:a},parts});
 function verseWordHtml(Ls, vi, wi, w){
   const k = vi+'-'+wi, rev = Ls.ui.ex.rev[k];
   if (w.c==='multi'){
-    const inner = rev ? w.parts.map(p=>`<span class="p ${CATS[p[1]].col}">${p[0]}</span>`).join('') : w.t;
+    /* Le verset reste tel quel : si les morceaux recollés ne redonnent pas le mot (« لِـ + اللَّهِ » pour لِلَّهِ,
+       pronom contenu dans le verbe), on ne colore pas à l'intérieur ; l'analyse dessous montre les morceaux. */
+    const bare = t => t.normalize('NFC').replace(/ـ/g, '');
+    const whole = bare(w.parts.map(p=>p[0]).join('')) === bare(w.t);
+    const inner = rev && whole ? w.parts.map(p=>`<span class="p ${CATS[p[1]].col}">${p[0]}</span>`).join('') : w.t;
     return `<button type="button" class="ex-w multi ${rev?'rev':''}" data-ex="${k}" lang="ar">${inner}</button>`;
   }
   return `<button type="button" class="ex-w ${CATS[w.c].col} ${rev?'rev':''}" data-ex="${k}" lang="ar">${w.t}</button>`;
@@ -376,13 +394,13 @@ const SIG_LEGEND = () => `<div class="sig-legend">
    Chaque analyse a trois piliers. Avant la ligne : Q(type, construction).
    Après la ligne : U(rôle, état, signe) pour un mot déclinable, X(rôle, état, construction) pour un mot figé. */
 const IRAB = (() => {
-  const BIN = {suk:['السُّكُونِ','le sukûn'], fat:['الْفَتْحِ','la fatḥa'], dam:['الضَّمِّ','la ḍamma'], kas:['الْكَسْرِ','la kasra'], fatq:['الْفَتْحِ الْمُقَدَّرِ','la fatḥa supposée'], nn:['حَذْفِ النُّونِ','la chute du ن'], ill:['حَذْفِ حَرْفِ الْعِلَّةِ','la chute de la lettre faible']};
+  const BIN = {suk:['السُّكُونِ','le sukûn'], fat:['الْفَتْحِ','la fatḥa'], dam:['الضَّمِّ','la ḍamma'], damq:['الضَّمِّ الْمُقَدَّرِ','la ḍamma supposée'], kas:['الْكَسْرِ','la kasra'], fatq:['الْفَتْحِ الْمُقَدَّرِ','la fatḥa supposée'], nn:['حَذْفِ النُّونِ','la chute du ن'], ill:['حَذْفِ حَرْفِ الْعِلَّةِ','la chute de la lettre faible']};
   const SGN = {damma:['الضَّمَّةُ','la ḍamma'], dammaq:['الضَّمَّةُ الْمُقَدَّرَةُ','la ḍamma supposée'], fatha:['الْفَتْحَةُ','la fatḥa'], fathaq:['الْفَتْحَةُ الْمُقَدَّرَةُ','la fatḥa supposée'], kasra:['الْكَسْرَةُ','la kasra'], kasraq:['الْكَسْرَةُ الْمُقَدَّرَةُ','la kasra supposée'], sukun:['السُّكُونُ','le sukûn'],
     waw:['الْوَاوُ','le و'], alif:['الْأَلِفُ','l’alif'], ya:['الْيَاءُ','le ي'], nun:['ثُبُوتُ النُّونِ','le ن qui reste'], nonun:['حَذْفُ النُّونِ','le ن qui tombe']};
   const ST = {raf:['مَرْفُوعٌ','رَفْعِهِ','رَفْعٍ'], nasb:['مَنْصُوبٌ','نَصْبِهِ','نَصْبٍ'], jarr:['مَجْرُورٌ','جَرِّهِ','جَرٍّ'], jazm:['مَجْزُومٌ','جَزْمِهِ','جَزْمٍ']};
   const TYP = {harf:['حَرْفٌ','particule'], madi:['فِعْلٌ مَاضٍ','verbe au passé'], madip:['فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ','verbe au passé, passif'], amr:['فِعْلُ أَمْرٍ','verbe à l’impératif'],
     madik:['فِعْلٌ مَاضٍ نَاقِصٌ','verbe au passé, incomplet'], amrk:['فِعْلُ أَمْرٍ نَاقِصٌ','verbe à l’impératif, incomplet']};
-  const ROLE = {mud:['فِعْلٌ مُضَارِعٌ','verbe مُضَارِعٌ'], mudp:['فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ','verbe مُضَارِعٌ passif'], mub:['مُبْتَدَأٌ','mot qui ouvre la phrase nominale'], mubm:['مُبْتَدَأٌ مُؤَخَّرٌ','nom dont on parle, placé après son خَبَرٌ'], mub2:['مُبْتَدَأٌ ثَانٍ','nom qui ouvre la petite phrase'], khab:['خَبَرٌ','ce qu’on dit du مُبْتَدَأٌ'], khab2:['خَبَرُ الْمُبْتَدَإِ الثَّانِي','ce qu’on dit du second مُبْتَدَأٌ'], mudk:['فِعْلٌ مُضَارِعٌ نَاقِصٌ','verbe مُضَارِعٌ incomplet'], ismk:['اسْمُ كَانَ','nom de كَانَ'], khbk:['خَبَرُ كَانَ','ce qu’on dit du nom de كَانَ'], mnd:['مُنَادًى','nom de celui qu’on appelle'], fail:['فَاعِلٌ','sujet du verbe'], naib:['نَائِبُ فَاعِلٍ','remplaçant du sujet'], maf:['مَفْعُولٌ بِهِ','complément du verbe'],
+  const ROLE = {mud:['فِعْلٌ مُضَارِعٌ','verbe مُضَارِعٌ'], mudp:['فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ','verbe مُضَارِعٌ passif'], mub:['مُبْتَدَأٌ','mot qui ouvre la phrase nominale'], mubm:['مُبْتَدَأٌ مُؤَخَّرٌ','nom dont on parle, placé après son خَبَرٌ'], mub2:['مُبْتَدَأٌ ثَانٍ','nom qui ouvre la petite phrase'], khab:['خَبَرٌ','ce qu’on dit du مُبْتَدَأٌ'], khab2:['خَبَرُ الْمُبْتَدَإِ الثَّانِي','ce qu’on dit du second مُبْتَدَأٌ'], mudk:['فِعْلٌ مُضَارِعٌ نَاقِصٌ','verbe مُضَارِعٌ incomplet'], ismk:['اسْمُ كَانَ','nom de كَانَ'], khbk:['خَبَرُ كَانَ','ce qu’on dit du nom de كَانَ'], mnd:['مُنَادًى','nom de celui qu’on appelle'], fail:['فَاعِلٌ','sujet du verbe'], naib:['نَائِبُ فَاعِلٍ','remplaçant du sujet'], maf:['مَفْعُولٌ بِهِ','complément du verbe'], maf1:['مَفْعُولٌ بِهِ أَوَّلُ','premier complément du verbe'], maf2:['مَفْعُولٌ بِهِ ثَانٍ','second complément du verbe'],
     majr:['اسْمٌ','nom après une préposition'], pron:['ضَمِيرٌ','pronom après une préposition'], mdf:['مُضَافٌ إِلَيْهِ','complément du nom'], inna:['اسْمُ إِنَّ','nom de إِنَّ'], khin:['خَبَرُ إِنَّ','ce qu’on dit du nom de إِنَّ'], ismla:['اسْمُ لَا','nom de لَا'], nat:['نَعْتٌ','qualificatif'], atf:['مَعْطُوفٌ','coordonné'], bad:['بَدَلٌ','mot qui précise le précédent'], zar:['ظَرْفُ زَمَانٍ','indication de temps'], zam:['ظَرْفُ مَكَانٍ','indication de lieu'], mtl:['مَفْعُولٌ مُطْلَقٌ','nom tiré du verbe, qui le renforce'], hal:['حَالٌ','état au moment de l’action']};
   const MAJ = s => s.charAt(0).toUpperCase() + s.slice(1);
   const Q = (t, b) => ({c:'kqabl', p:[TYP[t][0], `مَبْنِيٌّ عَلَى ${BIN[b][0]}`, 'لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ'], fr:`${MAJ(TYP[t][1])}, ${t==='harf'?'figée':'figé'} sur ${BIN[b][1]}, aucun état.`});

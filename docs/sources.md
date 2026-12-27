@@ -71,6 +71,20 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 42:17 : `لَعَلَّ` est rangée sous التَّوَقُّعُ, 80:3 sous التَّرَجِّي ;
 - `إِنَّا` vient de « إِنَّنَا », un ن étant tombé ; `إِنَّمَا` et `لَٰكِنْ` sans chadda n'agissent pas (complément au livre).
 
+## Leçon 12
+Versets ajoutés : 2:60 · 2:126 · 2:128 · 2:133 · 2:273 · 4:110 · 4:125 · 5:13 · 6:1 · 6:6 · 6:76 · 10:5 · 14:35 · 17:12 · 17:101 · 18:18 · 21:32 · 21:72 · 24:11 · 24:15 · 24:39 · 25:23 · 25:45 · 27:44 · 27:88 · 29:41 · 37:69 · 38:62 · 58:16 · 59:14 · 68:35 · 70:6 · 70:7 · 71:16 · 71:19 · 73:9 · 73:18 · 75:28 · 76:19 · 78:6 · 78:9 · 78:10 · 78:11 · 105:5. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Atelier : chaque phrase nominale est reliée à un passage où un verbe de la famille est entré, tous deux cités tels quels.
+Hors Coran, trois exemples, signalés comme tels : `خَالَ`, `صَيَّرَ`, `تَخِذَ` (absents du texte Tanzil avec ce sens).
+Choix d'analyse, à montrer au professeur qui relira :
+- `وَجَدَ` (4:110) est ajouté à la liste du livre, avec le sens de `أَلْفَى` ; `رَحِيمًا` n'est pas analysé ;
+- `عَدَّ` est rangé avec `عَلِمَ`, comme dans le livre ; en 38:62 d'autres le rangent avec `ظَنَّ`, donc aucune question ne porte sur son sens ;
+- 70:6 : `يَرَوْنَهُ` est pris au sens de `ظَنَّ`, 70:7 : `نَرَاهُ` au sens de `عَلِمَ` ;
+- `أَنَّ` et sa suite tiennent lieu des deux compléments (75:28, 104:3) : complément au livre ; en 75:28 `ظَنَّ` vaut « être sûr » ;
+- le test « enlève le verbe » et les emplois à un seul complément (6:1, 6:76, 29:41, 2:60) sont ajoutés ;
+- 68:35, 105:5, 38:62 : la quasi-phrase est dite elle-même second complément, en position de نَصْبٌ ;
+- 6:6 : la phrase `تَجْرِي` est le second complément ; 21:72 : `كُلًّا` est le premier complément placé devant ;
+- 21:32 : `مَحْفُوظًا` est un نَعْتٌ de `سَقْفًا` ; 14:35 : `الْبَلَدَ` est dit بَدَلٌ de `هَٰذَا`.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.

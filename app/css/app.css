@@ -685,3 +685,10 @@ td.fam small{display:block;font-family:var(--f-body);font-weight:400}
 /* ---------- Leçon 11 : deux ateliers dans le laboratoire ---------- */
 .lab-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
 .lab-tabs .on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ---------- Leçon 12 : les trois familles côte à côte (reste un tableau sur téléphone) ---------- */
+.naw{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 12px}
+.naw > div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center;text-align:center;padding:6px 0}
+.naw > div + div{border-top:1px solid var(--line)}
+.naw b{font-size:14px;color:var(--muted)}
+.naw .ar{font-size:22px}
