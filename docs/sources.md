@@ -214,7 +214,7 @@ Consultés le 27/12/2026 avec WebFetch, qui résume les pages ; rôle du mot ét
 - livres d'iʿrâb de quranpedia.net : 2:9, 2:34, 2:83, 4:66, 5:99, 7:83, 9:40, 11:101, 18:22, 24:6, 29:14, 33:39, 34:17, 36:29, 43:67, 46:35, 47:19, 51:36, 53:28, 55:60, 73:2, 92:15, 95:6, 103:3 ;
 - `wordbyword.jsp`, nature et cas seulement : 2:34, 3:7 (rôle de sujet déduit du رَفْعٌ).
 Écart : 9:40 `إِلَّا` est étiqueté « restriction » et le verbe « منصوب » dans `wordbyword.jsp` ; un livre (إعراب القرآن, collectif) dit إِنْ شَرْطِيَّة + لَا et verbe مَجْزُومٌ, ابن النحاس dit « شرط », et le Corpus lui-même écrit « إن لا » pour 8:73. L'app suit les livres.
-Autres analyses trouvées, signalées à l'élève : 2:34 (exception « coupée » ou non, العكبري) ; 24:6 `أَنْفُسُهُمْ`, aussi نَعْتٌ (العكبري) ; 33:39, بَدَلٌ (الخراط) ou مُسْتَثْنًى (صافي) ; 4:66, lecture d'Ibn ʿÂmir au نَصْبٌ (العكبري cite la lecture ; le nom du lecteur vient de nos connaissances, à confirmer).
+Autres analyses trouvées, signalées à l'élève : 2:34 (exception « coupée » ou non, العكبري) ; 24:6 `أَنْفُسُهُمْ`, aussi نَعْتٌ (العكبري) ; 33:39, بَدَلٌ (الخراط) ou مُسْتَثْنًى (صافي) ; 4:66, lecture d'Ibn ʿÂmir au نَصْبٌ (nommé par quran.com, page « qiraat » de 4:66).
 Non signalée : 73:2, العكبري rattache l'exception à `نِصْفَهُ` (verset 3) ; les trois autres livres lus disent `قَلِيلًا` مُسْتَثْنًى.
 Écartés parce que discutés ou non confirmés : 4:95 et 1:7 (`غَيْر`, plusieurs analyses), 3:135, 11:81, 4:157 et 19:62 (exception « coupée »), 26:77, 30:55.
 Hors Coran : les phrases avec `الطُّلَّابُ`, `الضُّيُوفَ` et `الْجِيرَانِ`, écrites pour l'app, pas celles du livre. `عَدَا`, `خَلَا`, `حَاشَا` n'ont que ces exemples.
