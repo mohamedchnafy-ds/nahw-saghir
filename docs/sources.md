@@ -152,6 +152,22 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 20:42 : `أَنْتَ` est تَوْكِيدٌ du sujet caché, `أَخُو` est مَعْطُوفٌ sur ce sujet ;
 - 4:43, 12:14 : la phrase après `وَ` est حَالٌ ; 95:1 : le premier `وَ` jure, le second relie.
 
+## Leçon 17
+Versets ajoutés : 2:45 · 2:250 · 3:120 · 4:102 · 4:129 · 5:119 · 11:102 · 17:106 · 17:111 · 25:2 · 25:52 · 29:45 · 33:33 · 33:41 · 33:56 · 33:71 · 48:1 · 52:10 · 54:42 · 56:4 · 56:5 · 67:4 · 69:13 · 70:5 · 71:7 · 71:9 · 71:17 · 73:4 · 73:10 · 76:23 · 78:27 · 78:28 · 80:25 · 80:26 · 84:8 · 86:15 · 89:19. Texte contrôlé par `tools/check_coran.py`.
+Les 15 passages de l'étape 4 ont été comparés au Quranic Arabic Corpus le 27/12/2026 (nature et cas, pages lues avec WebFetch) ; aucun écart sur les cas.
+Livres d'iʿrâb (`quranpedia.net/e3rab/<sourate en lettres latines>/<verset>`, par exemple `al-mulk/4`) lus pour 4:102, 4:129, 11:102, 17:1, 24:4, 39:1, 48:18, 54:42, 67:4, 71:17, 84:8, 89:20.
+Les autres versets des ateliers et des exercices n'ont pas été comparés un par un.
+Hors Coran : une phrase d'école, `سَجَدْتُ سَجْدَتَيْنِ`, et des verbes isolés avec leurs participes (atelier 1).
+Choix d'analyse, à montrer au professeur qui relira :
+- les moules du مَصْدَرٌ, les indices de chaque service (seul, décrit ou complété, compté), le ـَة de « une fois », les remplaçants, le verbe absent et les « sosies » sont ajoutés au livre ;
+- 67:4 `كَرَّتَيْنِ`, 71:17 `نَبَاتًا`, 4:129 `كُلَّ` : dits مَفْعُولٌ مُطْلَقٌ dans la formule, avec la mention نَائِبٌ عَنِ الْمَفْعُولِ الْمُطْلَقِ (terme de صافي et الخراط) ; le duel de 67:4 est aussi compris comme « encore et encore » ;
+- 30:17 `سُبْحَانَ` : مَفْعُولٌ مُطْلَقٌ d'un verbe sous-entendu, d'après les livres lus pour 17:1 ;
+- 9:82 `جَزَاءً` : les deux analyses de la leçon 15 sont reprises et expliquées ;
+- 99:1 `زِلْزَالَهَا` : aucune question sur son service (renforcement ou sorte) ;
+- 89:20 `حُبًّا` et 39:1 `تَنْزِيلُ` écartés : le premier est un اسْمُ مَصْدَرٍ, le second a deux analyses ; 24:4 n'est pas repris ;
+- 69:14, 4:102 : `وَاحِدَةً` est un نَعْتٌ, et le service retenu est le nombre ;
+- 48:18 : `فَتْحًا` est second complément de `أَثَابَ` ; 11:102 : `أَخْذُ` est مُبْتَدَأٌ placé après son خَبَرٌ.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
