@@ -274,6 +274,23 @@ Choix d'analyse, à montrer au professeur qui relira :
 - la différence entre إِضَافَةٌ مَحْضَةٌ et لَفْظِيَّةٌ (3:185, 54:27…) n'est pas expliquée, seulement effleurée à propos de 22:35 ;
 - `الْعَالَمِينَ` : مُلْحَقٌ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ.
 
+## Leçon 24
+Versets ajoutés : 2:21 · 2:75 · 2:142 · 2:163 · 2:217 · 2:281 · 3:133 · 4:75 · 5:31 · 6:97 · 7:120 · 9:108 · 10:15 · 11:71 · 12:43 · 12:109 · 14:7 · 14:24 · 15:30 · 19:66 · 24:1 · 29:64 · 34:46 · 48:25 · 50:1 · 55:27 · 55:66 · 55:78 · 56:77 · 68:4 · 79:16 · 83:5 · 85:11 · 85:21 · 95:3 · 98:2 · 101:11 · 105:4 · 111:3. Texte contrôlé par `tools/check_coran.py`, sauf 4:75, cité dans une note et relu à la main dans le même texte.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages :
+- livres d'iʿrâb de quranpedia.net : 2:19, 2:21, 2:48, 2:75, 2:163, 2:217, 4:75, 5:31, 6:97, 7:120, 7:142, 9:108, 11:71, 12:43, 12:109, 14:7, 14:24, 15:30, 18:46, 19:31, 19:33, 19:66, 21:30, 24:15, 24:35, 29:64, 48:25, 55:27, 55:78, 79:16, 85:11, 95:3, 98:5, 104:6, 105:3, 105:4, 111:3 ;
+- commentaire du Quranic Arabic Corpus (`grammar.jsp`) : 2:281, 3:133, 14:24, 55:27, 105:4 ;
+- `wordbyword.jsp` du Corpus, nature et cas : 2:142, 3:113, 10:15, 24:1, 33:70, 34:46, 50:1, 55:66, 56:77, 68:4, 83:5, 85:21, 88:10, 88:12, 88:13, 89:27, 101:11, 105:5, 114:4.
+Vus à la leçon 18 : 1:6, 36:61. Non comparé : 98:2 (`صُحُفًا مُطَهَّرَةً` seulement). 110:1 a été vu à la leçon 23.
+Écarts : le Corpus étiquette `الصَّالِحَاتُ` (18:46) « مجرور » et `مُبَارَكَةٍ` (24:35) « nom » ; les livres disent نَعْتٌ. L'arbre de quranpedia dit `أَجْمَعُونَ` (15:30) خَبَرٌ, les livres تَوْكِيدٌ ; l'app ne cite que `كُلُّهُمْ`.
+Autres analyses signalées à l'élève : `مِنَ السَّمَاءِ` (2:19), aussi rattaché à `صَيِّبٍ` (العكبري) ; `ذِي` (55:78), lu `ذُو` par Ibn ʿÂmir.
+Versets écartés, car les livres se partagent : 80:38 (`مُسْفِرَةٌ`, خَبَرٌ ou نَعْتٌ), 30:30 (`الْقَيِّمُ`), et 98:2 pour `مِنَ اللَّهِ`.
+Hors Coran : les phrases de l'atelier 1 et trois questions, écrites pour l'app, pas les exemples du livre.
+Choix d'analyse, à montrer au professeur qui relira :
+- l'accord en genre et en nombre, le féminin singulier après un pluriel de choses, `الَّذِي` après un défini, le pronom de rappel, l'adjectif séparé de son nom (55:27, 55:78), la comparaison avec l'annexion et le نَعْتٌ سَبَبِيٌّ (4:75) sont ajoutés au livre ;
+- la quasi-phrase est dite elle-même نَعْتٌ, comme dans le livre ; d'autres la rattachent à un نَعْتٌ sous-entendu (105:4) ;
+- `هَارُونَ` (7:142) est dit بَدَلٌ ; plusieurs livres admettent aussi عَطْفُ بَيَانٍ. `طُوًى` (79:16) : de même ;
+- `الصِّرَاطَ` (1:6) est dit second complément du verbe, sans parler de la préposition retirée.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
