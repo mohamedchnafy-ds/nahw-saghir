@@ -225,6 +225,24 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 47:19 : `اللَّهُ` est بَدَلٌ du pronom caché dans le خَبَرٌ sous-entendu ;
 - 73:2 : `اللَّيْلَ` est ظَرْفُ زَمَانٍ.
 
+## Leçon 21
+Versets ajoutés : 2:40 · 2:201 · 3:43 · 3:64 · 3:110 · 5:59 · 10:10 · 11:45 · 11:46 · 11:76 · 12:11 · 12:29 · 12:39 · 18:86 · 18:94 · 19:7 · 20:19 · 20:92 · 20:95 · 21:51 · 21:62 · 26:116 · 33:13 · 34:13 · 36:30 · 38:26 · 39:53 · 40:36 · 43:77 · 55:33 · 65:10 · 71:28 · 82:6 · 89:27. Texte contrôlé par `tools/check_coran.py`.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages :
+- livres d'iʿrâb de quranpedia.net, rôle ou construction du mot appelé écrits en toutes lettres, en accord avec l'app : 2:35, 2:40, 2:201, 10:10, 11:44, 11:76, 12:11, 12:29, 12:39, 12:46, 18:94, 19:7, 19:28, 20:92, 20:95, 21:69, 26:116, 33:13, 33:32, 34:13, 36:30, 38:26, 39:53, 40:36, 43:77, 55:33, 65:10, 71:28, 82:6, 89:27 ; `يَا` de 78:40 dite للتنبيه ; `يُوسُفُ` sujet en 12:4, مُبْتَدَأٌ en 12:8 ;
+- 20:19 : la page renvoie à 20:17, où `مُوسَى` est dit مَبْنِيٌّ عَلَى الضَّمِّ ;
+- `wordbyword.jsp`, nature et cas seulement : 3:110 (`أَهْلُ` au رَفْعٌ, rôle de sujet déduit).
+Pages lues sans le mot cherché, ou inaccessibles ; analyse déduite de la règle : 3:64 et 5:59 (`أَهْلَ`, comme en 33:13), 11:46 (`نُوحُ`, comme en 26:116), 11:45 (`نُوحٌ` sujet, comme en 11:42), 21:51 (`إِبْرَاهِيمَ` complément), 89:24 (comme 78:40).
+Non comparés un par un : 3:43, 11:48, 14:35 (vu à la leçon 12), 18:86 (comme 18:94), 20:25, 21:62, 34:10 (vu à la leçon 16).
+Écart : les étiquettes automatiques du Corpus et de quranpedia disent « مرفوع » pour l'appelé figé sur la ḍamma (20:92, 20:95, 20:19) ; l'app suit les livres, مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ نَصْبٍ.
+Autres analyses, signalées à l'élève : 36:30 `حَسْرَةً`, شَبِيهٌ بِالْمُضَافِ (صافي, الخراط, collectif), نَكِرَةٌ (ابن النحاس), ou مَصْدَرٌ avec un appelé sous-entendu (العكبري) ; aucun exercice noté ne porte dessus. Le nom après `أَيُّهَا` : بَدَلٌ, عَطْفُ بَيَانٍ ou نَعْتٌ.
+Écartés parce que discutés : 3:26 `مَالِكَ`, 12:101 `فَاطِرَ`, 17:3 `ذُرِّيَّةَ` (second appel ou autre rôle), 5:116 `عِيسَى ابْنَ مَرْيَمَ`.
+Hors Coran : `مُعَلِّم`, `مُسَافِر`, `طَالِب`, `قَارِئ`, `سَائِق`, `حَارِس` et les mots de l'atelier 3, écrits pour l'app, pas les exemples du livre. Aucun verset clair trouvé pour l'appelé figé sur l'alif ou le و, ni pour la نَكِرَةٌ غَيْرُ مَقْصُودَةٍ.
+Choix d'analyse, à montrer au professeur qui relira :
+- le verbe « j'appelle » sous-entendu, les noms des sortes, les signes du نَصْبٌ, l'appel sans `يَا`, `اللَّهُمَّ`, `أَيُّهَا` et le sosie `يَا لَيْتَ` sont ajoutés au livre ;
+- l'app dit que `يَا` est la particule que l'élève lira dans le Coran ; la lecture `أَمَنْ` de 39:9, où certains voient une هَمْزَةُ نِدَاءٍ, n'est pas abordée ;
+- `رَبِّ`, `عِبَادِيَ` : نَصْبٌ par une fatḥa supposée, devant le ي de « mon », écrit ou tombé ;
+- `بَنِي`, `أُولِي` : مُلْحَقٌ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
