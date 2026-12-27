@@ -167,6 +167,15 @@ const CATS = {
   tmy:    {ar:'تَمْيِيزٌ',              fr:'Mot qui lève le flou',     col:'zah'},
   tmuf:   {ar:'تَمْيِيزُ مُفْرَدٍ',       fr:'Il précise un mot, « de… »', col:'zah'},
   tnis:   {ar:'تَمْيِيزُ نِسْبَةٍ',       fr:'Il précise un lien, « en… »', col:'muq'},
+  mst:    {ar:'مُسْتَثْنًى',            sar:'مُسْتَثْنًى مَنْصُوبٌ', fr:'Mot mis à part',        sfr:'Mis à part, au نَصْبٌ', col:'zah'},
+  bdl:    {ar:'بَدَلٌ',                fr:'Il suit le cas du groupe', col:'nak'},
+  ada:    {ar:'أَدَاةُ الِاسْتِثْنَاءِ',   fr:'Outil, « sauf »',          col:'harf'},
+  smth:   {ar:'تَامٌّ مُثْبَتٌ',         fr:'Groupe nommé, phrase affirmée', col:'zah'},
+  smnf:   {ar:'تَامٌّ مَنْفِيٌّ',         fr:'Groupe nommé, phrase niée', col:'nak'},
+  snaq:   {ar:'نَاقِصٌ',               fr:'Groupe absent',            col:'far'},
+  rnas:   {ar:'النَّصْبُ وَاجِبٌ',       fr:'Le نَصْبٌ, toujours',      col:'zah'},
+  rbad:   {ar:'بَدَلٌ أَوْ نَصْبٌ',       fr:'Le cas du groupe, ou نَصْبٌ', col:'nak'},
+  rrol:   {ar:'بِحَسَبِ الْمَوْقِعِ',     fr:'Le rôle qui manque',       col:'far'},
   reste:  {ar:'كَلِمَةٌ أُخْرَى',         fr:'Autre mot',                col:'oth'},
   none:   {ar:'لَا حُكْمَ لَهُ',  fr:'Aucun حُكْمٌ',         col:'oth'}
 };
@@ -214,7 +223,9 @@ const SETS = {
   hform:['hmuf','hshi','hfi','his'],
   tms:['tmuf','tnis'],
   trole:['tmy','hal','mafb','mdfi'],
-  torig:['fail','mafb','mubt']
+  torig:['fail','mafb','mubt'],
+  stype:['smth','smnf','snaq'],
+  srole:['mst','bdl','fail','mafb','khab']
 };
 const SET_PROMPT = {
   fam:{fr:'Quelle est la famille du mot souligné ?', ar:'مَا قِسْمُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
@@ -259,7 +270,9 @@ const SET_PROMPT = {
   hform:{fr:'Le passage souligné est un حَالٌ. Quelle forme a-t-il ?', ar:'مَا نَوْعُ الْحَالِ الْمُشَارِ إِلَيْهَا؟'},
   tms:{fr:'Le mot souligné est un تَمْيِيزٌ. Que précise-t-il : un mot, ou un lien ?', ar:'الْكَلِمَةُ الْمُشَارُ إِلَيْهَا تَمْيِيزٌ، فَمَا نَوْعُهُ؟'},
   trole:{fr:'Quel est le rôle du mot souligné ?', ar:'مَا مَوْقِعُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
-  torig:{fr:'Le mot souligné est un تَمْيِيزٌ. Si on remet la phrase dans son ordre simple, quel rôle prend-il ?', ar:'الْكَلِمَةُ الْمُشَارُ إِلَيْهَا تَمْيِيزٌ، فَعَنْ أَيِّ شَيْءٍ حُوِّلَ؟'}
+  torig:{fr:'Le mot souligné est un تَمْيِيزٌ. Si on remet la phrase dans son ordre simple, quel rôle prend-il ?', ar:'الْكَلِمَةُ الْمُشَارُ إِلَيْهَا تَمْيِيزٌ، فَعَنْ أَيِّ شَيْءٍ حُوِّلَ؟'},
+  stype:{fr:'Regarde avant إِلَّا. De quel cas s’agit-il ?', ar:'مَا نَوْعُ هَذَا الِاسْتِثْنَاءِ؟'},
+  srole:{fr:'Quel est le rôle du mot souligné ?', ar:'مَا مَوْقِعُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'}
 };
 
 const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',3:'آلِ عِمْرَان',4:'النِّسَاء',5:'الْمَائِدَة',6:'الْأَنْعَام',7:'الْأَعْرَاف',8:'الْأَنْفَال',9:'التَّوْبَة',10:'يُونُس',11:'هُود',12:'يُوسُف',13:'الرَّعْد',14:'إِبْرَاهِيم',15:'الْحِجْر',16:'النَّحْل',17:'الْإِسْرَاء',18:'الْكَهْف',19:'مَرْيَم',20:'طه',21:'الْأَنْبِيَاء',22:'الْحَجّ',23:'الْمُؤْمِنُون',24:'النُّور',25:'الْفُرْقَان',26:'الشُّعَرَاء',27:'النَّمْل',28:'الْقَصَص',29:'الْعَنْكَبُوت',30:'الرُّوم',31:'لُقْمَان',32:'السَّجْدَة',33:'الْأَحْزَاب',34:'سَبَإ',35:'فَاطِر',36:'يس',37:'الصَّافَّات',38:'ص',39:'الزُّمَر',40:'غَافِر',41:'فُصِّلَت',42:'الشُّورَى',43:'الزُّخْرُف',46:'الْأَحْقَاف',47:'مُحَمَّد',48:'الْفَتْح',49:'الْحُجُرَات',50:'ق',51:'الذَّارِيَات',52:'الطُّور',53:'النَّجْم',54:'الْقَمَر',55:'الرَّحْمَٰن',56:'الْوَاقِعَة',57:'الْحَدِيد',58:'الْمُجَادَلَة',59:'الْحَشْر',60:'الْمُمْتَحِنَة',61:'الصَّفّ',62:'الْجُمُعَة',63:'الْمُنَافِقُون',64:'التَّغَابُن',66:'التَّحْرِيم',67:'الْمُلْك',68:'الْقَلَم',69:'الْحَاقَّة',70:'الْمَعَارِج',71:'نُوح',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',75:'الْقِيَامَة',76:'الْإِنْسَان',78:'النَّبَأ',79:'النَّازِعَات',80:'عَبَسَ',81:'التَّكْوِير',82:'الِانْفِطَار',83:'الْمُطَفِّفِينَ',84:'الِانْشِقَاق',85:'الْبُرُوج',86:'الطَّارِق',87:'الْأَعْلَى',88:'الْغَاشِيَة',89:'الْفَجْر',90:'الْبَلَد',92:'اللَّيْل',93:'الضُّحَى',94:'الشَّرْح',95:'التِّين',96:'الْعَلَق',97:'الْقَدْر',98:'الْبَيِّنَة',99:'الزَّلْزَلَة',100:'الْعَادِيَات',101:'الْقَارِعَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق',114:'النَّاس'};
@@ -486,7 +499,7 @@ const IRAB = (() => {
   const TYP = {harf:['حَرْفٌ','particule'], madi:['فِعْلٌ مَاضٍ','verbe au passé'], madip:['فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ','verbe au passé, passif'], amr:['فِعْلُ أَمْرٍ','verbe à l’impératif'],
     madik:['فِعْلٌ مَاضٍ نَاقِصٌ','verbe au passé, incomplet'], amrk:['فِعْلُ أَمْرٍ نَاقِصٌ','verbe à l’impératif, incomplet']};
   const ROLE = {mud:['فِعْلٌ مُضَارِعٌ','verbe مُضَارِعٌ'], mudp:['فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ','verbe مُضَارِعٌ passif'], mub:['مُبْتَدَأٌ','mot qui ouvre la phrase nominale'], mubm:['مُبْتَدَأٌ مُؤَخَّرٌ','nom dont on parle, placé après son خَبَرٌ'], mub2:['مُبْتَدَأٌ ثَانٍ','nom qui ouvre la petite phrase'], khab:['خَبَرٌ','ce qu’on dit du مُبْتَدَأٌ'], khab2:['خَبَرُ الْمُبْتَدَإِ الثَّانِي','ce qu’on dit du second مُبْتَدَأٌ'], mudk:['فِعْلٌ مُضَارِعٌ نَاقِصٌ','verbe مُضَارِعٌ incomplet'], ismk:['اسْمُ كَانَ','nom de كَانَ'], khbk:['خَبَرُ كَانَ','ce qu’on dit du nom de كَانَ'], mnd:['مُنَادًى','nom de celui qu’on appelle'], fail:['فَاعِلٌ','sujet du verbe'], naib:['نَائِبُ فَاعِلٍ','remplaçant du sujet'], maf:['مَفْعُولٌ بِهِ','complément du verbe'], maf1:['مَفْعُولٌ بِهِ أَوَّلُ','premier complément du verbe'], maf2:['مَفْعُولٌ بِهِ ثَانٍ','second complément du verbe'],
-    majr:['اسْمٌ','nom après une préposition'], pron:['ضَمِيرٌ','pronom après une préposition'], mdf:['مُضَافٌ إِلَيْهِ','complément du nom'], inna:['اسْمُ إِنَّ','nom de إِنَّ'], khin:['خَبَرُ إِنَّ','ce qu’on dit du nom de إِنَّ'], ismla:['اسْمُ لَا','nom de لَا'], nat:['نَعْتٌ','qualificatif'], atf:['مَعْطُوفٌ','coordonné'], bad:['بَدَلٌ','mot qui précise le précédent'], zar:['ظَرْفُ زَمَانٍ','indication de temps'], zam:['ظَرْفُ مَكَانٍ','indication de lieu'], mfl:['مَفْعُولٌ لَهُ','raison de l’action'], mfm:['مَفْعُولٌ مَعَهُ','compagnon de l’action'], tkd:['تَوْكِيدٌ','mot qui renforce le précédent'], mtl:['مَفْعُولٌ مُطْلَقٌ','nom d’action tiré du verbe'], hal:['حَالٌ','état au moment de l’action'], tmy:['تَمْيِيزٌ','mot qui lève le flou']};
+    majr:['اسْمٌ','nom après une préposition'], pron:['ضَمِيرٌ','pronom après une préposition'], mdf:['مُضَافٌ إِلَيْهِ','complément du nom'], inna:['اسْمُ إِنَّ','nom de إِنَّ'], khin:['خَبَرُ إِنَّ','ce qu’on dit du nom de إِنَّ'], ismla:['اسْمُ لَا','nom de لَا'], nat:['نَعْتٌ','qualificatif'], atf:['مَعْطُوفٌ','coordonné'], bad:['بَدَلٌ','mot qui précise le précédent'], zar:['ظَرْفُ زَمَانٍ','indication de temps'], zam:['ظَرْفُ مَكَانٍ','indication de lieu'], mfl:['مَفْعُولٌ لَهُ','raison de l’action'], mfm:['مَفْعُولٌ مَعَهُ','compagnon de l’action'], tkd:['تَوْكِيدٌ','mot qui renforce le précédent'], mtl:['مَفْعُولٌ مُطْلَقٌ','nom d’action tiré du verbe'], hal:['حَالٌ','état au moment de l’action'], tmy:['تَمْيِيزٌ','mot qui lève le flou'], mst:['مُسْتَثْنًى','mot mis à part'], bdm:['بَدَلٌ','mot qui suit le cas du groupe']};
   const MAJ = s => s.charAt(0).toUpperCase() + s.slice(1);
   const Q = (t, b) => ({c:'kqabl', p:[TYP[t][0], `مَبْنِيٌّ عَلَى ${BIN[b][0]}`, 'لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ'], fr:`${MAJ(TYP[t][1])}, ${t==='harf'?'figée':'figé'} sur ${BIN[b][1]}, aucun état.`});
   const byPrep = r => r==='majr' || r==='pron' ? ' بِحَرْفِ الْجَرِّ' : '';

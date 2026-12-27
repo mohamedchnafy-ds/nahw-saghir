@@ -207,6 +207,24 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 2:259 : `مِائَةَ` est ظَرْفُ زَمَانٍ (le verbe étant compris comme « le laissa mort ») ;
 - 40:7 : `عِلْمًا` est مَعْطُوفٌ sur `رَحْمَةً`.
 
+## Leçon 20
+Versets ajoutés : 2:9 · 2:34 · 2:83 · 2:246 · 2:249 · 3:144 · 4:66 · 5:99 · 7:83 · 11:101 · 18:22 · 24:6 · 33:39 · 34:17 · 36:29 · 43:67 · 46:35 · 51:36 · 52:43 · 53:28 · 55:60 · 73:2 · 74:39 · 83:12. Texte contrôlé par `tools/check_coran.py`.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages ; rôle du mot étudié en accord avec l'app :
+- commentaire d'iʿrâb du Quranic Arabic Corpus (`grammar.jsp`) : 2:246, 2:249, 3:144, 4:66, 5:99, 11:101, 12:31, 17:59, 18:22, 24:6, 29:14, 33:39, 47:19, 51:36, 52:43 (`غَيْرُ` نَعْتٌ), 73:2, 74:39, 83:12 ;
+- livres d'iʿrâb de quranpedia.net : 2:9, 2:34, 2:83, 4:66, 5:99, 7:83, 9:40, 11:101, 18:22, 24:6, 29:14, 33:39, 34:17, 36:29, 43:67, 46:35, 47:19, 51:36, 53:28, 55:60, 73:2, 92:15, 95:6, 103:3 ;
+- `wordbyword.jsp`, nature et cas seulement : 2:34, 3:7 (rôle de sujet déduit du رَفْعٌ).
+Écart : 9:40 `إِلَّا` est étiqueté « restriction » et le verbe « منصوب » dans `wordbyword.jsp` ; un livre (إعراب القرآن, collectif) dit إِنْ شَرْطِيَّة + لَا et verbe مَجْزُومٌ, ابن النحاس dit « شرط », et le Corpus lui-même écrit « إن لا » pour 8:73. L'app suit les livres.
+Autres analyses trouvées, signalées à l'élève : 2:34 (exception « coupée » ou non, العكبري) ; 24:6 `أَنْفُسُهُمْ`, aussi نَعْتٌ (العكبري) ; 33:39, بَدَلٌ (الخراط) ou مُسْتَثْنًى (صافي) ; 4:66, lecture d'Ibn ʿÂmir au نَصْبٌ (nommé par quran.com, page « qiraat » de 4:66).
+Non signalée : 73:2, العكبري rattache l'exception à `نِصْفَهُ` (verset 3) ; les trois autres livres lus disent `قَلِيلًا` مُسْتَثْنًى.
+Écartés parce que discutés ou non confirmés : 4:95 et 1:7 (`غَيْر`, plusieurs analyses), 3:135, 11:81, 4:157 et 19:62 (exception « coupée »), 26:77, 30:55.
+Hors Coran : les phrases avec `الطُّلَّابُ`, `الضُّيُوفَ` et `الْجِيرَانِ`, écrites pour l'app, pas celles du livre. `عَدَا`, `خَلَا`, `حَاشَا` n'ont que ces exemples.
+Choix d'analyse, à montrer au professeur qui relira :
+- la question qui nie (`هَلْ`), l'exception « coupée », le `غَيْرُ` qui décrit et le sosie `إِنْ` + `لَا` sont ajoutés au livre ;
+- dans le cas نَاقِصٌ, `إِلَّا` est dite أَدَاةُ حَصْرٍ ; le livre parle seulement d'exception incomplète ;
+- dans le cas تَامٌّ مَنْفِيٌّ, plusieurs livres disent aussi `إِلَّا` « للحصر » ; l'app garde « outil d'exception » ;
+- 47:19 : `اللَّهُ` est بَدَلٌ du pronom caché dans le خَبَرٌ sous-entendu ;
+- 73:2 : `اللَّيْلَ` est ظَرْفُ زَمَانٍ.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
