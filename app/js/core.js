@@ -171,6 +171,16 @@ const CATS = {
   fsab:   {ar:'فَاءُ السَّبَبِيَّةِ',      fr:'« Si bien que » : la conséquence', col:'nasb'},
   fnon:   {ar:'لَيْسَتْ سَبَبِيَّةً',     fr:'Un فَ ordinaire',           col:'oth'},
   nnon:   {ar:'حَذْفُ النُّونِ',         fr:'Le ن qui tombe',           col:'far'},
+  jzpar:  {ar:'حَرْفُ جَزْمٍ',           fr:'Particule du جَزْمٌ',       col:'harf'},
+  jzada:  {ar:'أَدَاةُ شَرْطٍ',          fr:'Outil de condition',       col:'nak'},
+  vjaz:   {ar:'مُضَارِعٌ مَجْزُومٌ',      fr:'Verbe au جَزْمٌ',           col:'jazm'},
+  fsh:    {ar:'فِعْلُ الشَّرْطِ',         fr:'La condition',             col:'fiil'},
+  jsh:    {ar:'جَوَابُ الشَّرْطِ',        fr:'La réponse',               col:'mar'},
+  jsuk:   {ar:'السُّكُونُ',              fr:'Un sukûn',                 col:'zah'},
+  jill:   {ar:'حَذْفُ حَرْفِ الْعِلَّةِ',  fr:'La lettre faible qui tombe', col:'far'},
+  jzm:    {ar:'مَبْنِيٌّ فِي مَحَلِّ جَزْمٍ', fr:'Mot figé : aucun signe', col:'mab'},
+  lnah:   {ar:'لَا النَّاهِيَةُ',         fr:'Elle interdit',            col:'jazm'},
+  lnaf:   {ar:'لَا النَّافِيَةُ',         fr:'Elle nie, elle informe',   col:'oth'},
   mdfi:   {ar:'مُضَافٌ إِلَيْهِ',        fr:'Complément du nom',        col:'jarr'},
   klaf:   {ar:'لَمْ يَفْعَلِ الْفِعْلَ',   fr:'Il ne fait pas l’action',  col:'mar'},
   ksaf:   {ar:'فَعَلَهُ بِلَا قَصْدٍ',    fr:'Il la fait sans le vouloir', col:'nak'},
@@ -320,7 +330,10 @@ const SETS = {
   nvetat:['raf','nasb','jazm'],
   nvsign:['sgf','nsgq','nnon','sgm'],
   nvlam:['ltal','ljuh','lamr','ljar'],
-  nvfa:['fsab','fnon']
+  nvfa:['fsab','fnon'],
+  jzsign:['jsuk','jill','nnon','jzm'],
+  jzla:['lnah','lnaf'],
+  jzrole:['fsh','jsh','matf']
 };
 const SET_PROMPT = {
   fam:{fr:'Quelle est la famille du mot souligné ?', ar:'مَا قِسْمُ الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
@@ -398,7 +411,10 @@ const SET_PROMPT = {
   nvetat:{fr:'Quel est l’état du verbe souligné ?', ar:'مَا الْحُكْمُ الْإِعْرَابِيُّ لِلْفِعْلِ الْمُشَارِ إِلَيْهِ؟'},
   nvsign:{fr:'Le verbe souligné est au نَصْبٌ. Quel est son signe ?', ar:'الْفِعْلُ الْمُشَارُ إِلَيْهِ فِي حَالَةِ نَصْبٍ، فَمَا عَلَامَتُهُ؟'},
   nvlam:{fr:'Quelle sorte de لِـ ouvre le mot souligné ?', ar:'مَا نَوْعُ اللَّامِ فِي الْكَلِمَةِ الْمُشَارِ إِلَيْهَا؟'},
-  nvfa:{fr:'Le فَ du mot souligné est-il celui de la conséquence ?', ar:'هَلِ الْفَاءُ فِي الْكَلِمَةِ الْمُشَارِ إِلَيْهَا فَاءُ السَّبَبِيَّةِ؟'}
+  nvfa:{fr:'Le فَ du mot souligné est-il celui de la conséquence ?', ar:'هَلِ الْفَاءُ فِي الْكَلِمَةِ الْمُشَارِ إِلَيْهَا فَاءُ السَّبَبِيَّةِ؟'},
+  jzsign:{fr:'Le verbe souligné est au جَزْمٌ. Quel est son signe ?', ar:'الْفِعْلُ الْمُشَارُ إِلَيْهِ فِي حَالَةِ جَزْمٍ، فَمَا عَلَامَتُهُ؟'},
+  jzla:{fr:'Ce لَا interdit-il, ou nie-t-il ?', ar:'أَهَذِهِ «لَا» نَاهِيَةٌ أَمْ نَافِيَةٌ؟'},
+  jzrole:{fr:'Quel est le rôle du verbe souligné dans la condition ?', ar:'مَا مَوْقِعُ الْفِعْلِ الْمُشَارِ إِلَيْهِ فِي جُمْلَةِ الشَّرْطِ؟'}
 };
 
 const SURA = {1:'الْفَاتِحَة',2:'الْبَقَرَة',3:'آلِ عِمْرَان',4:'النِّسَاء',5:'الْمَائِدَة',6:'الْأَنْعَام',7:'الْأَعْرَاف',8:'الْأَنْفَال',9:'التَّوْبَة',10:'يُونُس',11:'هُود',12:'يُوسُف',13:'الرَّعْد',14:'إِبْرَاهِيم',15:'الْحِجْر',16:'النَّحْل',17:'الْإِسْرَاء',18:'الْكَهْف',19:'مَرْيَم',20:'طه',21:'الْأَنْبِيَاء',22:'الْحَجّ',23:'الْمُؤْمِنُون',24:'النُّور',25:'الْفُرْقَان',26:'الشُّعَرَاء',27:'النَّمْل',28:'الْقَصَص',29:'الْعَنْكَبُوت',30:'الرُّوم',31:'لُقْمَان',32:'السَّجْدَة',33:'الْأَحْزَاب',34:'سَبَإ',35:'فَاطِر',36:'يس',37:'الصَّافَّات',38:'ص',39:'الزُّمَر',40:'غَافِر',41:'فُصِّلَت',42:'الشُّورَى',43:'الزُّخْرُف',45:'الْجَاثِيَة',46:'الْأَحْقَاف',47:'مُحَمَّد',48:'الْفَتْح',49:'الْحُجُرَات',50:'ق',51:'الذَّارِيَات',52:'الطُّور',53:'النَّجْم',54:'الْقَمَر',55:'الرَّحْمَٰن',56:'الْوَاقِعَة',57:'الْحَدِيد',58:'الْمُجَادَلَة',59:'الْحَشْر',60:'الْمُمْتَحِنَة',61:'الصَّفّ',62:'الْجُمُعَة',63:'الْمُنَافِقُون',64:'التَّغَابُن',65:'الطَّلَاق',66:'التَّحْرِيم',67:'الْمُلْك',68:'الْقَلَم',69:'الْحَاقَّة',70:'الْمَعَارِج',71:'نُوح',73:'الْمُزَّمِّل',74:'الْمُدَّثِّر',75:'الْقِيَامَة',76:'الْإِنْسَان',77:'الْمُرْسَلَات',78:'النَّبَأ',79:'النَّازِعَات',80:'عَبَسَ',81:'التَّكْوِير',82:'الِانْفِطَار',83:'الْمُطَفِّفِينَ',84:'الِانْشِقَاق',85:'الْبُرُوج',86:'الطَّارِق',87:'الْأَعْلَى',88:'الْغَاشِيَة',89:'الْفَجْر',90:'الْبَلَد',91:'الشَّمْس',92:'اللَّيْل',93:'الضُّحَى',94:'الشَّرْح',95:'التِّين',96:'الْعَلَق',97:'الْقَدْر',98:'الْبَيِّنَة',99:'الزَّلْزَلَة',100:'الْعَادِيَات',101:'الْقَارِعَة',102:'التَّكَاثُر',103:'الْعَصْر',104:'الْهُمَزَة',105:'الْفِيل',106:'قُرَيْش',107:'الْمَاعُون',108:'الْكَوْثَر',109:'الْكَافِرُون',110:'النَّصْر',111:'الْمَسَد',112:'الْإِخْلَاص',113:'الْفَلَق',114:'النَّاس'};
@@ -624,7 +640,7 @@ const IRAB = (() => {
   const ST = {raf:['مَرْفُوعٌ','رَفْعِهِ','رَفْعٍ'], nasb:['مَنْصُوبٌ','نَصْبِهِ','نَصْبٍ'], jarr:['مَجْرُورٌ','جَرِّهِ','جَرٍّ'], jazm:['مَجْزُومٌ','جَزْمِهِ','جَزْمٍ']};
   const TYP = {harf:['حَرْفٌ','particule'], madi:['فِعْلٌ مَاضٍ','verbe au passé'], madip:['فِعْلٌ مَاضٍ مَبْنِيٌّ لِلْمَجْهُولِ','verbe au passé, passif'], amr:['فِعْلُ أَمْرٍ','verbe à l’impératif'],
     madik:['فِعْلٌ مَاضٍ نَاقِصٌ','verbe au passé, incomplet'], amrk:['فِعْلُ أَمْرٍ نَاقِصٌ','verbe à l’impératif, incomplet']};
-  const ROLE = {mud:['فِعْلٌ مُضَارِعٌ','verbe مُضَارِعٌ'], mudp:['فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ','verbe مُضَارِعٌ passif'], mub:['مُبْتَدَأٌ','mot qui ouvre la phrase nominale'], mubm:['مُبْتَدَأٌ مُؤَخَّرٌ','nom dont on parle, placé après son خَبَرٌ'], mub2:['مُبْتَدَأٌ ثَانٍ','nom qui ouvre la petite phrase'], khab:['خَبَرٌ','ce qu’on dit du مُبْتَدَأٌ'], khab2:['خَبَرُ الْمُبْتَدَإِ الثَّانِي','ce qu’on dit du second مُبْتَدَأٌ'], mudk:['فِعْلٌ مُضَارِعٌ نَاقِصٌ','verbe مُضَارِعٌ incomplet'], ismk:['اسْمُ كَانَ','nom de كَانَ'], khbk:['خَبَرُ كَانَ','ce qu’on dit du nom de كَانَ'], khbr:['خَبَرُ «نَبْرَحَ»','ce qu’on dit de « nous »'], islt:['اسْمُ لَيْتَ','nom de لَيْتَ'], mnd:['مُنَادًى','nom de celui qu’on appelle'], fail:['فَاعِلٌ','sujet du verbe'], naib:['نَائِبُ فَاعِلٍ','remplaçant du sujet'], maf:['مَفْعُولٌ بِهِ','complément du verbe'], maf1:['مَفْعُولٌ بِهِ أَوَّلُ','premier complément du verbe'], maf2:['مَفْعُولٌ بِهِ ثَانٍ','second complément du verbe'],
+  const ROLE = {mady:['فِعْلٌ مَاضٍ','verbe au passé'], mud:['فِعْلٌ مُضَارِعٌ','verbe مُضَارِعٌ'], mudp:['فِعْلٌ مُضَارِعٌ مَبْنِيٌّ لِلْمَجْهُولِ','verbe مُضَارِعٌ passif'], mub:['مُبْتَدَأٌ','mot qui ouvre la phrase nominale'], mubm:['مُبْتَدَأٌ مُؤَخَّرٌ','nom dont on parle, placé après son خَبَرٌ'], mub2:['مُبْتَدَأٌ ثَانٍ','nom qui ouvre la petite phrase'], khab:['خَبَرٌ','ce qu’on dit du مُبْتَدَأٌ'], khab2:['خَبَرُ الْمُبْتَدَإِ الثَّانِي','ce qu’on dit du second مُبْتَدَأٌ'], mudk:['فِعْلٌ مُضَارِعٌ نَاقِصٌ','verbe مُضَارِعٌ incomplet'], ismk:['اسْمُ كَانَ','nom de كَانَ'], khbk:['خَبَرُ كَانَ','ce qu’on dit du nom de كَانَ'], khbr:['خَبَرُ «نَبْرَحَ»','ce qu’on dit de « nous »'], islt:['اسْمُ لَيْتَ','nom de لَيْتَ'], mnd:['مُنَادًى','nom de celui qu’on appelle'], fail:['فَاعِلٌ','sujet du verbe'], naib:['نَائِبُ فَاعِلٍ','remplaçant du sujet'], maf:['مَفْعُولٌ بِهِ','complément du verbe'], maf1:['مَفْعُولٌ بِهِ أَوَّلُ','premier complément du verbe'], maf2:['مَفْعُولٌ بِهِ ثَانٍ','second complément du verbe'],
     majr:['اسْمٌ','nom après une préposition'], pron:['ضَمِيرٌ','pronom après une préposition'], mdf:['مُضَافٌ إِلَيْهِ','complément du nom'], inna:['اسْمُ إِنَّ','nom de إِنَّ'], ismn:['اسْمُ أَنَّ','nom de أَنَّ'], khin:['خَبَرُ إِنَّ','ce qu’on dit du nom de إِنَّ'], ismla:['اسْمُ لَا','nom de لَا'], nat:['نَعْتٌ','qualificatif'], atf:['مَعْطُوفٌ','coordonné'], bad:['بَدَلٌ','mot qui précise le précédent'], zar:['ظَرْفُ زَمَانٍ','indication de temps'], zam:['ظَرْفُ مَكَانٍ','indication de lieu'], mfl:['مَفْعُولٌ لَهُ','raison de l’action'], mfm:['مَفْعُولٌ مَعَهُ','compagnon de l’action'], tkd:['تَوْكِيدٌ','mot qui renforce le précédent'], mtl:['مَفْعُولٌ مُطْلَقٌ','nom d’action tiré du verbe'], hal:['حَالٌ','état au moment de l’action'], tmy:['تَمْيِيزٌ','mot qui lève le flou'], mst:['مُسْتَثْنًى','mot mis à part'], bdm:['بَدَلٌ','mot qui suit le cas du groupe']};
   const MAJ = s => s.charAt(0).toUpperCase() + s.slice(1);
   const Q = (t, b) => ({c:'kqabl', p:[TYP[t][0], `مَبْنِيٌّ عَلَى ${BIN[b][0]}`, 'لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ'], fr:`${MAJ(TYP[t][1])}, ${t==='harf'?'figée':'figé'} sur ${BIN[b][1]}, aucun état.`});
