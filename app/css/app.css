@@ -692,3 +692,10 @@ td.fam small{display:block;font-family:var(--f-body);font-weight:400}
 .naw > div + div{border-top:1px solid var(--line)}
 .naw b{font-size:14px;color:var(--muted)}
 .naw .ar{font-size:22px}
+
+/* ---------- Leçon 14 : mots de temps et de lieu rangés autour d'un centre ---------- */
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;direction:rtl;margin:0 0 12px}
+.where span{display:grid;place-content:center;text-align:center;background:var(--cb);border-radius:12px;padding:4px;animation:pop .4s ease backwards;animation-delay:calc(var(--i)*.12s)}
+.where span.c{background:var(--card);border:1.5px solid var(--c)}
+.where b{font-family:var(--f-ar);font-weight:400;font-size:23px;line-height:1.6;color:var(--c)}
+.where small{font-size:12px;color:var(--muted);line-height:1.25;direction:ltr}

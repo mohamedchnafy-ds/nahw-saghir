@@ -98,6 +98,20 @@ Choix d'analyse, à montrer au professeur qui relira :
 - 59:21 : `الْقُرْآنَ` est dit بَدَلٌ de `هَٰذَا` ; 90:4, 54:41 : le `لَـ` de `لَقَدْ` répond à un serment sous-entendu ;
 - 17:26 : `ذَا` et `حَقَّهُ` sont les deux compléments de `آتِ`.
 
+## Leçon 14
+Versets ajoutés : 2:48 · 2:186 · 2:233 · 3:37 · 3:39 · 5:3 · 7:130 · 8:63 · 10:92 · 12:12 · 12:42 · 12:51 · 14:26 · 17:1 · 18:19 · 19:68 · 20:69 · 24:37 · 26:18 · 37:21 · 50:39 · 59:18 · 62:9 · 71:5 · 76:25 · 76:27 · 78:12 · 79:30 · 81:26 · 84:10 · 86:7. Même réserve : analyse à comparer au Corpus (`corpus:false`).
+Atelier 2 : le même mot dans deux passages, une fois ظَرْفٌ, une fois non, tous deux cités tels quels. Hors Coran, seulement des mots isolés (`صَبَاحًا`, `أَمْسِ`, `خَلْفَ`…) dans les deux grilles, sans phrase.
+Choix d'analyse, à montrer au professeur qui relira :
+- l'app dit « ظَرْفُ زَمَانٍ » ou « ظَرْفُ مَكَانٍ » dans les formules, et présente ces mots comme synonymes de « مَفْعُولٌ فِيهِ » ;
+- les signes, la durée, le mot qui suit le ظَرْفٌ, `أَيْنَ`, `الْآنَ`, `إِذْ`, les lieux précis qui gardent `فِي` et les « sosies » sont ajoutés au livre ;
+- 48:18 : `إِذْ` est rattaché à `رَضِيَ`, `تَحْتَ` à `يُبَايِعُونَكَ` ;
+- 110:1, 2:186 : `إِذَا` est ظَرْفُ زَمَانٍ, figé sur le sukûn ; son sens de condition n'est pas abordé ;
+- 81:26 : `أَيْنَ` est ظَرْفُ مَكَانٍ, figé sur la fatḥa (d'autres sous-entendent `إِلَى`) ;
+- 2:48, 24:37, 76:27 : `يَوْمًا` est مَفْعُولٌ بِهِ ; 78:10 : `اللَّيْلَ` est le premier complément de `جَعَلَ` ;
+- 71:5 : `نَهَارًا` est dit مَعْطُوفٌ, pas ظَرْفٌ ; 8:63, 49:10 : `بَيْنَ` est ظَرْفُ مَكَانٍ au sens figuré ;
+- 26:18 : `سِنِينَ` est ظَرْفُ زَمَانٍ, avec le ي (مُلْحَقٌ بِجَمْعِ الْمُذَكَّرِ السَّالِمِ) ; 12:42 : le ظَرْفٌ est `بِضْعَ` ;
+- 2:35 : `رَغَدًا` n'est pas analysé (avis partagés).
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.
