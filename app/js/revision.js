@@ -119,6 +119,6 @@ function renderHome(cur){
     </div>`}
     ${isNew ? `<div class="home-card"><h2 style="margin-top:0">${T('Une leçon en six étapes', 'الدَّرْسُ فِي سِتِّ خُطُوَاتٍ')}</h2>
       <ol class="home-steps">${STEPS.map((s, i) => `<li><i>${AN(i + 1)}</i><span>${T(s[0], s[1])}</span></li>`).join('')}</ol></div>` : ''}
-    <p class="sources">${T(`${nDone} leçon${nDone > 1 ? 's' : ''} terminée${nDone > 1 ? 's' : ''}. ${LESSONS.length} leçons disponibles sur ${COURSE_FLAT.length} prévues.`, `الدُّرُوسُ الْمُكْتَمِلَةُ: ${AN(nDone)}. الْمُتَاحُ: ${AN(LESSONS.length)} مِنْ ${AN(COURSE_FLAT.length)}.`)}
+    <p class="sources">${T(`${nDone} leçon${nDone > 1 ? 's' : ''} terminée${nDone > 1 ? 's' : ''}. ${LESSONS.length < COURSE_FLAT.length ? `${LESSONS.length} leçons disponibles sur ${COURSE_FLAT.length} prévues.` : `Le parcours complet compte ${COURSE_FLAT.length} leçons.`}`, `الدُّرُوسُ الْمُكْتَمِلَةُ: ${AN(nDone)}. ${LESSONS.length < COURSE_FLAT.length ? `الْمُتَاحُ: ${AN(LESSONS.length)} مِنْ ${AN(COURSE_FLAT.length)}.` : `عَدَدُ الدُّرُوسِ: ${AN(COURSE_FLAT.length)}.`}`)}
       ${T('L’app suit le plan du livre النحو الصغير de Sulaymân al-‘Uyûnî, avec ses propres explications. Sans compte : ta progression reste sur cet appareil.', 'يَتْبَعُ التَّطْبِيقُ تَرْتِيبَ كِتَابِ «النَّحْوُ الصَّغِيرُ» لِسُلَيْمَانَ الْعُيُونِيِّ بِشَرْحٍ خَاصٍّ. بِلَا حِسَابٍ، وَتَقَدُّمُكَ مَحْفُوظٌ عَلَى هَذَا الْجِهَازِ.')}</p>`;
 }

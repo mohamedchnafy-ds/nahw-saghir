@@ -390,6 +390,21 @@ Choix d'analyse, à montrer au professeur qui relira :
 - le livre donne la règle et trois exemples ; les mots sans effet, `لَوْ` et `إِذَا`, les verbes figés, les pièges et le bilan des trois états sont ajoutés, les signes reprennent la leçon 5 ;
 - le verbe figé par نُونُ التَّوْكِيدِ est dit « en position de رَفْعٌ » (comme الجدول).
 
+## Leçon 31
+Versets cités : 1:1 · 1:4 · 1:6 · 2:8 · 2:19 · 2:34 · 2:60 · 2:63 · 2:124 · 2:125 · 2:133 · 2:173 · 2:183 · 2:201 · 2:207 · 2:218 · 2:243 · 2:249 · 3:64 · 3:185 · 4:17 · 4:28 · 4:66 · 4:96 · 4:110 · 4:164 · 5:27 · 7:11 · 7:65 · 7:142 · 7:150 · 11:45 · 11:46 · 11:114 · 12:4 · 12:7 · 12:94 · 15:30 · 15:45 · 16:120 · 17:11 · 17:12 · 18:103 · 19:12 · 19:31 · 23:18 · 24:35 · 28:21 · 32:16 · 33:40 · 33:41 · 33:56 · 38:73 · 39:62 · 39:69 · 40:28 · 54:1 · 56:5 · 62:5 · 62:11 · 64:15 · 71:5 · 71:19 · 73:2 · 75:9 · 76:7 · 76:25 · 77:38 · 78:2 · 78:10 · 85:12 · 85:21 · 88:12 · 88:25 · 90:4 · 97:3 · 99:3 · 99:6 · 100:6 · 101:7 · 104:4 · 110:1 · 110:2 · 111:2 · 112:2 · 113:3 · 114:1 (beaucoup déjà cités dans d'autres leçons). Texte contrôlé par `tools/check_coran.py`.
+Consultés le 27/12/2026 avec WebFetch, qui résume les pages :
+- livres d'iʿrâb de quranpedia.net : 2:60, 2:63, 2:133, 2:207, 2:249, 7:65, 12:7, 16:120, 17:12, 19:12, 28:21, 33:40, 40:28, 71:19, 76:7, 99:6, 100:6 ;
+- `wordbyword.jsp` du Quranic Arabic Corpus, nature et cas : 2:8, 7:11, 12:7, 15:45, 17:11, 23:18, 24:35, 39:62, 39:69, 56:5, 62:5, 64:15, 76:7, 77:38, 101:7, 111:2.
+Repris de leçons précédentes, sans nouvelle consultation (détail dans la section de la leçon) : tous les autres.
+Autres analyses signalées à l'élève : 40:28 (`مِنْ آلِ` نَعْتٌ ou rattaché à `يَكْتُمُ`) ; 2:63 (`وَ` de liaison ou de حَالٌ) ; 4:96 (`رَحِيمًا` second خَبَرٌ ou نَعْتٌ) ; 28:21 (`يَتَرَقَّبُ` second حَالٌ, ou بَدَلٌ du premier selon العكبري) ; 7:65 (`هُودًا` بَدَلٌ, ou عَطْفُ بَيَانٍ selon الجدول).
+Non signalées : 24:35 et 56:5 (rôles déduits du cas donné par le Corpus) ; 19:12 (rattachement de `بِقُوَّةٍ`) ; 2:249 (lecture rare au رَفْعٌ) ; `وَ` et `فَ` de tête, dits « de liaison ou de reprise ».
+Évités : 99:6 `يَوْمَئِذٍ` et 16:120 `قَانِتًا` (analyse partagée, mots non cités) ; 3:154 `كُلَّهُ` et 19:4 `شَيْبًا` (autre analyse admise), remplacés par 15:30 et 7:142.
+Hors Coran : le مَفْعُولٌ مَعَهُ (voir leçon 16), les phrases de l'atelier 2 et trois questions, écrites pour l'app, pas les exemples du livre.
+Choix d'analyse, à montrer au professeur qui relira :
+- le livre donne trois listes ; la méthode en trois questions, le tableau des quatre phrases, « la fin ne dit pas tout » et les sosies sont ajoutés ;
+- « ailleurs, il est au نَصْبٌ » vaut pour les places du livre ; la nuance du مُسْتَثْنًى et du مُنَادًى figé est donnée à l'écran 5 ;
+- les deux compléments de `ظَنَّ` sont rangés dans le مَفْعُولٌ بِهِ, comme dans le livre, qui ne les compte pas à part.
+
 ## Points délicats déjà tranchés (Corpus)
 - `إِذَا` (81:1, 110:1) : ظَرْفُ زَمَانٍ, donc un **nom**, pas une particule.
 - `كَيْفَ` (105:1) : nom interrogatif.

@@ -6,7 +6,7 @@ qui veut un vrai prof animé, avec beaucoup d'exemples et d'exercices **tirés d
 
 - App installable (PWA, GitHub Pages) : https://mohamedchnafy-ds.github.io/nahw-saghir/ — dépôt `mohamedchnafy-ds/nahw-saghir`
 - Aperçu Claude (artifact) : https://claude.ai/artifact/GzMaWrhdJ2eM3kVgrRXpCv
-- État et prochaine leçon : voir `ROADMAP.md`
+- État : les 31 leçons sont faites, voir `ROADMAP.md`
 - Comment écrire une leçon : voir `docs/guide-lecon.md` et `app/lessons/_modele.js`
 
 ## Règles de travail (à respecter)
@@ -60,7 +60,7 @@ Les réponses des questions `sign` sont mélangées à l'affichage : la bonne pe
 3. **Laboratoire** — manipulation propre à la leçon (`renderLab` + `onClick`).
 4. **Coran** — versets analysés mot par mot (mots collés en doré, découpés au toucher).
 5. **Exercices** — 25 à 35 questions mélangées, toutes ancrées dans un verset.
-6. **Fiche** — tableau récapitulatif + « la méthode en une phrase » + leçon suivante.
+6. **Fiche** — tableau récapitulatif + « la méthode en une phrase » + leçon suivante (ou fin du parcours après la leçon 31 : `endBlock` dans `core.js`).
 
 ## Design
 
